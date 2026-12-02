@@ -7,14 +7,15 @@
 | Item | Isi |
 |---|---|
 | Mata kuliah | Instrumentasi Medis (IM) |
-| Kelompok | **12** |
+| Kelompok | **2** |
+| Topik | **No. 12** |
 | Judul | Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah |
-| Subjek email pengumpulan | `IM_UAS_12_Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah` |
+| Subjek email pengumpulan | `IM_UAS_2_Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah` |
 | Tujuan email | (lihat PDF panduan UAS) |
 | Waktu pengumpulan | **Saat UAS IM berlangsung** — tidak sebelum, tidak sesudah |
 | Tempat pengerjaan | **Lab. SSTK saja** (tidak boleh dikerjakan di luar lab) |
 | Luaran | (1) Laporan akhir `.pdf` dengan bookmark bab/sub-bab, (2) Video demo (link di dalam laporan) |
-| Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 |
+| Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 *(nama repo memakai no. topik, bukan no. kelompok)* |
 | Folder Google Drive | https://drive.google.com/drive/folders/1h9gUXwccDeIu5LLPdrteu1EMHQYjmgvE |
 | Versi dokumen | v0.1 — 2026-12-02 |
 
@@ -41,11 +42,12 @@
 
 | Kode | Nama | NIM | Peran Utama | Tanggung Jawab Rubrik |
 |---|---|---|---|---|
-| **A** | _(nama)_ | _(NIM)_ | **Hardware & Rekayasa Optik** — rangkaian PPG 2 kanal, filter aktif, penempatan sensor, pencahayaan/shielding | Rekayasa Optik (20%) |
-| **B** | _(nama)_ | _(NIM)_ | **Firmware & Ekstraksi Fitur** — sampling ADC simultan, deteksi titik fidusial, kalkulasi TDOA (Δt) | Ekstraksi Fitur (25%) |
-| **C** | _(nama)_ | _(NIM)_ | **GUI, Kalibrasi & Dokumentasi** — antarmuka Python, uji kalibrasi & statistik, editor laporan & video | Kalibrasi (25%), UI (15%), Laporan (15%) |
+| **A** | Amanda Syahla Audreya | 23/513483/TK/56423 | **Hardware & Rekayasa Optik** — rangkaian PPG 2 kanal, filter aktif, penempatan sensor, pencahayaan/shielding | Rekayasa Optik (20%) |
+| **B** | Rahul Ghulam Hidayatulloh | 23/519760/TK/57266 | **Firmware & Ekstraksi Fitur** — sampling ADC simultan, deteksi titik fidusial, kalkulasi TDOA (Δt) | Ekstraksi Fitur (25%) |
+| **C** | Hanna Priscylla Adoe | 23/520117/TK/57319 | **GUI, Kalibrasi & Dokumentasi** — antarmuka Python, uji kalibrasi & statistik, editor laporan & video | Kalibrasi (25%), UI (15%), Laporan (15%) |
 
-> Ketua kelompok / *integrator* (yang merge ke `main`): **_(isi)_**
+> ⚠️ Pembagian peran A/B/C di atas masih **usulan** (urut sesuai daftar) — silakan ditukar sesuai kesepakatan.
+> Ketua kelompok / *integrator* (yang merge ke `main`): **_(isi)_** · Pemilik repo & folder Drive: Rahul
 > Semua anggota tetap ikut uji coba & review — peran di atas adalah *penanggung jawab*, bukan satu-satunya yang mengerjakan.
 
 ---
@@ -167,7 +169,7 @@ dicantumkan link-nya di Work Order terkait atau di file `media/LINKS.md`.
 
 ### 4.2 Struktur Google Drive (mirror)
 ```
-📁 IM_UAS_12_PWV/                      (shared ke 3 anggota, akses Editor)
+📁 IM_UAS_2_PWV/                      (shared ke 3 anggota, akses Editor)
 ├── 📁 01_Laporan/                     Google Docs draft laporan + PDF final
 ├── 📁 02_Foto_Setup/                  foto penempatan sensor, rangkaian, lab
 ├── 📁 03_Video/                       rekaman mentah + video demo final
@@ -305,9 +307,10 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 
 | Tanggal | Anggota | WO | Yang dikerjakan | Hasil / Link | Selanjutnya |
 |---|---|---|---|---|---|
-| 2026-12-02 | _(Ketua)_ | WO-001 | Membuat konsep sistem, struktur repo, MASTER_PROJECT.md, template & backlog WO-001 s/d WO-010 | Commit awal repo | Buat repo GitHub & folder Drive, isi nama anggota |
-| 2026-12-02 | _(Ketua)_ + Rakai | WO-001 | Membuat folder Google Drive `IM_UAS_12_PWV` + 6 subfolder (§4.2), upload MASTER_PROJECT.md & zip | Link Drive di header | Buat repo GitHub (manual), share Drive ke anggota |
-| 2026-12-02 | _(Ketua)_ + Rakai | WO-001 | Repo GitHub `raaahl15/PWV-Kelompok12` dibuat & struktur proyek di-push | Link repo di header | Invite collaborator, proteksi `main`, share Drive |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Membuat konsep sistem, struktur repo, MASTER_PROJECT.md, template & backlog WO-001 s/d WO-010 | Commit awal repo | Buat repo GitHub & folder Drive, isi nama anggota |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Membuat folder Google Drive `IM_UAS_2_PWV` + 6 subfolder (§4.2), upload MASTER_PROJECT.md & zip | Link Drive di header | Buat repo GitHub (manual), share Drive ke anggota |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Repo GitHub `raaahl15/PWV-Kelompok12` dibuat & struktur proyek di-push | Link repo di header | Invite collaborator, proteksi `main`, share Drive |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Koreksi: kelompok **2** (topik 12). Isi nama & NIM anggota, ubah subjek email & folder Drive jadi `IM_UAS_2_PWV` | Commit ini | Sepakati peran A/B/C |
 | | | | | | |
 
 ---
@@ -341,6 +344,6 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 - [ ] Bab 1–4 ≤ 8 halaman, ada blok diagram jelas
 - [ ] Tabel kalibrasi berisi galat, SD (dan CV)
 - [ ] Link video demo (setup → tampilan) di dalam laporan, akses "Anyone with the link"
-- [ ] Subjek email: `IM_UAS_12_Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah`
+- [ ] Subjek email: `IM_UAS_2_Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah`
 - [ ] Dikirim **saat UAS** berlangsung
 - [ ] Repo di-tag `v1.0-final`, PDF final juga ada di Drive `01_Laporan/`

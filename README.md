@@ -1,6 +1,7 @@
-# PWV-Kelompok12 — Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik
+# Kelompok 2 (Topik 12) — Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik
 
-Tugas UAS Instrumentasi Medis 2026, Kelompok 12.
+Tugas UAS Instrumentasi Medis 2026 — **Kelompok 2, Topik 12**.
+Anggota: Amanda Syahla Audreya · Rahul Ghulam Hidayatulloh · Hanna Priscylla Adoe
 Dua sensor PPG (jari tangan & jari kaki) → filter aktif 2 kanal → ADC simultan → Python: deteksi foot, TDOA (Δt) → **PWV = ΔL / Δt (m/s)**.
 
 📘 **Baca dulu:** [`MASTER_PROJECT.md`](MASTER_PROJECT.md) — konsep sistem, aturan kolaborasi, history log.

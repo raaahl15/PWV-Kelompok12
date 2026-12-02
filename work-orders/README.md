@@ -1,4 +1,4 @@
-# 📋 Work Orders — Kelompok 12 (PWV)
+# 📋 Work Orders — Kelompok 2 · Topik 12 (PWV)
 
 Folder ini adalah **papan kanban** pekerjaan kelompok. Status sebuah WO = folder tempat filenya berada.
 Aturan lengkap: lihat [`MASTER_PROJECT.md` §6](../MASTER_PROJECT.md#6-sistem-work-order-wo).
@@ -20,7 +20,7 @@ Aturan lengkap: lihat [`MASTER_PROJECT.md` §6](../MASTER_PROJECT.md#6-sistem-wo
 ## Indeks WO
 | WO | Judul | PIC | Milestone | Status | Rev |
 |---|---|---|---|---|---|
-| [WO-001](01-open/WO-001_setup-kolaborasi.md) | Setup repo GitHub, Drive & pembagian tugas | C / Ketua | M0 | OPEN | A |
+| [WO-001](01-open/WO-001_setup-kolaborasi.md) | Setup repo GitHub, Drive & pembagian tugas | C / Rahul (pemilik repo) | M0 | OPEN | A |
 | [WO-002](01-open/WO-002_studi-literatur.md) | Studi literatur PWV & spesifikasi | Semua (B) | M1 | OPEN | A |
 | [WO-003](01-open/WO-003_desain-rangkaian.md) | Desain rangkaian 2 kanal, skematik & BOM | A | M1 | OPEN | A |
 | [WO-004](01-open/WO-004_rakit-hardware-optik.md) | Perakitan hardware & penyetelan optik | A | M2 | OPEN | A |
