@@ -26,7 +26,7 @@ Aturan lengkap: lihat [`MASTER_PROJECT.md` §6](../MASTER_PROJECT.md#6-sistem-wo
 
 | WO | Judul | PIC | Reviewer | Jadwal | Gate | Status | Rev |
 |---|---|---|---|---|---|---|---|
-| [WO-001](02-in-progress/WO-001_setup-kolaborasi.md) | Setup repo GitHub, Drive & pembagian tugas | Rahul | Rahul | 02/12 | M0 | IN PROGRESS | A |
+| [WO-001](02-in-progress/WO-001_setup-kolaborasi.md) | Setup repo GitHub, Drive & pembagian tugas | Rahul | Rahul | 02/12 | M0 | IN PROGRESS (75%) | A |
 | [WO-002](01-open/WO-002_studi-literatur.md) | Studi literatur PWV & spesifikasi | Semua (Rahul) | Semua | 02–03/12 | G1 | OPEN | A |
 | [WO-003](01-open/WO-003_desain-rangkaian.md) | Desain rangkaian 2 kanal, skematik & BOM | Amanda | Rahul | 03–04/12 | G1 | OPEN | A |
 | [WO-011](01-open/WO-011_pengadaan-komponen.md) | Pengadaan komponen & alat | Amanda, Hanna | Rahul | 03–04/12 | G1 | OPEN | A |

@@ -38,11 +38,15 @@ Menyiapkan infrastruktur kerja bersama sesuai MASTER_PROJECT.md §4.
 | Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 |
 | Folder Drive | https://drive.google.com/drive/folders/1h9gUXwccDeIu5LLPdrteu1EMHQYjmgvE |
 | Rencana proyek | `docs/PROJECT_PLAN.md` |
+| Tracker | https://docs.google.com/spreadsheets/d/1A9FK5bWdLMjmYzKJBQhEfo4LGVBqLGOgHTL0mF7pt1w/edit |
+| Panduan sistem kerja | `docs/SISTEM_INTEGRASI.md` · Drive `00_MULAI_DI_SINI` |
+| Broadcast WA & rekap sesi | `docs/BROADCAST_WA.md` · `docs/LOG_SESI_2026-12-02.md` |
 
 ## 5. Log Progres
 | Tanggal | Oleh | Catatan |
 |---|---|---|
 | 2026-12-02 | Rahul + Rakai | Repo & Drive dibuat, nama/NIM diisi, ketua ditetapkan, PROJECT_PLAN v1.0 dibuat. Sisa: invite collaborator, proteksi `main`, share Drive, sepakati peran, tanya dosen (D-03) |
+| 2026-12-02 | Rahul + Rakai | Sistem terintegrasi Drive + GitHub dibuat: 14 WO jadi Google Docs di 00_Work_Orders, Tracker Google Sheet (Work Orders, Gantt, History Log, Antrian ke GitHub), folder 00_Inbox_ke_GitHub, panduan 00_MULAI_DI_SINI. Link folder Drive dibagikan ke grup WA dengan akses publik sementara. Sisa: pastikan Amanda & Hanna tercatat sebagai Editor lalu tutup link publik, invite collaborator GitHub, proteksi main, tanya dosen (D-03). |
 
 ## 6. Review & Catatan Revisi
 | Tanggal | Reviewer | Komentar | Tindak lanjut |

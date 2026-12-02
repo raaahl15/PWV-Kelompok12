@@ -220,6 +220,8 @@ PWV-Kelompok12/
 ├── MASTER_PROJECT.md        ← file ini (konsep, aturan, history)
 ├── docs/PROJECT_PLAN.md     ← rencana, timeline & Gantt chart
 ├── docs/SISTEM_INTEGRASI.md ← cara kerja Drive + GitHub
+├── docs/LOG_SESI_*.md       ← rekap tiap sesi kerja
+├── docs/BROADCAST_WA.md     ← teks pengumuman grup
 ├── README.md                ← ringkasan singkat + cara menjalankan
 ├── .gitignore
 ├── work-orders/             ← hasil pengerjaan kelompok (lihat §6)
@@ -290,7 +292,7 @@ Folder `work-orders/` adalah *papan kanban berbasis folder*: status WO = folder 
 
 | Milestone / Gate | Isi | WO terkait | Target | Status |
 |---|---|---|---|---|
-| M0 Kick-off | Repo, Drive, pembagian tugas | WO-001 | Rab 02/12 | 🟨 |
+| M0 Kick-off | Repo, Drive, pembagian tugas | WO-001 | Rab 02/12 | 🟨 (75%) |
 | G1 Design Freeze | Spesifikasi final, skematik + simulasi, BOM, komponen tersedia | WO-002, WO-003, WO-011 | Jum 04/12 | ⬜ |
 | G2 Hardware & Akuisisi | 2 kanal PPG jalan, firmware stream ≥ 500 Hz, data sintetis siap | WO-004, WO-005, WO-012 | Rab 09/12 | ⬜ |
 | G3 End-to-End | Sensor → GUI real-time (Δt & PWV), algoritma selesai | WO-006, WO-007, WO-013 | Jum 11/12 | ⬜ |
@@ -332,6 +334,8 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | 2026-12-02 | Rahul + Rakai | WO-001 | Penetapan ketua kelompok: Rahul | — | Sepakati peran A/B/C, invite collaborator |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Menyusun PROJECT_PLAN v1.0 (timeline 2–16 Des, Gantt, RACI, jalur kritis, contingency); menambah WO-011 s/d WO-014; jadwal & PIC semua WO diisi; WO-001 → in-progress | `docs/PROJECT_PLAN.md` | G1 Design Freeze Jum 04/12 |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Sistem terintegrasi Drive + GitHub: WO jadi Google Docs di `00_Work_Orders`, Tracker Google Sheet (WO, Gantt, History Log, Antrian ke GitHub), folder `00_Inbox_ke_GitHub`, panduan `docs/SISTEM_INTEGRASI.md` | Folder Drive | Share Drive ke Amanda & Hanna |
+| 2026-12-02 | Rahul | WO-001 | Link folder Drive dibagikan ke grup WA dengan akses publik sementara (D-06) | Grup WA | Amanda & Hanna jadi Editor, lalu tutup link |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Broadcast WA kick-off dibuat; rekap sesi dicatat | `docs/BROADCAST_WA.md`, `docs/LOG_SESI_2026-12-02.md` | Kirim broadcast; G1 Jum 04/12 |
 | | | | | | |
 
 ---
@@ -345,6 +349,9 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | D-01 | 2026-12-02 | Gunakan **foot** gelombang (bukan puncak) sebagai titik fidusial Δt | Foot lebih sedikit dipengaruhi pantulan gelombang & bentuk gelombang yang berbeda di tangan vs kaki | Puncak sistolik (lebih mudah, tapi bias) | Draf — konfirmasi kelompok |
 | D-02 | 2026-12-02 | Sampling ≥ 500 Hz per kanal | Δt tangan–kaki ~100–250 ms; resolusi 2 ms menjaga galat ≲ 2% | 100–200 Hz (galat 5–10%) | Draf |
 | D-03 | | Interpretasi rubrik "kamera/piksel" untuk topik PPG | _(tunggu konfirmasi dosen/asisten)_ | | |
+| D-04 | 2026-12-02 | Kelompok **2**, topik **12**; ketua & integrator: Rahul | Data dari Rahul | — | Rahul |
+| D-05 | 2026-12-02 | WO & tracking utama di Google Drive (Google Docs + Sheet), kode di GitHub, Rahul menyinkronkan | Tidak semua anggota terbiasa GitHub | Semua lewat GitHub | Rahul |
+| D-06 | 2026-12-02 | Link folder Drive dibagikan ke grup WA dengan akses publik **sementara** | Cepat, anggota bisa langsung masuk | Share per email (lebih aman, lebih lambat) | Rahul |
 
 ---
 
@@ -357,6 +364,8 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | R-03 | Artefak gerak | Δt outlier | Subjek diam/duduk, tolak outlier (MAD), rata-rata banyak siklus | Terbuka |
 | R-04 | Pengerjaan hanya boleh di Lab SSTK | Waktu terbatas | Jadwal lab tetap per minggu, siapkan kode GUI dengan data rekaman sebelumnya | Terbuka |
 | R-05 | Konflik Git / file tertimpa | Kerja hilang | Branch per WO, PR, jangan edit file yang sama bersamaan | Terbuka |
+| R-06 | Folder Drive publik lewat link (berisi nama & NIM; Tracker/WO bisa diubah orang luar bila akses Editor) | Data pribadi terbaca, file dirusak | Link jangan disebar ke luar grup; tambahkan Amanda & Hanna sebagai Editor per email/permintaan akses, lalu ubah link ke **Dibatasi** secepatnya. Akses lewat link **hilang** saat link ditutup | Terbuka |
+| R-07 | Data WO di Drive & repo tidak sinkron | Info ganda/berbeda | Versi Drive yang berlaku; Rahul sinkron tiap akhir hari lab / tiap gate | Terbuka |
 
 ---
 
