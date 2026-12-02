@@ -1,5 +1,9 @@
 # 📋 Work Orders — Kelompok 2 · Topik 12 (PWV)
 
+> ⚠️ **Versi utama Work Order ada di Google Drive** → `IM_UAS_2_PWV/00_Work_Orders/` (Google Docs) dan status resminya di
+> Google Sheet `00_Tracker_Proyek_Kelompok2`. Folder ini adalah **salinan arsip** yang disinkronkan integrator (Rahul).
+> Panduan: [`docs/SISTEM_INTEGRASI.md`](../docs/SISTEM_INTEGRASI.md)
+
 Folder ini adalah **papan kanban** pekerjaan kelompok. Status sebuah WO = folder tempat filenya berada.
 Aturan lengkap: lihat [`MASTER_PROJECT.md` §6](../MASTER_PROJECT.md#6-sistem-work-order-wo).
 

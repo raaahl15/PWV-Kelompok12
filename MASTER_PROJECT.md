@@ -18,6 +18,7 @@
 | Luaran | (1) Laporan akhir `.pdf` dengan bookmark bab/sub-bab, (2) Video demo (link di dalam laporan) |
 | Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 *(nama repo memakai no. topik, bukan no. kelompok)* |
 | Folder Google Drive | https://drive.google.com/drive/folders/1h9gUXwccDeIu5LLPdrteu1EMHQYjmgvE |
+| Tracker (Google Sheet) | https://docs.google.com/spreadsheets/d/1A9FK5bWdLMjmYzKJBQhEfo4LGVBqLGOgHTL0mF7pt1w/edit |
 | Versi dokumen | v0.1 — 2026-12-02 |
 
 ---
@@ -154,42 +155,54 @@ dan selisih panjang lintasan arteri (ΔL) memberikan kecepatan gelombang pulsa:
 
 ## 4. Konsep Sistem Kolaborasi (Google Drive + GitHub)
 
+> 📘 Panduan lengkap (untuk semua anggota, termasuk yang belum pakai GitHub): **[`docs/SISTEM_INTEGRASI.md`](docs/SISTEM_INTEGRASI.md)**
+> — salinan Google Docs-nya: `00_MULAI_DI_SINI` di folder Drive.
+
 ### 4.1 Pembagian peran platform
 
-| Jenis berkas | Disimpan di | Alasan |
+| Isi | Tempat UTAMA | Salinan |
 |---|---|---|
-| Kode firmware & Python GUI | **GitHub** | Versioning per baris, review, rollback |
-| Dokumen teks (`MASTER_PROJECT.md`, Work Order, catatan) | **GitHub** | History otomatis, mudah di-diff |
-| Data uji kecil (`.csv` < 5 MB) | **GitHub** `data/` | Bisa dilacak bersama kodenya |
-| Skematik, BOM | **GitHub** `hardware/` (file sumber + PNG ekspor) | — |
-| Draft laporan (Google Docs), foto setup, video demo, data mentah besar | **Google Drive** | File besar / kolaborasi menulis real-time |
-| Laporan final `.pdf` | Drive **dan** GitHub `report/` | Arsip final |
+| Work Order (dokumen, log progres, review) | **Drive** `00_Work_Orders/` (Google Docs, kanban per folder) | repo `work-orders/` (arsip) |
+| Status WO, progres, Gantt, History Log | **Drive** `00_Tracker_Proyek_Kelompok2` (Google Sheet) | MASTER §10 (arsip) |
+| Kode firmware & Python, skematik, CSV kecil | **GitHub** (anggota non-Git titip lewat Drive `00_Inbox_ke_GitHub/`) | — |
+| `MASTER_PROJECT.md`, `PROJECT_PLAN.md` | **GitHub** | Google Docs di Drive |
+| Foto, video, data besar, referensi, draft laporan | **Drive** | link di dokumen WO |
 
-**Aturan emas:** *Kode & teks → GitHub. File besar & media → Drive.* Setiap file di Drive yang penting
-dicantumkan link-nya di Work Order terkait atau di file `media/LINKS.md`.
+**Aturan emas:** *koordinasi di Drive (semua anggota) · kode di GitHub · Rahul (integrator) menyinkronkan keduanya setiap akhir hari lab.*
+Jika dokumen WO di Drive dan di repo berbeda, **versi Drive yang berlaku**.
 
-### 4.2 Struktur Google Drive (mirror)
+### 4.2 Struktur Google Drive
 ```
-📁 IM_UAS_2_PWV/                      (shared ke 3 anggota, akses Editor)
+📁 IM_UAS_2_PWV/
+├── 📊 00_Tracker_Proyek_Kelompok2     status WO, Gantt, History Log, antrian ke GitHub
+├── 📄 00_MULAI_DI_SINI                panduan sistem kerja
+├── 📁 00_Work_Orders/                 01-open · 02-in-progress · 03-review · 04-done + _TEMPLATE_WO
+├── 📁 00_Inbox_ke_GitHub/             titipan kode/skematik/CSV untuk di-commit Rahul
 ├── 📁 01_Laporan/                     Google Docs draft laporan + PDF final
-├── 📁 02_Foto_Setup/                  foto penempatan sensor, rangkaian, lab
-├── 📁 03_Video/                       rekaman mentah + video demo final
-├── 📁 04_Data_Mentah_Besar/           rekaman panjang (> 5 MB)
-├── 📁 05_Referensi/                   jurnal / datasheet PDF
-└── 📁 99_Arsip/                       versi lama (jangan dihapus, pindah ke sini)
+├── 📁 02_Foto_Setup/
+├── 📁 03_Video/
+├── 📁 04_Data_Mentah_Besar/
+├── 📁 05_Referensi/
+├── 📁 99_Arsip/                       versi lama (jangan dihapus, pindah ke sini)
+├── 📄 MASTER_PROJECT                  salinan dari GitHub
+└── 📄 PROJECT_PLAN                    salinan dari GitHub
 ```
 Penamaan file Drive: `YYYYMMDD_WO-XXX_deskripsi_singkat.ext` → contoh `20261205_WO-004_foto_posisi_sensor_kaki.jpg`.
 
 ### 4.3 Alur kerja harian (di Lab SSTK)
+**Anggota (via Drive):**
 ```
- 1. git pull origin main                     ← sinkron dulu
- 2. Pilih / ambil Work Order di work-orders/01-open → pindah ke 02-in-progress, isi "Assignee"
- 3. git checkout -b wo-XXX-nama-singkat      ← branch per WO
- 4. Kerjakan → commit kecil & sering:  "[WO-XXX] pesan"
- 5. Upload file besar ke Drive → tempel link di WO
- 6. Isi log progres di file WO + tambah 1 baris di §10 History Log
- 7. git push -u origin wo-XXX-nama-singkat → buat Pull Request
- 8. Pindah WO ke 03-review → 1 anggota lain review → merge → pindah WO ke 04-done
+ 1. Buka Tracker → lihat WO hari ini
+ 2. Ambil WO: pindahkan dokumen 01-open → 02-in-progress, Status = IN PROGRESS
+ 3. Kerjakan, centang langkah; media → Drive, kode → 00_Inbox_ke_GitHub (+ baris di tab Antrian)
+ 4. Akhir sesi: Log Progres di dokumen WO + Progres di Tracker + 1 baris History Log
+ 5. Selesai → 03-review (Status REVIEW) → reviewer komentar → 04-done (Status DONE)
+```
+**Integrator (Rahul, via GitHub):**
+```
+ 1. git pull → branch wo-XXX-... → commit "[WO-XXX] ..." → Pull Request → merge
+ 2. Akhir hari: Inbox Drive → commit ke repo; tandai "Sudah di-commit" di tab Antrian
+ 3. Di setiap gate: salin dokumen WO & History Log ke repo; perbarui salinan MASTER/PLAN di Drive
 ```
 
 ### 4.4 Setup awal (sekali saja)
@@ -206,6 +219,7 @@ Penamaan file Drive: `YYYYMMDD_WO-XXX_deskripsi_singkat.ext` → contoh `2026120
 PWV-Kelompok12/
 ├── MASTER_PROJECT.md        ← file ini (konsep, aturan, history)
 ├── docs/PROJECT_PLAN.md     ← rencana, timeline & Gantt chart
+├── docs/SISTEM_INTEGRASI.md ← cara kerja Drive + GitHub
 ├── README.md                ← ringkasan singkat + cara menjalankan
 ├── .gitignore
 ├── work-orders/             ← hasil pengerjaan kelompok (lihat §6)
@@ -303,6 +317,9 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 
 ## 10. Riwayat Pengerjaan (History Log)
 
+> 📊 **History Log utama sekarang ada di Google Sheet `00_Tracker_Proyek_Kelompok2` → tab *History Log*** (semua anggota mengisi di sana).
+> Tabel di bawah adalah **arsip** yang disalin integrator di setiap gate.
+>
 > **Wajib diisi setiap sesi kerja** (1 baris per orang per sesi). Terbaru di **paling bawah**.
 > Format waktu: `YYYY-MM-DD`. Detail teknis ditulis di file WO, di sini cukup ringkas.
 
@@ -314,6 +331,7 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | 2026-12-02 | Rahul + Rakai | WO-001 | Koreksi: kelompok **2** (topik 12). Isi nama & NIM anggota, ubah subjek email & folder Drive jadi `IM_UAS_2_PWV` | Commit ini | Sepakati peran A/B/C |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Penetapan ketua kelompok: Rahul | — | Sepakati peran A/B/C, invite collaborator |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Menyusun PROJECT_PLAN v1.0 (timeline 2–16 Des, Gantt, RACI, jalur kritis, contingency); menambah WO-011 s/d WO-014; jadwal & PIC semua WO diisi; WO-001 → in-progress | `docs/PROJECT_PLAN.md` | G1 Design Freeze Jum 04/12 |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Sistem terintegrasi Drive + GitHub: WO jadi Google Docs di `00_Work_Orders`, Tracker Google Sheet (WO, Gantt, History Log, Antrian ke GitHub), folder `00_Inbox_ke_GitHub`, panduan `docs/SISTEM_INTEGRASI.md` | Folder Drive | Share Drive ke Amanda & Hanna |
 | | | | | | |
 
 ---

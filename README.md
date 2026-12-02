@@ -5,7 +5,8 @@ Anggota: Amanda Syahla Audreya · Rahul Ghulam Hidayatulloh · Hanna Priscylla A
 Dua sensor PPG (jari tangan & jari kaki) → filter aktif 2 kanal → ADC simultan → Python: deteksi foot, TDOA (Δt) → **PWV = ΔL / Δt (m/s)**.
 
 📘 **Baca dulu:** [`MASTER_PROJECT.md`](MASTER_PROJECT.md) — konsep sistem, aturan kolaborasi, history log.
-📋 **Pekerjaan:** [`work-orders/`](work-orders/README.md)
+📋 **Pekerjaan:** Work Order utama di Google Drive (`00_Work_Orders/`) + [Tracker](https://docs.google.com/spreadsheets/d/1A9FK5bWdLMjmYzKJBQhEfo4LGVBqLGOgHTL0mF7pt1w/edit) · arsip di [`work-orders/`](work-orders/README.md)
+🔗 **Cara kerja Drive + GitHub:** [`docs/SISTEM_INTEGRASI.md`](docs/SISTEM_INTEGRASI.md)
 
 ## Mulai cepat
 ```bash
