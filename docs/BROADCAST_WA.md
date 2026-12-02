@@ -2,7 +2,33 @@
 
 Teks siap salin ke grup WhatsApp kelompok (format *tebal* dan _miring_ mengikuti WA).
 
----
+## Versi singkat (dipakai)
+
+```
+*🚀 UAS IM Kelompok 2 — Kita mulai!*
+Topik 12: Pengukur PWV 2-Titik
+
+Halo Amanda, Hanna! 👋 Semua tugas & jadwal sudah aku siapkan di Drive, *gak perlu bisa GitHub* kok.
+
+📁 Folder: https://drive.google.com/drive/folders/1h9gUXwccDeIu5LLPdrteu1EMHQYjmgvE
+👉 Buka *00_MULAI_DI_SINI* dulu (5 menit), terus cek *Tracker* buat lihat tugas masing-masing.
+
+🎯 *Deadline:* kirim *saat UAS, Rab 16 Des*. Ngerjainnya di Lab SSTK aja ya.
+
+👥 *Usulan peran:*
+• Amanda: hardware & sensor
+• Rahul: firmware & algoritma
+• Hanna: GUI, kalibrasi & laporan
+
+🙏 *Tolong balas:*
+1. Email Gmail (biar aku jadiin Editor tetap)
+2. Oke sama pembagian peran?
+3. Jadwal kosong minggu ini buat ke lab
+
+Link jangan disebar ke luar grup ya 🙏 Semangat! 💪
+```
+
+## Versi lengkap (arsip)
 
 ```
 *📢 KICK-OFF UAS INSTRUMENTASI MEDIS — KELOMPOK 2*
