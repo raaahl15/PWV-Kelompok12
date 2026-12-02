@@ -5,12 +5,13 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | Semua (koordinasi B) |
-| Reviewer | _(isi)_ |
-| Milestone | M1 |
+| Assignee (PIC) | Semua (koordinator: Rahul) |
+| Reviewer | Semua |
+| Milestone | G1 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Ekstraksi Fitur |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-02 |
+| Target selesai | 2026-12-03 |
 | Branch Git | `wo-002-studi-literatur` |
 | Bergantung pada | WO-001 |
 
@@ -47,4 +48,4 @@ Mengumpulkan dasar teori PWV, nilai normal, metode titik fidusial, dan menetapka
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

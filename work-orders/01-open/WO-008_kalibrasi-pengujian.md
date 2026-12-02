@@ -5,14 +5,15 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | C (dibantu B) |
-| Reviewer | _(isi)_ |
-| Milestone | M6 |
+| Assignee (PIC) | Hanna (dibantu Amanda & Rahul) |
+| Reviewer | Rahul |
+| Milestone | G4 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Kalibrasi |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-10 |
+| Target selesai | 2026-12-14 |
 | Branch Git | `wo-008-kalibrasi-pengujian` |
-| Bergantung pada | WO-004, WO-006 |
+| Bergantung pada | WO-004, WO-005 (K1–K3); WO-013 (K4–K7) |
 
 ## 1. Tujuan
 Menjalankan seluruh uji kalibrasi & pengujian di MASTER_PROJECT.md §3.5 dan menyajikan statistiknya.
@@ -51,4 +52,4 @@ Menjalankan seluruh uji kalibrasi & pengujian di MASTER_PROJECT.md §3.5 dan men
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

@@ -2,15 +2,16 @@
 
 | Field | Isi |
 |---|---|
-| Status | OPEN |
+| Status | IN PROGRESS |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
 | Assignee (PIC) | Rahul (ketua) |
-| Reviewer | _(isi)_ |
-| Milestone | M0 |
+| Reviewer | — |
+| Milestone | M0 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Laporan & Demo |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-02 |
+| Target selesai | 2026-12-02 |
 | Branch Git | `wo-001-setup-kolaborasi` |
 | Bergantung pada | — |
 
@@ -18,11 +19,11 @@
 Menyiapkan infrastruktur kerja bersama sesuai MASTER_PROJECT.md §4.
 
 ## 2. Lingkup Pekerjaan
-- [ ] Buat repo private GitHub, upload struktur folder ini
+- [x] Buat repo private GitHub, upload struktur folder ini
 - [ ] Proteksi branch `main` (wajib PR + 1 approval)
 - [ ] Invite 2 anggota sebagai collaborator
-- [ ] Buat folder Drive sesuai §4.2 & share (Editor)
-- [ ] Isi nama/NIM di §1 dan link repo/Drive di header MASTER_PROJECT.md
+- [x] Buat folder Drive sesuai §4.2 · [ ] share ke Amanda & Hanna (Editor)
+- [x] Isi nama/NIM di §1 dan link repo/Drive di header MASTER_PROJECT.md
 - [ ] Konfirmasi interpretasi rubrik (kamera/piksel → sensor PPG/ADC) ke dosen/asisten, catat di D-03
 
 ## 3. Kriteria Selesai (Definition of Done)
@@ -34,12 +35,14 @@ Menyiapkan infrastruktur kerja bersama sesuai MASTER_PROJECT.md §4.
 ## 4. Hasil / Deliverable
 | Hasil | Lokasi (path repo / link Drive) |
 |---|---|
-| | |
+| Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 |
+| Folder Drive | https://drive.google.com/drive/folders/1h9gUXwccDeIu5LLPdrteu1EMHQYjmgvE |
+| Rencana proyek | `docs/PROJECT_PLAN.md` |
 
 ## 5. Log Progres
 | Tanggal | Oleh | Catatan |
 |---|---|---|
-| | | |
+| 2026-12-02 | Rahul + Rakai | Repo & Drive dibuat, nama/NIM diisi, ketua ditetapkan, PROJECT_PLAN v1.0 dibuat. Sisa: invite collaborator, proteksi `main`, share Drive, sepakati peran, tanya dosen (D-03) |
 
 ## 6. Review & Catatan Revisi
 | Tanggal | Reviewer | Komentar | Tindak lanjut |
@@ -49,4 +52,4 @@ Menyiapkan infrastruktur kerja bersama sesuai MASTER_PROJECT.md §4.
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

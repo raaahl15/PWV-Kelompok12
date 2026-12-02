@@ -5,12 +5,13 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | A |
-| Reviewer | _(isi)_ |
-| Milestone | M1 |
+| Assignee (PIC) | Amanda |
+| Reviewer | Rahul |
+| Milestone | G1 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Rekayasa Optik |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-03 |
+| Target selesai | 2026-12-04 |
 | Branch Git | `wo-003-desain-rangkaian` |
 | Bergantung pada | WO-002 |
 
@@ -47,4 +48,4 @@ Merancang rangkaian pengondisi sinyal dual-channel identik (buffer/TIA, HPF, pen
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

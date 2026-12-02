@@ -5,14 +5,15 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Sedang |
-| Assignee (PIC) | C |
-| Reviewer | _(isi)_ |
-| Milestone | M5 |
+| Assignee (PIC) | Hanna |
+| Reviewer | Rahul |
+| Milestone | G3 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Antarmuka (UI) |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-07 |
+| Target selesai | 2026-12-11 |
 | Branch Git | `wo-007-gui` |
-| Bergantung pada | WO-005, WO-006 |
+| Bergantung pada | WO-012 (angka PWV dari WO-006) |
 
 ## 1. Tujuan
 Membangun antarmuka yang memenuhi spesifikasi topik & rubrik UI.
@@ -50,4 +51,4 @@ Membangun antarmuka yang memenuhi spesifikasi topik & rubrik UI.
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

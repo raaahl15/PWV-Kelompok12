@@ -5,14 +5,15 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | C (semua menulis bagiannya) |
-| Reviewer | _(isi)_ |
-| Milestone | M7 |
+| Assignee (PIC) | Hanna (semua menulis bagiannya) |
+| Reviewer | Semua (silang) |
+| Milestone | G5 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Laporan & Demo |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-08 |
+| Target selesai | 2026-12-15 |
 | Branch Git | `wo-009-laporan-akhir` |
-| Bergantung pada | WO-003 s/d WO-008 |
+| Bergantung pada | semua WO teknis |
 
 ## 1. Tujuan
 Menyusun laporan sesuai §9 MASTER_PROJECT.md, maks. 8 halaman inti.
@@ -48,4 +49,4 @@ Menyusun laporan sesuai §9 MASTER_PROJECT.md, maks. 8 halaman inti.
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

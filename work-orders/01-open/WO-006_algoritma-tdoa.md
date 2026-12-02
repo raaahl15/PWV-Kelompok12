@@ -5,14 +5,15 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | B |
-| Reviewer | _(isi)_ |
-| Milestone | M4 |
+| Assignee (PIC) | Rahul |
+| Reviewer | Hanna |
+| Milestone | G3 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Ekstraksi Fitur |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-07 |
+| Target selesai | 2026-12-10 |
 | Branch Git | `wo-006-algoritma-tdoa` |
-| Bergantung pada | WO-005 |
+| Bergantung pada | WO-012 |
 
 ## 1. Tujuan
 Implementasi ekstraksi fitur deterministik sesuai MASTER_PROJECT.md §3.4.
@@ -50,4 +51,4 @@ Implementasi ekstraksi fitur deterministik sesuai MASTER_PROJECT.md §3.4.
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

@@ -12,7 +12,8 @@
 | Judul | Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah |
 | Subjek email pengumpulan | `IM_UAS_2_Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah` |
 | Tujuan email | (lihat PDF panduan UAS) |
-| Waktu pengumpulan | **Saat UAS IM berlangsung** — tidak sebelum, tidak sesudah |
+| Waktu pengumpulan | **Rabu, 16 Desember 2026 — saat UAS IM berlangsung** (tidak sebelum, tidak sesudah) |
+| Rencana proyek | [`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md) — timeline, Gantt, seluruh WO |
 | Tempat pengerjaan | **Lab. SSTK saja** (tidak boleh dikerjakan di luar lab) |
 | Luaran | (1) Laporan akhir `.pdf` dengan bookmark bab/sub-bab, (2) Video demo (link di dalam laporan) |
 | Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 *(nama repo memakai no. topik, bukan no. kelompok)* |
@@ -204,6 +205,7 @@ Penamaan file Drive: `YYYYMMDD_WO-XXX_deskripsi_singkat.ext` → contoh `2026120
 ```
 PWV-Kelompok12/
 ├── MASTER_PROJECT.md        ← file ini (konsep, aturan, history)
+├── docs/PROJECT_PLAN.md     ← rencana, timeline & Gantt chart
 ├── README.md                ← ringkasan singkat + cara menjalankan
 ├── .gitignore
 ├── work-orders/             ← hasil pengerjaan kelompok (lihat §6)
@@ -269,19 +271,18 @@ Folder `work-orders/` adalah *papan kanban berbasis folder*: status WO = folder 
 
 ## 8. Rencana Kerja & Milestone
 
-> Tanggal UAS: **_(isi)_**. Isi kolom tanggal sesuai jadwal lab SSTK.
+> **UAS IM: Rabu, 16 Desember 2026** (pengumpulan saat UAS). Rencana lengkap — jadwal harian, **Gantt chart**,
+> RACI, jalur kritis & rencana cadangan — ada di **[`docs/PROJECT_PLAN.md`](docs/PROJECT_PLAN.md)**.
 
-| Milestone | Isi | WO terkait | Target | Status |
+| Milestone / Gate | Isi | WO terkait | Target | Status |
 |---|---|---|---|---|
-| M0 Setup | Repo, Drive, pembagian tugas, konfirmasi interpretasi rubrik | WO-001 | _(tgl)_ | ⬜ |
-| M1 Desain | Studi literatur, spesifikasi, blok diagram, skematik & BOM | WO-002, WO-003 | _(tgl)_ | ⬜ |
-| M2 Hardware | Rangkaian 2 kanal jalan, penempatan sensor & shielding | WO-004 | _(tgl)_ | ⬜ |
-| M3 Akuisisi | Firmware sampling simultan + streaming serial | WO-005 | _(tgl)_ | ⬜ |
-| M4 Pemrosesan | Filter digital, deteksi foot, TDOA, PWV | WO-006 | _(tgl)_ | ⬜ |
-| M5 GUI | Plot dual, marker Δt, input jarak, tren PWV | WO-007 | _(tgl)_ | ⬜ |
-| M6 Kalibrasi | Uji K1–K7, tabel statistik | WO-008 | _(tgl)_ | ⬜ |
-| M7 Laporan & Video | Laporan ≤ 8 hlm inti + video demo | WO-009, WO-010 | _(tgl)_ | ⬜ |
-| M8 Final | Checklist §13, tag `v1.0-final` | — | Hari UAS | ⬜ |
+| M0 Kick-off | Repo, Drive, pembagian tugas | WO-001 | Rab 02/12 | 🟨 |
+| G1 Design Freeze | Spesifikasi final, skematik + simulasi, BOM, komponen tersedia | WO-002, WO-003, WO-011 | Jum 04/12 | ⬜ |
+| G2 Hardware & Akuisisi | 2 kanal PPG jalan, firmware stream ≥ 500 Hz, data sintetis siap | WO-004, WO-005, WO-012 | Rab 09/12 | ⬜ |
+| G3 End-to-End | Sensor → GUI real-time (Δt & PWV), algoritma selesai | WO-006, WO-007, WO-013 | Jum 11/12 | ⬜ |
+| G4 Data Lengkap | Uji K1–K7 + statistik, video direkam | WO-008, WO-010 | Sen 14/12 | ⬜ |
+| G5 Freeze Final | PDF final + bookmark, video online, tag `v1.0-final` | WO-009, WO-010, WO-014 | Sel 15/12 15.00 | ⬜ |
+| M8 Submit | Kirim email **saat UAS** | WO-014 | **Rab 16/12** | ⬜ |
 
 Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 
@@ -312,6 +313,7 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | 2026-12-02 | Rahul + Rakai | WO-001 | Repo GitHub `raaahl15/PWV-Kelompok12` dibuat & struktur proyek di-push | Link repo di header | Invite collaborator, proteksi `main`, share Drive |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Koreksi: kelompok **2** (topik 12). Isi nama & NIM anggota, ubah subjek email & folder Drive jadi `IM_UAS_2_PWV` | Commit ini | Sepakati peran A/B/C |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Penetapan ketua kelompok: Rahul | — | Sepakati peran A/B/C, invite collaborator |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Menyusun PROJECT_PLAN v1.0 (timeline 2–16 Des, Gantt, RACI, jalur kritis, contingency); menambah WO-011 s/d WO-014; jadwal & PIC semua WO diisi; WO-001 → in-progress | `docs/PROJECT_PLAN.md` | G1 Design Freeze Jum 04/12 |
 | | | | | | |
 
 ---

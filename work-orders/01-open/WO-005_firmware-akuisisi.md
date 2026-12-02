@@ -5,12 +5,13 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | B |
-| Reviewer | _(isi)_ |
-| Milestone | M3 |
+| Assignee (PIC) | Rahul |
+| Reviewer | Amanda |
+| Milestone | G2 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Ekstraksi Fitur |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-04 |
+| Target selesai | 2026-12-08 |
 | Branch Git | `wo-005-firmware-akuisisi` |
 | Bergantung pada | WO-003 |
 
@@ -48,4 +49,4 @@ Membuat firmware sampling 2 kanal dengan timer interrupt (≥ 500 Hz/kanal) dan 
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |

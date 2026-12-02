@@ -5,14 +5,15 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Sedang |
-| Assignee (PIC) | C (semua tampil) |
-| Reviewer | _(isi)_ |
-| Milestone | M7 |
+| Assignee (PIC) | Hanna (semua tampil) |
+| Reviewer | Rahul |
+| Milestone | G5 — lihat docs/PROJECT_PLAN.md |
 | Kriteria rubrik | Laporan & Demo |
 | Dibuat | 2026-12-02 |
-| Target selesai | _(isi)_ |
+| Mulai | 2026-12-14 |
+| Target selesai | 2026-12-15 |
 | Branch Git | `wo-010-video-demo` |
-| Bergantung pada | WO-007, WO-008 |
+| Bergantung pada | WO-013 |
 
 ## 1. Tujuan
 Merekam demo dari pemasangan sensor hingga tampilan PWV di GUI.
@@ -46,4 +47,4 @@ Merekam demo dari pemasangan sensor hingga tampilan PWV di GUI.
 ## 7. Riwayat Revisi
 | Rev | Tanggal | Oleh | Perubahan |
 |---|---|---|---|
-| A | 2026-12-02 | Ketua | Dibuat (backlog awal) |
+| A | 2026-12-02 | Rahul + Rakai | Dibuat (backlog awal); jadwal & PIC diisi sesuai PROJECT_PLAN v1.0 |
