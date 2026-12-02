@@ -47,7 +47,7 @@
 | **C** | Hanna Priscylla Adoe | 23/520117/TK/57319 | **GUI, Kalibrasi & Dokumentasi** — antarmuka Python, uji kalibrasi & statistik, editor laporan & video | Kalibrasi (25%), UI (15%), Laporan (15%) |
 
 > ⚠️ Pembagian peran A/B/C di atas masih **usulan** (urut sesuai daftar) — silakan ditukar sesuai kesepakatan.
-> Ketua kelompok / *integrator* (yang merge ke `main`): **_(isi)_** · Pemilik repo & folder Drive: Rahul
+> **Ketua kelompok / integrator** (yang merge ke `main`, pemilik repo & folder Drive): **Rahul Ghulam Hidayatulloh**
 > Semua anggota tetap ikut uji coba & review — peran di atas adalah *penanggung jawab*, bukan satu-satunya yang mengerjakan.
 
 ---
@@ -311,6 +311,7 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | 2026-12-02 | Rahul + Rakai | WO-001 | Membuat folder Google Drive `IM_UAS_2_PWV` + 6 subfolder (§4.2), upload MASTER_PROJECT.md & zip | Link Drive di header | Buat repo GitHub (manual), share Drive ke anggota |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Repo GitHub `raaahl15/PWV-Kelompok12` dibuat & struktur proyek di-push | Link repo di header | Invite collaborator, proteksi `main`, share Drive |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Koreksi: kelompok **2** (topik 12). Isi nama & NIM anggota, ubah subjek email & folder Drive jadi `IM_UAS_2_PWV` | Commit ini | Sepakati peran A/B/C |
+| 2026-12-02 | Rahul + Rakai | WO-001 | Penetapan ketua kelompok: Rahul | — | Sepakati peran A/B/C, invite collaborator |
 | | | | | | |
 
 ---

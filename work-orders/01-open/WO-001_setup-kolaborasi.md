@@ -5,7 +5,7 @@
 | Status | OPEN |
 | Revisi | Rev A |
 | Prioritas | Tinggi |
-| Assignee (PIC) | Rahul (pemilik repo & Drive) |
+| Assignee (PIC) | Rahul (ketua) |
 | Reviewer | _(isi)_ |
 | Milestone | M0 |
 | Kriteria rubrik | Laporan & Demo |
