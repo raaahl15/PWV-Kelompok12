@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Arduino / PlatformIO
+.pio/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# File besar -> simpan di Google Drive
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+data/raw/*_big*.csv
+
+# Rahasia
+.env
+*credentials*.json
