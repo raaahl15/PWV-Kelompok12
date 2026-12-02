@@ -8,7 +8,7 @@ Dua sensor PPG (jari tangan & jari kaki) → filter aktif 2 kanal → ADC simult
 
 ## Mulai cepat
 ```bash
-git clone <url-repo>
+git clone https://github.com/raaahl15/PWV-Kelompok12.git
 cd PWV-Kelompok12
 git checkout -b wo-XXX-nama-tugas
 ```

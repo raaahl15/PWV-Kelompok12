@@ -14,7 +14,7 @@
 | Waktu pengumpulan | **Saat UAS IM berlangsung** — tidak sebelum, tidak sesudah |
 | Tempat pengerjaan | **Lab. SSTK saja** (tidak boleh dikerjakan di luar lab) |
 | Luaran | (1) Laporan akhir `.pdf` dengan bookmark bab/sub-bab, (2) Video demo (link di dalam laporan) |
-| Repo GitHub | `https://github.com/<org-atau-user>/PWV-Kelompok12` ← *isi setelah repo dibuat* |
+| Repo GitHub | https://github.com/raaahl15/PWV-Kelompok12 |
 | Folder Google Drive | https://drive.google.com/drive/folders/1h9gUXwccDeIu5LLPdrteu1EMHQYjmgvE |
 | Versi dokumen | v0.1 — 2026-12-02 |
 
@@ -307,6 +307,7 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 |---|---|---|---|---|---|
 | 2026-12-02 | _(Ketua)_ | WO-001 | Membuat konsep sistem, struktur repo, MASTER_PROJECT.md, template & backlog WO-001 s/d WO-010 | Commit awal repo | Buat repo GitHub & folder Drive, isi nama anggota |
 | 2026-12-02 | _(Ketua)_ + Rakai | WO-001 | Membuat folder Google Drive `IM_UAS_12_PWV` + 6 subfolder (§4.2), upload MASTER_PROJECT.md & zip | Link Drive di header | Buat repo GitHub (manual), share Drive ke anggota |
+| 2026-12-02 | _(Ketua)_ + Rakai | WO-001 | Repo GitHub `raaahl15/PWV-Kelompok12` dibuat & struktur proyek di-push | Link repo di header | Invite collaborator, proteksi `main`, share Drive |
 | | | | | | |
 
 ---
