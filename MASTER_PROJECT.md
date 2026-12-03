@@ -336,6 +336,7 @@ Legenda: ⬜ belum · 🟨 jalan · 🟦 review · ✅ selesai
 | 2026-12-02 | Rahul + Rakai | WO-001 | Sistem terintegrasi Drive + GitHub: WO jadi Google Docs di `00_Work_Orders`, Tracker Google Sheet (WO, Gantt, History Log, Antrian ke GitHub), folder `00_Inbox_ke_GitHub`, panduan `docs/SISTEM_INTEGRASI.md` | Folder Drive | Share Drive ke Amanda & Hanna |
 | 2026-12-02 | Rahul | WO-001 | Link folder Drive dibagikan ke grup WA dengan akses publik sementara (D-06) | Grup WA | Amanda & Hanna jadi Editor, lalu tutup link |
 | 2026-12-02 | Rahul + Rakai | WO-001 | Broadcast WA kick-off dibuat; rekap sesi dicatat | `docs/BROADCAST_WA.md`, `docs/LOG_SESI_2026-12-02.md` | Kirim broadcast; G1 Jum 04/12 |
+| 2026-12-03 | Rahul + Rakai | WO-009 | Template laporan Google Docs dibuat (format mengikuti dokumen referensi; struktur sesuai panduan tugas) | Drive `01_Laporan/Laporan_Akhir_IM_UAS_2_PWV (TEMPLATE)` · `report/README.md` | Sisipkan logo UGM; PIC mengisi subbab |
 | | | | | | |
 
 ---
