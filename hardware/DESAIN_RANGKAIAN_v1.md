@@ -75,3 +75,15 @@ Nilai pengganti boleh, **asal CH1 dan CH2 persis sama**. Cf2 10 nF → 15,9 Hz; 
 | Dioda 1N4148 | 4 (opsional) |
 | Catu ±9 V (PSU lab / 2 baterai 9 V + konektor) | 1 set |
 | Breadboard, kabel jumper, lakban hitam, jepitan jari | secukupnya |
+
+## 9. Revisi v1.1 (2026-12-04) — menyesuaikan komponen yang ada
+Kapasitor tersedia hanya 100 nF, 4,7 µF, 10 µF; resistor 470 kΩ tidak ada. Tahap 2 diubah jadi **non-inverting** supaya HPF tetap rendah dengan kapasitor 10 µF.
+
+| Tahap | Komponen | Nilai | Hasil |
+|---|---|---|---|
+| 1. TIA (U1A) | Rf1 ∥ Cf1 antara pin 2–1 | 100 kΩ ∥ 100 nF | fc ≈ 15,9 Hz |
+| 2. HPF pasif | Cin pin 1 → pin 5 (+ ke pin 1); R pin 5 → GND | 10 µF; 100 kΩ | fc ≈ 0,16 Hz |
+| 2. Non-inverting (U1B) | Rf2 ∥ Cf2 antara pin 7–6; Rg pin 6 → GND | 100 kΩ ∥ 100 nF; 1 kΩ | Gain 1 + 100k/1k = 101, LPF ≈ 15,9 Hz |
+| 3. Level shift | Cc (− ke pin 7, + ke ESP32); bias & proteksi tetap | 10 µF | fc ≈ 0,32 Hz |
+
+Penguatan total ≈ 4,6× lebih kecil dari v1. Sinyal kecil → Rg 470 Ω / 220 Ω, atau Rf1 220 kΩ (fc TIA 7 Hz). Gelombang tidak terbalik lagi.
