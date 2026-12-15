@@ -1,14 +1,14 @@
 \chapter{DESKRIPSI SISTEM DAN DASAR PERANCANGAN}\label{bab:sistem}
 \section{Latar Belakang dan Prinsip Pengukuran PWV}\label{sec:prinsip}
 
-Kekakuan arteri meningkat seiring usia, hipertensi, dan diabetes, dan merupakan prediktor independen kejadian kardiovaskular serta mortalitas \cite{laurent2006,vlachopoulos2010}. Indikator kekakuan arteri yang paling banyak dipakai adalah kecepatan gelombang pulsa (\textit{pulse wave velocity}, PWV): makin kaku dinding arteri, makin cepat gelombang tekanan merambat. Standar acuan klinis adalah PWV karotis--femoralis \cite{vanbortel2012}, dengan nilai normal yang bergantung pada usia dan tekanan darah \cite{rvasc2010}. Karena pengukuran karotis--femoralis memerlukan tonometri dan operator terlatih, dikembangkan metode perifer yang lebih praktis, misalnya PWV brakial--pergelangan kaki \cite{yamashina2002}.
+Kekakuan arteri bertambah seiring usia dan lebih tinggi pada penderita hipertensi maupun diabetes. Kekakuan ini terbukti menjadi prediktor kejadian kardiovaskular dan kematian yang tidak bergantung pada faktor risiko lain \cite{laurent2006,vlachopoulos2010}. Cara yang paling umum untuk menilainya adalah mengukur kecepatan gelombang pulsa (\textit{pulse wave velocity}, PWV). Semakin kaku dinding arteri, semakin cepat gelombang tekanan merambat. Di klinik, acuan yang dipakai adalah PWV karotis--femoralis \cite{vanbortel2012}, dan nilai normalnya bergantung pada usia serta tekanan darah \cite{rvasc2010}. Pengukuran karotis--femoralis membutuhkan tonometri dan operator terlatih, sehingga banyak dikembangkan metode perifer yang lebih praktis, contohnya PWV brakial--pergelangan kaki \cite{yamashina2002}.
 
-Sistem ini mengukur PWV perifer dua titik memakai fotopletismografi (PPG), yaitu deteksi perubahan volume darah mikrovaskular secara optik \cite{allen2007,elgendi2012}. Dua sensor PPG dipasang di jari telunjuk tangan (CH1) dan ibu jari kaki (CH2). Gelombang pulsa dari jantung tiba lebih dulu di jari tangan karena lintasannya lebih pendek. PWV dihitung dari selisih panjang lintasan dan selisih waktu tiba (\textit{time difference of arrival}, TDOA):
+Pada proyek ini PWV diukur di dua titik perifer menggunakan fotopletismografi (PPG), yaitu metode optik untuk mendeteksi perubahan volume darah di pembuluh darah kecil \cite{allen2007,elgendi2012}. Sensor CH1 dipasang di jari telunjuk tangan dan CH2 di ibu jari kaki. Lintasan ke tangan lebih pendek, jadi gelombang pulsa sampai di jari tangan lebih dulu. PWV kemudian dihitung dari selisih panjang lintasan dibagi selisih waktu tibanya (\textit{time difference of arrival}, TDOA):
 \begin{equation}
 \mathrm{PWV} = \frac{\Delta L}{\Delta t} = \frac{L_\mathrm{kaki} - L_\mathrm{tangan}}{t_\mathrm{foot,CH2} - t_\mathrm{foot,CH1}}
 \label{eq:pwv}
 \end{equation}
-dengan $L_\mathrm{kaki}$ dan $L_\mathrm{tangan}$ jarak permukaan tubuh dari takik suprasternal ke titik sensor (m), dan $t_\mathrm{foot}$ waktu kaki (\textit{foot}) gelombang di tiap kanal (s). Kaki gelombang dipakai sebagai titik acuan karena relatif tidak terpengaruh pantulan gelombang \cite{chiu1991}. Karena kecepatan gelombang juga bergantung pada tekanan darah dan denyut jantung \cite{rvasc2010,lantelme2002}, sistem ini sekaligus menampilkan denyut jantung (HR).
+dengan $L_\mathrm{kaki}$ dan $L_\mathrm{tangan}$ jarak permukaan tubuh dari takik suprasternal ke titik sensor (m), dan $t_\mathrm{foot}$ waktu kaki (\textit{foot}) gelombang pada tiap kanal (s). Kaki gelombang dipakai sebagai acuan waktu karena bagian ini paling sedikit terpengaruh gelombang pantul \cite{chiu1991}. Kecepatan gelombang juga dipengaruhi tekanan darah dan denyut jantung \cite{rvasc2010,lantelme2002}, jadi alat ini juga menampilkan denyut jantung (HR).
 
 \section{Blok Diagram Sistem}\label{sec:blok}
 
@@ -19,12 +19,12 @@ dengan $L_\mathrm{kaki}$ dan $L_\mathrm{tangan}$ jarak permukaan tubuh dari taki
 \label{fig:blok}
 \end{figure}
 
-Gambar~\ref{fig:blok} memperlihatkan bahwa setiap kanal terdiri dari LED inframerah dan \textit{photodiode}, penguat transimpedansi (TIA), filter \textit{band-pass} aktif, dan penggeser level ke rentang ADC. Kedua kanal dibuat identik agar tunda rangkaian sama dan saling meniadakan pada $\Delta t$. Seluruh pengolahan sinyal dilakukan di ESP32: pencuplikan 500~Hz per kanal, filter digital, deteksi kaki gelombang, perhitungan $\Delta t$, PWV, dan HR. Hasilnya dikirim lewat USB ke laptop dan dibaca di Serial Monitor Arduino IDE, sedangkan bentuk gelombang dapat dilihat di Serial Plotter. Panjang lintasan $\Delta L$ dan perintah kalibrasi dimasukkan lewat papan ketik. Sistem tidak memakai baterai: semua catu berasal dari port USB laptop.
+Blok diagram sistem ditunjukkan pada Gambar~\ref{fig:blok}. Tiap kanal berisi LED inframerah dan \textit{photodiode}, penguat transimpedansi (TIA), filter \textit{band-pass} aktif, dan penggeser level supaya sinyal masuk ke rentang ADC. Kedua kanal dibuat sama persis agar tunda dari rangkaian juga sama dan hilang ketika dihitung selisihnya. Semua pengolahan sinyal dikerjakan oleh ESP32, mulai dari pencuplikan 500~Hz per kanal, filter digital, deteksi kaki gelombang, sampai perhitungan $\Delta t$, PWV, dan HR. Hasilnya dikirim lewat USB dan dibaca di Serial Monitor Arduino IDE, sedangkan bentuk gelombangnya dapat dilihat di Serial Plotter. Nilai $\Delta L$ dan perintah kalibrasi diketik dari laptop. Alat ini tidak memakai baterai karena semua catu diambil dari port USB laptop.
 
 \Needspace{13cm}
 \section{Spesifikasi Sensor dan Sistem}\label{sec:spek}
 
-Spesifikasi sensor optik, penguat, catu, dan sistem akuisisi yang dipakai pada kedua kanal dirangkum pada Tabel~\ref{tab:spek}.
+Spesifikasi sensor, penguat, catu, dan sistem akuisisi yang dipakai pada kedua kanal ditunjukkan pada Tabel~\ref{tab:spek}.
 
 \begin{table}[H]
 \centering
@@ -37,7 +37,7 @@ Spesifikasi sensor optik, penguat, catu, dan sistem akuisisi yang dipakai pada k
 \hline
 Sumber cahaya & LED IR 5 mm, 940 nm & Penetrasi jaringan lebih dalam dari cahaya tampak \cite{allen2007} \\
 \hline
-Detektor & \textit{Photodiode} 5 mm peka IR & Mode fotovoltaik (tanpa bias), \textit{noise} rendah \\
+Detektor & \textit{Photodiode} 5 mm peka IR & Mode fotovoltaik (tanpa bias) agar \textit{noise} rendah \\
 \hline
 Konfigurasi & Transmisif: LED di atas kuku, \textit{photodiode} di bantalan jari & Sinyal AC lebih besar dari mode reflektif \\
 \hline
@@ -56,19 +56,17 @@ Antarmuka & Serial USB 115200 baud & Serial Monitor (angka) dan Serial Plotter (
 \end{tabularx}
 \end{table}
 
-\catatan{Cek nomor komponen LED/photodiode yang dibeli dan lengkapi dari datasheet-nya.}
-
 
 \section{\textit{Detailed Engineering Design} (DED) Rangkaian}\label{sec:ded}
 \subsection{Tahapan Pengondisi Sinyal}\label{sec:tahap}
 
-Tahap 1 adalah TIA dengan \textit{photodiode} tanpa bias (katoda ke masukan \textit{inverting}, anoda ke VREF) yang mengubah arus foto menjadi tegangan $V = V_\mathrm{REF} + I_\mathrm{pd} R_\mathrm{f1}$. Kapasitor $C_\mathrm{f1}$ paralel membatasi pita atas dan menjaga kestabilan penguat \cite{webster2010}. Tahap 2 adalah filter lolos-tinggi pasif $C_\mathrm{in}$--$R_\mathrm{b}$ yang membuang komponen DC dan sebagian besar fluktuasi napas, diikuti penguat \textit{non-inverting} dengan $R_\mathrm{f2} \parallel C_\mathrm{f2}$ sebagai filter lolos-rendah. Tahap 3 menggeser sinyal ke titik tengah 1,65~V lewat kapasitor kopling dan pembagi tegangan, dengan dua dioda 1N4148 sebagai pelindung masukan ADC.
+Tahap 1 berupa TIA. \textit{Photodiode} dipasang tanpa bias, katodanya ke masukan \textit{inverting} dan anodanya ke VREF, sehingga arus foto diubah menjadi tegangan $V = V_\mathrm{REF} + I_\mathrm{pd} R_\mathrm{f1}$. Kapasitor $C_\mathrm{f1}$ yang diparalel dengan $R_\mathrm{f1}$ membatasi pita atas sekaligus menjaga penguat tetap stabil \cite{webster2010}. Tahap 2 terdiri dari filter lolos-tinggi pasif $C_\mathrm{in}$--$R_\mathrm{b}$ untuk membuang komponen DC dan sebagian besar fluktuasi akibat napas, lalu penguat \textit{non-inverting} dengan $R_\mathrm{f2} \parallel C_\mathrm{f2}$ yang sekaligus menjadi filter lolos-rendah. Tahap 3 menggeser sinyal ke 1,65~V melalui kapasitor kopling dan pembagi tegangan. Dua dioda 1N4148 dipasang untuk melindungi pin ADC.
 
-Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar $-2$~V dari pompa muatan (\textit{charge pump}) yang digerakkan sinyal PWM 20~kHz dari GPIO25 ESP32. Rentang masukan bersama op-amp JFET tidak mencapai rel negatifnya \cite{ti_tl082}, sehingga semua titik acuan masukan (anoda \textit{photodiode}, pin \textit{non-inverting} tahap 1, $R_\mathrm{b}$, dan $R_\mathrm{g}$) dipindahkan dari \textit{ground} ke tegangan acuan VREF 1,65~V hasil pembagi 1~k$\Omega$/1~k$\Omega$ dari 3,3~V. Dengan cara ini sinyal berayun di sekitar 1,65~V, jauh dari kedua rel catu. Catu total sekitar 7~V berada di bawah kondisi uji \textit{datasheet} TL082, sehingga konfigurasi ini bersifat eksperimental; tegangan rel diperiksa dengan multimeter sebelum pengukuran.
+Karena hanya memakai catu USB, TL082 diberi +5~V dari pin VIN dan sekitar $-2$~V dari pompa muatan (\textit{charge pump}) yang digerakkan PWM 20~kHz dari GPIO25 ESP32. Rentang masukan op-amp JFET tidak sampai ke rel negatifnya \cite{ti_tl082}, jadi semua titik acuan masukan (anoda \textit{photodiode}, pin \textit{non-inverting} tahap 1, $R_\mathrm{b}$, dan $R_\mathrm{g}$) dipindah dari \textit{ground} ke VREF 1,65~V. VREF diambil dari pembagi 1~k$\Omega$/1~k$\Omega$ pada 3,3~V. Dengan begitu sinyal berayun di sekitar 1,65~V dan tidak mendekati kedua rel catu. Total catu sekitar 7~V ini masih di bawah kondisi uji pada \textit{datasheet} TL082, jadi konfigurasinya masih bersifat eksperimental. Sebelum pengukuran, tegangan rel selalu dicek dengan multimeter.
 
 \subsection{Perhitungan Nilai Komponen}\label{sec:komponen}
 
-Nilai komponen tiap tahap dan frekuensi potong yang dihasilkannya dihitung seperti pada Tabel~\ref{tab:komponen}.
+Perhitungan nilai komponen tiap tahap beserta frekuensi potongnya ditunjukkan pada Tabel~\ref{tab:komponen}.
 
 \begin{table}[htbp]
 \centering
@@ -122,4 +120,4 @@ VREF & 1 k$\Omega$ / 1 k$\Omega$ dari 3,3 V, 10 $\mu$F $\parallel$ 100 nF & $V =
 \label{fig:bode}
 \end{figure}
 
-Skematik satu kanal dan rangkaian catu ditunjukkan pada Gambar~\ref{fig:skematik} dan Gambar~\ref{fig:catu}. Simulasi fungsi alih (Gambar~\ref{fig:bode}) menghasilkan penguatan pita tengah 39{,}8~dB ($\times$97{,}9) dengan pita $-3$~dB 0{,}37--10{,}5~Hz, mencakup frekuensi denyut jantung 0,8--3~Hz dan harmonik utamanya. Pemindahan acuan dari \textit{ground} ke VREF tidak mengubah fungsi alih karena VREF adalah titik \textit{AC ground}. Pada 1,2~Hz, tunda grup rangkaian sebesar 69{,}9~ms. Tunda ini identik di kedua kanal bila komponennya sama, tetapi dengan toleransi resistor $\pm$5\,\%, kapasitor keramik $\pm$10\,\%, dan elektrolit $\pm$20\,\%, selisih tunda antarkanal pada 1,2~Hz memiliki simpangan baku 5{,}7~ms (95\,\% kasus $\leq$ 11{,}1~ms). Karena itu bias antarkanal wajib diukur (uji K3) dan dikoreksi.
+Skematik satu kanal ada pada Gambar~\ref{fig:skematik} dan rangkaian catunya pada Gambar~\ref{fig:catu}. Dari simulasi fungsi alih (Gambar~\ref{fig:bode}), penguatan pita tengah sebesar 39{,}8~dB ($\times$97{,}9) dengan pita $-3$~dB 0{,}37--10{,}5~Hz. Rentang ini sudah mencakup frekuensi denyut jantung 0,8--3~Hz beserta harmonik utamanya. Memindahkan acuan dari \textit{ground} ke VREF tidak mengubah fungsi alih karena VREF berlaku sebagai \textit{AC ground}. Tunda grup rangkaian pada 1,2~Hz sebesar 69{,}9~ms. Kalau komponen kedua kanal sama, tunda ini juga sama. Namun dengan toleransi resistor $\pm$5\,\%, kapasitor keramik $\pm$10\,\%, dan elektrolit $\pm$20\,\%, selisih tunda kedua kanal pada 1,2~Hz memiliki simpangan baku 5{,}7~ms (95\,\% kasus $\leq$ 11{,}1~ms). Oleh karena itu bias antarkanal perlu diukur lewat uji K3 lalu dikoreksi.

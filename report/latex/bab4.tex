@@ -1,7 +1,7 @@
 \chapter{ANALISIS KERJA DAN LIMITASI SISTEM}\label{bab:analisis}
 \section{Analisis Kinerja Sistem}\label{sec:kinerja}
 
-Ketidakpastian PWV pada satu rekaman diperkirakan dari tiga sumber utama yang saling bebas, digabung dengan akar jumlah kuadrat:
+Ketidakpastian PWV untuk satu rekaman diperkirakan dari tiga sumber utama yang dianggap saling bebas, lalu digabung dengan akar jumlah kuadrat:
 \begin{equation}
 \frac{u(\mathrm{PWV})}{\mathrm{PWV}} = \sqrt{\left(\frac{u(\Delta L)}{\Delta L}\right)^2 + \left(\frac{u(\Delta t)}{\Delta t}\right)^2 + \left(\frac{u(\mathrm{bias})}{\Delta t}\right)^2}
 \label{eq:ketidakpastian}
@@ -27,11 +27,11 @@ Bias K3 (SD antarpercobaan) & 0{,}17 ms & 0{,}19 \\
 \end{tabularx}
 \end{table}
 
-Berdasarkan Persamaan~(\ref{eq:ketidakpastian}) dan Tabel~\ref{tab:ketidakpastian}, ketidakpastian instrumen gabungan sekitar 1{,}2\,\% ($\pm$0{,}08~m/s), lebih kecil dari CV pengukuran berulang saat istirahat (2{,}3\,\%). Artinya variasi antarrekaman didominasi variasi fisiologis (HR, tekanan darah, napas) dan bukan oleh resolusi alat. Resolusi waktu pencuplikan 2~ms tidak membatasi karena kaki gelombang diinterpolasi sub-sampel (Subbab~\ref{sec:k4}), dan bias antarkanal yang hanya 0{,}86~ms sudah dikoreksi.
+Dari Persamaan~(\ref{eq:ketidakpastian}) dan Tabel~\ref{tab:ketidakpastian}, ketidakpastian gabungan alat sekitar 1{,}2\,\% ($\pm$0{,}08~m/s). Nilai ini lebih kecil dari CV pengukuran berulang saat istirahat (2{,}3\,\%), sehingga variasi antarrekaman lebih banyak disebabkan oleh variasi fisiologis (HR, tekanan darah, napas) daripada oleh keterbatasan alat. Resolusi waktu 2~ms juga tidak menjadi batasan karena kaki gelombang diinterpolasi sub-sampel (Subbab~\ref{sec:k4}), dan bias antarkanal sebesar 0{,}86~ms sudah dikoreksi.
 
-Pemeriksaan konsistensi data menunjukkan bahwa PWV yang tercatat secara sistematis sekitar 0,3\,\% lebih besar dari $10\,\Delta L/\Delta t$ median yang tercatat, setara dengan $\Delta L$ efektif 60{,}2~cm. Selisih ini kemungkinan berasal dari pencatatan $\Delta t$ dan PWV pada baris Serial Monitor yang berbeda atau dari pembulatan nilai $\Delta L$. Besarnya jauh di bawah ketidakpastian $\Delta L$ sehingga tidak memengaruhi kesimpulan, tetapi pencatatan sebaiknya diambil dari baris yang sama.
+Saat data dicek ulang, PWV yang tercatat selalu sekitar 0,3\,\% lebih besar dibanding $10\,\Delta L/\Delta t$ median yang tercatat, atau setara dengan $\Delta L$ efektif 60{,}2~cm. Kemungkinan ini terjadi karena $\Delta t$ dan PWV dicatat dari baris Serial Monitor yang berbeda, atau karena pembulatan $\Delta L$. Selisihnya jauh di bawah ketidakpastian $\Delta L$ sehingga tidak mengubah kesimpulan, tetapi ke depannya semua nilai sebaiknya dicatat dari baris yang sama.
 
-Sistem catu tanpa baterai berhasil menjalankan TL082 dari port USB. Konsekuensinya, ayunan keluaran op-amp terbatas pada catu sekitar 7~V dan bergantung pada tegangan USB laptop; bila sinyal terlalu besar, keluaran tahap 1 dapat jenuh di dekat rel +5~V.
+Catu tanpa baterai terbukti dapat menjalankan TL082 dari port USB. Kekurangannya, ayunan keluaran op-amp dibatasi oleh catu sekitar 7~V dan bergantung pada tegangan USB laptop. Kalau sinyal terlalu besar, keluaran tahap 1 bisa jenuh di dekat rel +5~V.
 
 \section{Limitasi Sistem}\label{sec:limitasi}
 
@@ -63,6 +63,6 @@ Sistem catu tanpa baterai berhasil menjalankan TL082 dari port USB. Konsekuensin
 \item Sistem pengukur PWV 2 titik berbasis dua sensor PPG, pengondisi sinyal TL082, dan ESP32 berhasil dibuat dan bekerja hanya dengan catu dari port USB laptop.
 \item Kalibrasi K3 menghasilkan bias antarkanal 0{,}86 $\pm$ 0{,}17~ms, kurang dari 1\,\% dari $\Delta t$ pengukuran, dan dikoreksi otomatis oleh firmware.
 \item Pada kondisi istirahat, PWV jari tangan--ibu jari kaki subjek sebesar 6,64 $\pm$ 0,15~m/s dengan CV 2,3\,\%, menunjukkan \textit{repeatability} yang baik.
-\item Setelah \textit{squat}, PWV naik 12,9\,\% menjadi 7,50 $\pm$ 0,29~m/s ($p < 0{,}001$) bersamaan dengan kenaikan HR, dan PWV berkorelasi kuat dengan HR ($r = 0{,}981$). Karena itu PWV harus diukur saat istirahat dan dilaporkan bersama HR.
+\item Setelah \textit{squat}, PWV naik 12,9\,\% menjadi 7,50 $\pm$ 0,29~m/s ($p < 0{,}001$) bersamaan dengan kenaikan HR, dan PWV berkorelasi kuat dengan HR ($r = 0{,}981$). Karena itu PWV sebaiknya diukur saat istirahat dan dilaporkan bersama nilai HR.
 \item Ketidakpastian instrumen gabungan sekitar 1{,}2\,\%, lebih kecil dari variasi fisiologis antarrekaman. Akurasi absolut belum tervalidasi karena tidak ada alat pembanding.
 \end{enumerate}
