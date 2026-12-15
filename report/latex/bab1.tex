@@ -1,9 +1,9 @@
 \chapter{DESKRIPSI SISTEM DAN DASAR PERANCANGAN}\label{bab:sistem}
 \section{Prinsip Pengukuran PWV}\label{sec:prinsip}
 
-Kekakuan arteri bertambah seiring usia, hipertensi, dan diabetes, dan terbukti menjadi prediktor kejadian kardiovaskular yang tidak bergantung pada faktor risiko lain \cite{laurent2006,vlachopoulos2010}. Kekakuan ini biasa dinilai dari kecepatan gelombang pulsa (\textit{pulse wave velocity}, PWV): semakin kaku arteri, semakin cepat gelombang tekanan merambat. Acuan klinisnya adalah PWV karotis--femoralis \cite{vanbortel2012,rvasc2010} yang membutuhkan tonometri, sehingga dikembangkan metode perifer yang lebih praktis \cite{yamashina2002}.
+Kekakuan arteri bertambah seiring usia, hipertensi, dan diabetes, dan terbukti menjadi prediktor kejadian kardiovaskular yang tidak bergantung pada faktor risiko lain \cite{laurent2006}. Kekakuan ini biasa dinilai dari kecepatan gelombang pulsa (\textit{pulse wave velocity}, PWV): semakin kaku arteri, semakin cepat gelombang tekanan merambat. Acuan klinisnya adalah PWV karotis--femoralis \cite{vanbortel2012,rvasc2010} yang membutuhkan tonometri, sehingga dikembangkan metode perifer yang lebih praktis \cite{yamashina2002}.
 
-Pada proyek ini PWV diukur dengan dua sensor fotopletismografi (PPG) \cite{allen2007,elgendi2012}, yaitu CH1 di jari telunjuk tangan dan CH2 di ibu jari kaki. Gelombang pulsa sampai di jari tangan lebih dulu karena lintasannya lebih pendek, sehingga
+Pada proyek ini PWV diukur dengan dua sensor fotopletismografi (PPG) \cite{allen2007}, yaitu CH1 di jari telunjuk tangan dan CH2 di ibu jari kaki. Gelombang pulsa sampai di jari tangan lebih dulu karena lintasannya lebih pendek, sehingga
 \begin{equation}
 \mathrm{PWV} = \frac{\Delta L}{\Delta t} = \frac{L_\mathrm{kaki} - L_\mathrm{tangan}}{t_\mathrm{foot,CH2} - t_\mathrm{foot,CH1}}
 \label{eq:pwv}
@@ -44,7 +44,7 @@ Penguat & TL082 (JFET), 1 IC per kanal & Impedansi masukan tinggi untuk TIA \cit
 \hline
 Catu & +5 V (VIN USB), $\approx-2$ V \textit{charge pump}, VREF 1,65 V & Tanpa baterai \\
 \hline
-ADC & ESP32 ADC1 12 bit, GPIO34/35, 500 Hz & Resolusi 2 ms, kaki diinterpolasi sub-sampel \cite{espressif_esp32} \\
+ADC & ESP32 ADC1 12 bit, GPIO34/35, 500 Hz & Resolusi 2 ms, kaki diinterpolasi sub-sampel \\
 \hline
 Antarmuka & Serial USB 115200 baud & Serial Monitor dan Serial Plotter \\
 \hline
