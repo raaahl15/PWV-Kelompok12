@@ -26,3 +26,4 @@ data/raw/*_big*.csv
 # Rahasia
 .env
 *credentials*.json
+report/Laporan_draf_simulasi.html
