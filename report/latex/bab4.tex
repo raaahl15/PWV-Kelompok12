@@ -56,3 +56,13 @@ Sistem catu tanpa baterai berhasil menjalankan TL082 dari port USB. Konsekuensin
 \item Memakai kapasitor film toleransi 1--5\,\% dan komponen berpasangan agar tunda kedua kanal identik.
 \item Menambahkan EKG sebagai acuan waktu jantung untuk mengukur \textit{pulse transit time} masing-masing lintasan.
 \end{enumerate}
+
+\section{Kesimpulan}\label{sec:kesimpulan}
+
+\begin{enumerate}[nosep]
+\item Sistem pengukur PWV 2 titik berbasis dua sensor PPG, pengondisi sinyal TL082, dan ESP32 berhasil dibuat dan bekerja hanya dengan catu dari port USB laptop.
+\item Kalibrasi K3 menghasilkan bias antarkanal 0{,}86 $\pm$ 0{,}17~ms, kurang dari 1\,\% dari $\Delta t$ pengukuran, dan dikoreksi otomatis oleh firmware.
+\item Pada kondisi istirahat, PWV jari tangan--ibu jari kaki subjek sebesar 6,64 $\pm$ 0,15~m/s dengan CV 2,3\,\%, menunjukkan \textit{repeatability} yang baik.
+\item Setelah \textit{squat}, PWV naik 12,9\,\% menjadi 7,50 $\pm$ 0,29~m/s ($p < 0{,}001$) bersamaan dengan kenaikan HR, dan PWV berkorelasi kuat dengan HR ($r = 0{,}981$). Karena itu PWV harus diukur saat istirahat dan dilaporkan bersama HR.
+\item Ketidakpastian instrumen gabungan sekitar 1{,}2\,\%, lebih kecil dari variasi fisiologis antarrekaman. Akurasi absolut belum tervalidasi karena tidak ada alat pembanding.
+\end{enumerate}

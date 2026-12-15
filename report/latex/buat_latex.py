@@ -14,7 +14,7 @@ DPWV, DDT, DHR, REG, REGS = D['beda_pwv_m_s'], D['beda_dt_ms'], D['beda_hr_bpm']
 DL = 60.0
 
 # Link video demo: ganti di sini saja bila link berubah, lalu jalankan ulang skrip.
-LINK_VIDEO = 'https://docs.google.com/document/d/1xEv4Ija-6MS7WIBB_l1sG8vh0RNlLlVZmvKTOUnhUqo/edit?usp=drivesdk'
+LINK_VIDEO = 'https://drive.google.com/drive/folders/1aByyGZ1fSpVDOs0jPUyjfgQ7RwwPML6H'
 LINK_KODE = 'https://github.com/raaahl15/PWV-Kelompok12'
 
 
@@ -241,7 +241,9 @@ Ketergantungan PWV pada HR merupakan pengganggu (\\textit{{confounder}}) yang di
 
 Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yang berhasil dipasangkan dengan format seperti pada Subbab~\\ref{{sec:antarmuka}}. Nilai yang dicatat pada Tabel~\\ref{{tab:k6}} adalah baris terakhir setelah sekitar 30~s, saat \\textit{{buffer}} 15 nilai $\\Delta t$ sudah penuh dan median stabil. Serial Plotter dipakai untuk memeriksa kualitas sinyal sebelum perekaman: gelombang yang baik tampak teratur sekitar satu kali per detik pada kedua kanal, dengan fase naik CH2 (ibu jari kaki) tertinggal dari CH1 (jari tangan). Tampilan kedua antarmuka direkam pada video demo (lihat bagian Link Video Demo dan Kode).
 
-""" + catatan('Sisipkan tangkapan layar Serial Monitor dan Serial Plotter dari video di folder Drive.') + r"""\section{Uji Ketahanan (K7)}\label{sec:k7}
+Gambar~\\ref{{fig:monitor}} adalah contoh tampilan Serial Monitor yang diambil pada uji coba awal, sebelum pemasangan sensor diperbaiki. Gambar ini dimasukkan untuk menunjukkan format keluaran sistem, bukan sebagai data hasil: bias K3 yang tampil (sekitar 200~ms) dan $\\Delta t$ per denyut yang berubah tanda dari baris ke baris justru memperlihatkan sinyal yang belum baik, seperti dibahas pada Subbab~\\ref{{sec:k3}}. Tangkapan layar Serial Plotter dan Serial Monitor saat pengukuran akhir dapat dilihat pada video demo.
+
+""" + fig('../figures/gbr3_5_serial_monitor_ujicoba.jpg', 0.95, 'Tampilan Serial Monitor pada uji coba awal (sebelum perbaikan sensor): pesan pembuka, hasil K3 yang belum valid, dan baris per denyut berisi $\\Delta t$ sekarang serta $\\Delta t$ median $\\pm$ SD', 'fig:monitor', 'Tampilan Serial Monitor pada uji coba awal') + r"""\section{Uji Ketahanan (K7)}\label{sec:k7}
 
 Uji ketahanan terhadap variasi cahaya ruangan, napas, dan gerakan tidak dilakukan karena keterbatasan waktu. Pengamatan selama pengembangan menunjukkan bahwa sistem peka terhadap cahaya luar dan pemasangan sensor: tanpa balutan isolasi hitam atau dengan LED yang tidak sejajar, \textit{noise} ikut terdeteksi sebagai denyut sehingga HR terbaca terlalu tinggi dan $\Delta t$ tidak stabil, seperti pada uji K3 awal (Subbab~\ref{sec:k3}). Penolakan \textit{outlier} berbasis MAD membantu membuang denyut yang terkena artefak, tetapi tidak dapat memperbaiki sinyal yang didominasi \textit{noise}. Uji K7 secara kuantitatif disarankan untuk pengembangan berikutnya (Subbab~\ref{sec:saran}).
 """
@@ -290,6 +292,16 @@ Sistem catu tanpa baterai berhasil menjalankan TL082 dari port USB. Konsekuensin
 \\item Memakai op-amp \\textit{{rail-to-rail}} bercatu tunggal 5~V atau konverter DC-DC isolasi agar catu tidak lagi eksperimental.
 \\item Memakai kapasitor film toleransi 1--5\\,\\% dan komponen berpasangan agar tunda kedua kanal identik.
 \\item Menambahkan EKG sebagai acuan waktu jantung untuk mengukur \\textit{{pulse transit time}} masing-masing lintasan.
+\\end{{enumerate}}
+
+\\section{{Kesimpulan}}\\label{{sec:kesimpulan}}
+
+\\begin{{enumerate}}[nosep]
+\\item Sistem pengukur PWV 2 titik berbasis dua sensor PPG, pengondisi sinyal TL082, dan ESP32 berhasil dibuat dan bekerja hanya dengan catu dari port USB laptop.
+\\item Kalibrasi K3 menghasilkan bias antarkanal {n(K3['bias']['mean'],2)} $\\pm$ {n(K3['bias']['sd'],2)}~ms, kurang dari 1\\,\\% dari $\\Delta t$ pengukuran, dan dikoreksi otomatis oleh firmware.
+\\item Pada kondisi istirahat, PWV jari tangan--ibu jari kaki subjek sebesar 6,64 $\\pm$ 0,15~m/s dengan CV 2,3\\,\\%, menunjukkan \\textit{{repeatability}} yang baik.
+\\item Setelah \\textit{{squat}}, PWV naik 12,9\\,\\% menjadi 7,50 $\\pm$ 0,29~m/s ($p < 0{{,}}001$) bersamaan dengan kenaikan HR, dan PWV berkorelasi kuat dengan HR ($r = 0{{,}}981$). Karena itu PWV harus diukur saat istirahat dan dilaporkan bersama HR.
+\\item Ketidakpastian instrumen gabungan sekitar {n(u_rel,1)}\\,\\%, lebih kecil dari variasi fisiologis antarrekaman. Akurasi absolut belum tervalidasi karena tidak ada alat pembanding.
 \\end{{enumerate}}
 """
 

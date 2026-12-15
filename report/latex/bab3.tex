@@ -198,7 +198,14 @@ Ketergantungan PWV pada HR merupakan pengganggu (\textit{confounder}) yang diken
 
 Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yang berhasil dipasangkan dengan format seperti pada Subbab~\ref{sec:antarmuka}. Nilai yang dicatat pada Tabel~\ref{tab:k6} adalah baris terakhir setelah sekitar 30~s, saat \textit{buffer} 15 nilai $\Delta t$ sudah penuh dan median stabil. Serial Plotter dipakai untuk memeriksa kualitas sinyal sebelum perekaman: gelombang yang baik tampak teratur sekitar satu kali per detik pada kedua kanal, dengan fase naik CH2 (ibu jari kaki) tertinggal dari CH1 (jari tangan). Tampilan kedua antarmuka direkam pada video demo (lihat bagian Link Video Demo dan Kode).
 
-\catatan{Sisipkan tangkapan layar Serial Monitor dan Serial Plotter dari video di folder Drive.}
+Gambar~\ref{fig:monitor} adalah contoh tampilan Serial Monitor yang diambil pada uji coba awal, sebelum pemasangan sensor diperbaiki. Gambar ini dimasukkan untuk menunjukkan format keluaran sistem, bukan sebagai data hasil: bias K3 yang tampil (sekitar 200~ms) dan $\Delta t$ per denyut yang berubah tanda dari baris ke baris justru memperlihatkan sinyal yang belum baik, seperti dibahas pada Subbab~\ref{sec:k3}. Tangkapan layar Serial Plotter dan Serial Monitor saat pengukuran akhir dapat dilihat pada video demo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/gbr3_5_serial_monitor_ujicoba.jpg}
+\caption[Tampilan Serial Monitor pada uji coba awal]{Tampilan Serial Monitor pada uji coba awal (sebelum perbaikan sensor): pesan pembuka, hasil K3 yang belum valid, dan baris per denyut berisi $\Delta t$ sekarang serta $\Delta t$ median $\pm$ SD}
+\label{fig:monitor}
+\end{figure}
 
 \section{Uji Ketahanan (K7)}\label{sec:k7}
 
