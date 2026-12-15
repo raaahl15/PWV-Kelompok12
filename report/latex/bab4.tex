@@ -1,0 +1,58 @@
+\chapter{ANALISIS KERJA DAN LIMITASI SISTEM}\label{bab:analisis}
+\section{Analisis Kinerja Sistem}\label{sec:kinerja}
+
+Ketidakpastian PWV pada satu rekaman diperkirakan dari tiga sumber utama yang saling bebas, digabung dengan akar jumlah kuadrat:
+\begin{equation}
+\frac{u(\mathrm{PWV})}{\mathrm{PWV}} = \sqrt{\left(\frac{u(\Delta L)}{\Delta L}\right)^2 + \left(\frac{u(\Delta t)}{\Delta t}\right)^2 + \left(\frac{u(\mathrm{bias})}{\Delta t}\right)^2}
+\label{eq:ketidakpastian}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Anggaran ketidakpastian PWV (kondisi istirahat)}
+\label{tab:ketidakpastian}
+\small
+\begin{tabularx}{\textwidth}{|Y|P{4.2cm}|P{3.2cm}|}
+\hline
+\textbf{Sumber} & \textbf{Nilai} & \textbf{Ketidakpastian relatif (\%)} \\
+\hline
+$\Delta L$ (pita ukur, titik anatomi) & $\pm$0,5 cm dari 60 cm & 0{,}83 \\
+\hline
+$\Delta t$ median (SD per denyut $\approx$ 2{,}34 ms, 15 nilai) & $1{,}253 \times \mathrm{SD}/\sqrt{15} \approx$ 0{,}76 ms & 0{,}83 \\
+\hline
+Bias K3 (SD antarpercobaan) & 0{,}17 ms & 0{,}19 \\
+\hline
+\textbf{Gabungan} & $\pm$0{,}08 m/s & \textbf{1{,}19} \\
+\hline
+\end{tabularx}
+\end{table}
+
+Berdasarkan Persamaan~(\ref{eq:ketidakpastian}) dan Tabel~\ref{tab:ketidakpastian}, ketidakpastian instrumen gabungan sekitar 1{,}2\,\% ($\pm$0{,}08~m/s), lebih kecil dari CV pengukuran berulang saat istirahat (2{,}3\,\%). Artinya variasi antarrekaman didominasi variasi fisiologis (HR, tekanan darah, napas) dan bukan oleh resolusi alat. Resolusi waktu pencuplikan 2~ms tidak membatasi karena kaki gelombang diinterpolasi sub-sampel (Subbab~\ref{sec:k4}), dan bias antarkanal yang hanya 0{,}86~ms sudah dikoreksi.
+
+Pemeriksaan konsistensi data menunjukkan bahwa PWV yang tercatat secara sistematis sekitar 0,3\,\% lebih besar dari $10\,\Delta L/\Delta t$ median yang tercatat, setara dengan $\Delta L$ efektif 60{,}2~cm. Selisih ini kemungkinan berasal dari pencatatan $\Delta t$ dan PWV pada baris Serial Monitor yang berbeda atau dari pembulatan nilai $\Delta L$. Besarnya jauh di bawah ketidakpastian $\Delta L$ sehingga tidak memengaruhi kesimpulan, tetapi pencatatan sebaiknya diambil dari baris yang sama.
+
+Sistem catu tanpa baterai berhasil menjalankan TL082 dari port USB. Konsekuensinya, ayunan keluaran op-amp terbatas pada catu sekitar 7~V dan bergantung pada tegangan USB laptop; bila sinyal terlalu besar, keluaran tahap 1 dapat jenuh di dekat rel +5~V.
+
+\section{Limitasi Sistem}\label{sec:limitasi}
+
+\begin{enumerate}[nosep]
+\item Pengukuran hanya pada satu subjek, sehingga hasil menunjukkan \textit{repeatability} dan respons fisiologis, bukan nilai yang dapat digeneralisasi ke populasi.
+\item Tidak ada alat pembanding PWV atau tekanan darah, sehingga akurasi absolut PWV belum tervalidasi dan pengaruh tekanan darah tidak dapat dipisahkan dari pengaruh HR.
+\item PWV jari tangan--kaki mencakup arteri perifer muskular dan arteriol, sehingga nilainya tidak setara dengan PWV karotis--femoralis acuan klinis \cite{laurent2006,vanbortel2012}.
+\item $\Delta L$ diukur pada permukaan tubuh sebagai pendekatan panjang lintasan arteri sebenarnya, keterbatasan yang sama dengan metode brakial--pergelangan kaki \cite{yamashina2002}.
+\item Uji K1, K2, dan K7 tidak dilakukan; K4 hanya diverifikasi dengan simulasi.
+\item Catu TL082 sekitar 7~V berada di bawah kondisi uji \textit{datasheet} dan bergantung pada tegangan port USB.
+\item Amplitudo PPG di jari kaki kecil dan sangat dipengaruhi suhu serta vasokonstriksi perifer; sensor juga peka terhadap cahaya luar dan pergeseran posisi.
+\item Waktu perekaman setelah \textit{squat} tidak distandarkan secara ketat sehingga setiap rekaman mewakili tahap pemulihan yang berbeda.
+\end{enumerate}
+
+\section{Saran Pengembangan}\label{sec:saran}
+
+\begin{enumerate}[nosep]
+\item Mengukur lebih banyak subjek dengan variasi usia untuk melihat hubungan PWV dengan usia.
+\item Menambahkan pengukuran tekanan darah dan membandingkan dengan alat PWV komersial untuk validasi akurasi.
+\item Melakukan uji ketahanan K7 secara kuantitatif: variasi cahaya ruangan, napas dalam, dan gerakan kecil.
+\item Memakai op-amp \textit{rail-to-rail} bercatu tunggal 5~V atau konverter DC-DC isolasi agar catu tidak lagi eksperimental.
+\item Memakai kapasitor film toleransi 1--5\,\% dan komponen berpasangan agar tunda kedua kanal identik.
+\item Menambahkan EKG sebagai acuan waktu jantung untuk mengukur \textit{pulse transit time} masing-masing lintasan.
+\end{enumerate}

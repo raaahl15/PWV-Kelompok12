@@ -1,0 +1,100 @@
+\chapter{METODOLOGI}\label{bab:metode}
+\section{Subjek, Setup, dan Penempatan Sensor}\label{sec:setup}
+
+Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 2026. Sensor dipasang dalam mode transmisif: LED IR di atas kuku menghadap ke bawah dan \textit{photodiode} di bantalan jari menghadap ke atas, sejajar pada ruas jari terluar. CH1 dipasang di jari telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Kedua sensor dijepit ringan agar aliran darah tidak terhambat dan ditutup kain hitam untuk menghalangi cahaya ruangan. Subjek duduk tenang dengan tangan dan kaki diam selama perekaman.
+
+Panjang lintasan diukur dengan pita ukur pada permukaan tubuh. $L_\mathrm{tangan}$ diukur dari takik suprasternal ke bahu, lalu sepanjang lengan hingga ujung jari telunjuk. $L_\mathrm{kaki}$ diukur dari takik suprasternal melalui bagian depan tubuh ke lipat paha, lalu sepanjang tungkai hingga ujung ibu jari kaki. Masing-masing diukur tiga kali dan dirata-rata, dan diperoleh $\Delta L = L_\mathrm{kaki} - L_\mathrm{tangan} = 60$~cm. Nilai ini dimasukkan ke ESP32 dengan perintah \texttt{L60}.
+
+\catatan{Sisipkan foto setup asli: posisi subjek, kedua sensor, breadboard, dan laptop.}
+
+\section{Akuisisi Data}\label{sec:akuisisi}
+
+ESP32 membaca GPIO34 dan GPIO35 (ADC1) dengan resolusi 12 bit dan atenuasi 11~dB \cite{espressif_esp32}. Pencuplikan dijadwalkan setiap 2000~$\mu$s (500~Hz) berbasis penghitung \texttt{micros()}. Kedua kanal dibaca berurutan sehingga ada selisih waktu baca puluhan mikrodetik; nilai ini jauh di bawah periode cuplik dan ikut terkoreksi oleh uji K3. Saat program dimulai, ESP32 juga membangkitkan PWM 20~kHz dengan \textit{duty cycle} 50\,\% di GPIO25 untuk menggerakkan \textit{charge pump} catu negatif.
+
+\section{Ekstraksi Fitur dan Perhitungan TDOA}\label{sec:algoritma}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/gbr2_2_algoritma_esp32.png}
+\caption{Diagram alir algoritma pengolahan sinyal di ESP32}
+\label{fig:algoritma}
+\end{figure}
+
+Alur pengolahan ditunjukkan pada Gambar~\ref{fig:algoritma}. Setiap sampel difilter secara waktu-nyata dengan \textit{biquad} lolos-tinggi 0,5~Hz dan lolos-rendah 10~Hz. Filter ini kausal sehingga menambah tunda fasa, tetapi koefisiennya sama persis di kedua kanal sehingga tunda tersebut saling meniadakan pada $\Delta t$. Kaki gelombang dicari secara \textit{streaming}: turunan sinyal dibandingkan dengan ambang 0,5 kali turunan maksimum terbaru, dengan masa refrakter 0,33~s dan pemeriksaan amplitudo minimal 0,5 kali amplitudo rata-rata untuk menolak \textit{noise}. Pada setiap fase naik, titik kemiringan maksimum dicari dalam jendela 250~ms dan lembah sebelumnya dalam jendela 300~ms. Waktu kaki ditentukan dengan metode perpotongan tangen \cite{chiu1991}:
+\begin{equation}
+t_\mathrm{foot} = t_\mathrm{maks} - \frac{y_\mathrm{maks} - y_\mathrm{lembah}}{\mathrm{kemiringan}_\mathrm{maks}}
+\label{eq:tangen}
+\end{equation}
+
+Cara ini memberi estimasi waktu sub-sampel. Tiap kaki CH2 dipasangkan dengan kaki CH1 terdekat yang belum terpakai dalam jendela $-50$ sampai 400~ms. Lima belas nilai $\Delta t$ terakhir disimpan; nilai yang menyimpang lebih dari $3 \times 1{,}4826 \times \mathrm{MAD}$ dari median dibuang \cite{leys2013}, lalu median sisanya dikurangi bias K3. PWV dihitung dengan Persamaan~(\ref{eq:pwv}); dengan $\Delta L$ dalam cm dan $\Delta t$ dalam ms menjadi $\mathrm{PWV} = 10\,\Delta L/\Delta t$ (m/s). HR dihitung dari median delapan interval antarkaki CH1 terakhir yang bernilai 0,33--2~s, $\mathrm{HR} = 60/\mathrm{RR}$.
+
+\section{Desain Antarmuka}\label{sec:antarmuka}
+
+Antarmuka memakai Serial Monitor dan Serial Plotter bawaan Arduino IDE pada 115200 baud, sehingga tidak perlu memasang program tambahan di laptop. Dalam mode monitor, setiap denyut yang berhasil dipasangkan menghasilkan satu baris berisi nomor denyut, $\Delta t$ denyut tersebut, $\Delta t$ median $\pm$ simpangan baku beserta jumlah nilai yang lolos saringan, PWV, dan HR. Dalam mode plotter, sinyal terfilter kedua kanal dikirim pada 100~Hz untuk melihat kualitas gelombang. Nilai $\Delta L$ dan bias K3 disimpan di memori \textit{flash} (NVS) ESP32 sehingga tidak hilang saat alat dimatikan. Perintah yang tersedia dirangkum pada Tabel~\ref{tab:perintah}.
+
+\begin{table}[htbp]
+\centering
+\caption{Perintah papan ketik pada Serial Monitor}
+\label{tab:perintah}
+\small
+\begin{tabularx}{\textwidth}{|P{2.2cm}|Y|}
+\hline
+\textbf{Perintah} & \textbf{Fungsi} \\
+\hline
+\texttt{L60} & Mengisi $\Delta L$ = 60 cm (angka bebas, dalam cm) \\
+\hline
+\texttt{k} & Menjalankan kalibrasi K3 selama 30 s dan menyimpan bias \\
+\hline
+\texttt{b0} & Mengembalikan bias K3 ke 0 \\
+\hline
+\texttt{p} & Mode plotter (gelombang CH1 dan CH2) \\
+\hline
+\texttt{m} & Mode monitor ($\Delta t$, PWV, HR per denyut) \\
+\hline
+\end{tabularx}
+\end{table}
+
+Contoh format satu baris keluaran mode monitor:
+
+\begin{center}
+\footnotesize\texttt{Denyut 25 | dt sekarang 90.4 ms | dt median 90.8 +- 2.1 ms (14/15) |}\\
+\footnotesize\texttt{PWV 6.63 m/s | HR 83 bpm}
+\end{center}
+
+Program GUI berbasis Python juga dibuat di repositori proyek sebagai alternatif tampilan, tetapi pengukuran pada laporan ini memakai Serial Monitor.
+
+\section{Prosedur Kalibrasi dan Pengujian}\label{sec:prosedur}
+
+\begin{table}[htbp]
+\centering
+\caption{Daftar uji kalibrasi dan pengujian}
+\label{tab:uji}
+\small
+\begin{tabularx}{\textwidth}{|P{0.9cm}|P{2.6cm}|Y|P{3.2cm}|}
+\hline
+\textbf{Kode} & \textbf{Uji} & \textbf{Metode} & \textbf{Status} \\
+\hline
+K1 & ADC $\rightarrow$ tegangan & Tegangan DC acuan diukur multimeter & Tidak dilakukan \\
+\hline
+K2 & Laju cuplik & Hitung sampel per 60 s & Tidak dilakukan; laju dijaga timer \texttt{micros()} \\
+\hline
+K3 & Bias antarkanal & Kedua sensor di dua jari tangan bersebelahan ($\Delta t \approx 0$), 30 s & Dilakukan, 5 kali \\
+\hline
+K4 & $\Delta t$ terprogram & Sinyal sintetis dengan $\Delta t$ 50--200 ms & Simulasi algoritma \\
+\hline
+K5 & Jarak $\Delta L$ & Pita ukur, 3 kali per lintasan & Dilakukan \\
+\hline
+K6 & \textit{Repeatability} dan respons fisiologis & 10 rekaman istirahat dan 10 rekaman setelah 20 kali \textit{squat} & Dilakukan \\
+\hline
+K7 & Ketahanan & Variasi cahaya, napas, gerak & Tidak dilakukan \\
+\hline
+\end{tabularx}
+\end{table}
+
+\textbf{K3.} Kedua sensor dipasang pada jari telunjuk dan jari tengah tangan yang sama sehingga gelombang pulsa tiba hampir bersamaan. Perintah \texttt{k} dijalankan dan ESP32 mengumpulkan $\Delta t$ selama 30~s, lalu menyimpan mediannya sebagai bias. Uji diulang lima kali; bias dari percobaan terakhir yang tersimpan dan dipakai pada pengukuran berikutnya.
+
+\textbf{K6.} Setelah K3, sensor CH2 dipindahkan ke ibu jari kaki dan $\Delta L$ diisi 60~cm. Pada kondisi istirahat, subjek duduk tenang sekitar 5 menit, lalu dilakukan 10 rekaman. Setiap rekaman dimulai dengan menekan tombol EN agar \textit{buffer} $\Delta t$ kosong, menunggu sekitar 30~s, lalu mencatat baris terakhir Serial Monitor ($\Delta t$ median, SD, PWV, HR). Pada kondisi setelah aktivitas, subjek melakukan 20 kali \textit{squat}, lalu duduk dan direkam dengan cara yang sama selama fase pemulihan (S1--S10).
+
+\catatan{Sesuaikan detail protokol squat (berapa sesi squat dan jeda antarrekaman) dengan yang benar-benar dilakukan.}
+
+Data dianalisis dengan Python (NumPy/SciPy \cite{virtanen2020}): rata-rata, simpangan baku (SD), koefisien variasi (CV = SD/rata-rata), uji-t Welch untuk membandingkan kondisi istirahat dan setelah \textit{squat}, serta regresi linear PWV terhadap HR. Uji K4 dilakukan dengan simulasi karena tidak tersedia pembangkit dua pulsa: sinyal PPG sintetis \cite{millasseau2006} dengan $\Delta t$ yang diketahui dilewatkan ke model rangkaian dan algoritma.

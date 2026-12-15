@@ -28,3 +28,16 @@ data/raw/*_big*.csv
 *credentials*.json
 report/Laporan_draf_simulasi.html
 report/Laporan_Akhir.html
+
+# LaTeX build
+report/latex/*.aux
+report/latex/*.log
+report/latex/*.toc
+report/latex/*.lof
+report/latex/*.lot
+report/latex/*.out
+report/latex/*.bbl
+report/latex/*.blg
+report/latex/*.fls
+report/latex/*.fdb_latexmk
+report/latex/*.nlo

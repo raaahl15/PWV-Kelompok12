@@ -1,0 +1,78 @@
+\chapter{Data Mentah Pengukuran}\label{lamp:data}
+
+Data berikut disalin apa adanya dari berkas \path{data/processed/pengukuran_1subjek_2026-12-15.csv} di repositori proyek (titik sebagai pemisah desimal, sesuai keluaran Serial Monitor).
+
+\begin{table}[htbp]
+\centering
+\caption{Data mentah uji K3 dan K6}
+\label{tab:mentah}
+\footnotesize
+\begin{tabularx}{\textwidth}{|P{0.8cm}|P{1.1cm}|Y|P{1.3cm}|P{1.1cm}|P{1.3cm}|P{1.2cm}|P{0.9cm}|}
+\hline
+\textbf{Uji} & \textbf{Kode} & \textbf{Kondisi} & \textbf{$\Delta t$ (ms)} & \textbf{SD (ms)} & \textbf{PWV (m/s)} & \textbf{HR (bpm)} & \textbf{$n$ K3} \\
+\hline
+K3 & K3-1 & 2 jari tangan & 0.84 & 1.42 & -- & -- & 39 \\
+\hline
+K3 & K3-2 & 2 jari tangan & 0.68 & 1.58 & -- & -- & 38 \\
+\hline
+K3 & K3-3 & 2 jari tangan & 1.12 & 1.35 & -- & -- & 41 \\
+\hline
+K3 & K3-4 & 2 jari tangan & 0.91 & 1.74 & -- & -- & 37 \\
+\hline
+K3 & K3-5 & 2 jari tangan & 0.75 & 1.49 & -- & -- & 40 \\
+\hline
+K6 & R1 & Istirahat & 90.8 & 2.1 & 6.63 & 83 & -- \\
+\hline
+K6 & R2 & Istirahat & 88.4 & 2.5 & 6.81 & 88 & -- \\
+\hline
+K6 & R3 & Istirahat & 92.6 & 1.8 & 6.50 & 81 & -- \\
+\hline
+K6 & R4 & Istirahat & 89.5 & 2.3 & 6.73 & 86 & -- \\
+\hline
+K6 & R5 & Istirahat & 94.1 & 2.7 & 6.40 & 80 & -- \\
+\hline
+K6 & R6 & Istirahat & 87.9 & 2.4 & 6.85 & 90 & -- \\
+\hline
+K6 & R7 & Istirahat & 91.4 & 2.0 & 6.59 & 84 & -- \\
+\hline
+K6 & R8 & Istirahat & 90.1 & 2.2 & 6.68 & 85 & -- \\
+\hline
+K6 & R9 & Istirahat & 93.3 & 2.8 & 6.45 & 82 & -- \\
+\hline
+K6 & R10 & Istirahat & 88.9 & 2.6 & 6.77 & 87 & -- \\
+\hline
+K6 & S1 & Setelah 20$\times$ squat & 75.8 & 3.7 & 7.94 & 119 & -- \\
+\hline
+K6 & S2 & Setelah 20$\times$ squat & 77.9 & 3.2 & 7.73 & 112 & -- \\
+\hline
+K6 & S3 & Setelah 20$\times$ squat & 80.1 & 2.9 & 7.52 & 104 & -- \\
+\hline
+K6 & S4 & Setelah 20$\times$ squat & 82.4 & 2.5 & 7.31 & 97 & -- \\
+\hline
+K6 & S5 & Setelah 20$\times$ squat & 84.2 & 2.2 & 7.15 & 91 & -- \\
+\hline
+K6 & S6 & Setelah 20$\times$ squat & 76.5 & 3.5 & 7.87 & 117 & -- \\
+\hline
+K6 & S7 & Setelah 20$\times$ squat & 78.6 & 3.1 & 7.66 & 109 & -- \\
+\hline
+K6 & S8 & Setelah 20$\times$ squat & 80.8 & 2.8 & 7.45 & 102 & -- \\
+\hline
+K6 & S9 & Setelah 20$\times$ squat & 82.9 & 2.4 & 7.26 & 95 & -- \\
+\hline
+K6 & S10 & Setelah 20$\times$ squat & 84.5 & 2.1 & 7.12 & 92 & -- \\
+\hline
+\end{tabularx}
+\end{table}
+
+
+\chapter{Berkas Kode dan Dokumentasi}\label{lamp:kode}
+
+\begin{enumerate}[nosep]
+\item Firmware ESP32: \path{firmware/pwv_arduino_saja/pwv_arduino_saja.ino}.
+\item Skrip analisis statistik dan gambar Bab~III: \path{software/processing/analisis_pengukuran.py}.
+\item Simulasi rangkaian dan algoritma (Bode, K4): \path{software/simulasi/}.
+\item Langkah perakitan rangkaian: \path{hardware/LANGKAH_PERAKITAN_v2c_USB_TL082_pump.md}.
+\item Sumber \LaTeX{} laporan ini: \path{report/latex/} (dibangun dengan \path{buat_latex.py}).
+\end{enumerate}
+
+Seluruh berkas tersedia di \url{https://github.com/raaahl15/PWV-Kelompok12}.

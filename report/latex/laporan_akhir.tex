@@ -1,0 +1,110 @@
+% Laporan Akhir UAS Instrumentasi Medis, Topik 12, Kelompok 2
+% Kelas: skripsidtntf (template DTNTF FT UGM, dari folder Project-Skripsi)
+% Isi bab dibangun oleh buat_latex.py dari data/processed/hasil_pengukuran.json
+% Compile: latexmk -pdf laporan_akhir.tex
+\documentclass[tugasakhir,satusetengahspasi]{skripsidtntf}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{icomma}
+\usepackage{float}
+\usepackage{etoolbox}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\AtBeginEnvironment{tabularx}{\singlespacing}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% Catatan untuk penyusun (kotak kuning). Ganti ke \tampilkancatatantrue untuk melihatnya.
+\newif\iftampilkancatatan
+\tampilkancatatanfalse
+\newcommand{\catatan}[1]{\iftampilkancatatan\par\noindent\colorbox{yellow!30}{\parbox{\dimexpr\textwidth-2\fboxsep}{\footnotesize\itshape [#1]}}\par\fi}
+
+\judul{Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah}
+\thselesai{2026}
+
+\begin{document}
+
+%------------------------------------------------ SAMPUL
+\makeatletter
+\begin{titlepage}
+\begin{center}
+{\normalfont\bfseries LAPORAN AKHIR UJIAN AKHIR SEMESTER\\ INSTRUMENTASI MEDIS}\par
+\vspace{1.0cm}
+{\normalfont\large\bfseries\MakeUppercase{\@judul}}\par
+\vspace{0.8cm}
+{\normalfont Disusun untuk memenuhi tugas Ujian Akhir Semester\\ mata kuliah Instrumentasi Medis\\ Topik 12 $\cdot$ Kelompok 2}\par
+\vfill
+\includegraphics[width=5cm]{logoUGM}
+\vfill
+{\normalfont Disusun oleh Kelompok 2:\\[4pt]
+\begin{tabular}{ll}
+Amanda Syahla Audreya & 23/513483/TK/56423\\
+Rahul Ghulam Hidayatulloh & 23/519760/TK/57266\\
+Hanna Priscylla Adoe & 23/520117/TK/57319
+\end{tabular}}\par
+\vspace{0.8cm}
+\begin{onehalfspace}
+{\normalfont\bfseries
+DEPARTEMEN TEKNIK NUKLIR DAN TEKNIK FISIKA\\
+FAKULTAS TEKNIK\\
+UNIVERSITAS GADJAH MADA\\
+YOGYAKARTA\\
+\@thselesai}
+\end{onehalfspace}
+\end{center}
+\end{titlepage}
+\makeatother
+
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+%------------------------------------------------ ANGGOTA
+\chapter*{DAFTAR ANGGOTA DAN PEMBAGIAN TUGAS}
+\addcontentsline{toc}{chapter}{DAFTAR ANGGOTA DAN PEMBAGIAN TUGAS}
+\noindent{\small
+\begin{tabularx}{\textwidth}{|P{0.5cm}|P{3.6cm}|P{2.3cm}|P{2.0cm}|Y|}
+\hline
+\textbf{No} & \textbf{Nama dan NIM} & \textbf{Peran} & \textbf{Bagian} & \textbf{Tugas dan kontribusi} \\ \hline
+1 & Amanda Syahla Audreya\newline 23/513483/TK/56423 & Perangkat keras dan optik & Bab I.3--I.4, II.1 & Rangkaian PPG 2 kanal, catu \textit{charge pump} dan VREF, penempatan sensor dan pelindung cahaya \\ \hline
+2 & Rahul Ghulam Hidayatulloh (Ketua)\newline 23/519760/TK/57266 & Firmware, algoritma, integrasi & Bab II.2--II.4, IV & Firmware ESP32 (akuisisi, filter, deteksi kaki gelombang, $\Delta t$, PWV, HR), pengambilan data, koordinasi \\ \hline
+3 & Hanna Priscylla Adoe\newline 23/520117/TK/57319 & Kalibrasi, analisis, dokumentasi & Bab II.5, III & Prosedur kalibrasi K3/K5, analisis statistik, video demo, penyuntingan laporan \\ \hline
+\end{tabularx}}
+\catatan{Sesuaikan kolom tugas dengan kontribusi akhir.}
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{bab1.tex}
+\input{bab2.tex}
+\input{bab3.tex}
+\input{bab4.tex}
+\input{link.tex}
+
+\begin{singlespace}
+\bibliographystyle{skripsi}
+\addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}
+\bibliography{pustaka}
+\end{singlespace}
+
+\appendix
+\addappheadtotoc
+\input{lampiran.tex}
+
+\end{document}
