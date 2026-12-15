@@ -8,14 +8,13 @@
 | Komponen | Jumlah/kanal | Kode warna |
 |---|---|---|
 | TL082 | 1 | — |
-| Resistor 100 kΩ | 4 (Rf1, Rb, Rf2, + 2 bias → total 5) | coklat-hitam-kuning |
+| Resistor 100 kΩ | 5 (Rf1, Rb, Rf2, bias atas, bias bawah) | coklat-hitam-kuning |
 | Resistor 1 kΩ | 2 (Rg, seri ADC) | coklat-hitam-merah |
 | Resistor 390 Ω | 1 (LED) | oranye-putih-coklat |
 | Kapasitor 100 nF (104) | 4 (Cf1, Cf2, 2 decoupling) | — |
 | Elektrolit 10 µF | 2 (Cin, Cc) | — |
 | 1N4148 | 2 | — |
 | LED IR + photodiode | 1 pasang | — |
-Resistor 100 kΩ total **5 per kanal** (Rf1, Rb, Rf2, bias atas, bias bawah).
 
 ## Patokan
 - **TL082** takik ke kiri: bawah kiri→kanan = pin **1 2 3 4**, atas kanan→kiri = pin **5 6 7 8**.
