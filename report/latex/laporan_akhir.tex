@@ -2,7 +2,7 @@
 % Kelas: skripsidtntf (template DTNTF FT UGM, dari folder Project-Skripsi)
 % Isi bab dibangun oleh buat_latex.py dari data/processed/hasil_pengukuran.json
 % Compile: latexmk -pdf laporan_akhir.tex
-\documentclass[tugasakhir,satusetengahspasi]{skripsidtntf}
+\documentclass[tugasakhir,satuspasi]{skripsidtntf}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -11,7 +11,7 @@
 \usepackage{icomma}
 \usepackage{float}
 \usepackage{etoolbox}
-\usepackage[section,above]{placeins}
+\usepackage{placeins}
 \usepackage{needspace}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
@@ -24,7 +24,7 @@
 \renewcommand{\topfraction}{0.9}
 \renewcommand{\bottomfraction}{0.8}
 \renewcommand{\textfraction}{0.1}
-\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\floatpagefraction}{0.85}
 \setcounter{topnumber}{3}
 \setcounter{totalnumber}{4}
 
@@ -89,8 +89,8 @@ YOGYAKARTA\\
 \hline
 \textbf{No} & \textbf{Nama dan NIM} & \textbf{Peran} & \textbf{Bagian} & \textbf{Tugas dan kontribusi} \\ \hline
 1 & Amanda Syahla Audreya\newline 23/513483/TK/56423 & Perangkat keras dan optik & Bab I.3--I.4, II.1 & Rangkaian PPG 2 kanal, catu \textit{charge pump} dan VREF, penempatan sensor dan pelindung cahaya \\ \hline
-2 & Rahul Ghulam Hidayatulloh\newline 23/519760/TK/57266 & Firmware, algoritma, integrasi & Bab II.2--II.4, IV & Firmware ESP32 (akuisisi, filter, deteksi kaki gelombang, $\Delta t$, PWV, HR), pengambilan data, koordinasi \\ \hline
-3 & Hanna Priscylla Adoe\newline 23/520117/TK/57319 & Kalibrasi, analisis, dokumentasi & Bab II.5, III & Prosedur kalibrasi K3/K5, analisis statistik, video demo, penyuntingan laporan \\ \hline
+2 & Rahul Ghulam Hidayatulloh\newline 23/519760/TK/57266 & Firmware, algoritma, integrasi & Bab II.2--II.3, IV & Firmware ESP32 (akuisisi, filter, deteksi kaki gelombang, $\Delta t$, PWV, HR), pengambilan data, koordinasi \\ \hline
+3 & Hanna Priscylla Adoe\newline 23/520117/TK/57319 & Kalibrasi, analisis, dokumentasi & Bab II.4, III & Prosedur kalibrasi K3/K5, analisis statistik, video demo, penyuntingan laporan \\ \hline
 \end{tabularx}}
 \catatan{Sesuaikan kolom tugas dengan kontribusi akhir.}
 
@@ -103,9 +103,16 @@ YOGYAKARTA\\
 \setcounter{page}{1}
 
 \input{bab1.tex}
+% Bab inti dibatasi 8 halaman: Bab II--IV disambung tanpa ganti halaman.
+\makeatletter
+\let\chapterasli\chapter
+\renewcommand{\chapter}{\par\Needspace{8\baselineskip}\addvspace{1.5em}\global\@topnum\z@\@afterindenttrue\secdef\@chapter\@schapter}
+\renewcommand{\@makechapterhead}[1]{{\parindent\z@\centering\normalfont\large\bfseries \@chapapp\space\thechapter\par\nobreak\vskip 3\p@ \MakeUppercase{#1}\par\nobreak\vskip 8\p@}}
+\makeatother
 \input{bab2.tex}
 \input{bab3.tex}
 \input{bab4.tex}
+\let\chapter\chapterasli
 \input{link.tex}
 
 \clearpage

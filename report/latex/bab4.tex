@@ -1,7 +1,7 @@
 \chapter{ANALISIS KERJA DAN LIMITASI SISTEM}\label{bab:analisis}
 \section{Analisis Kinerja Sistem}\label{sec:kinerja}
 
-Ketidakpastian PWV untuk satu rekaman diperkirakan dari tiga sumber utama yang dianggap saling bebas, lalu digabung dengan akar jumlah kuadrat:
+Ketidakpastian satu rekaman diperkirakan dari tiga sumber yang dianggap saling bebas:
 \begin{equation}
 \frac{u(\mathrm{PWV})}{\mathrm{PWV}} = \sqrt{\left(\frac{u(\Delta L)}{\Delta L}\right)^2 + \left(\frac{u(\Delta t)}{\Delta t}\right)^2 + \left(\frac{u(\mathrm{bias})}{\Delta t}\right)^2}
 \label{eq:ketidakpastian}
@@ -11,10 +11,10 @@ Ketidakpastian PWV untuk satu rekaman diperkirakan dari tiga sumber utama yang d
 \centering
 \caption{Anggaran ketidakpastian PWV (kondisi istirahat)}
 \label{tab:ketidakpastian}
-\small
-\begin{tabularx}{\textwidth}{|Y|P{4.2cm}|P{3.2cm}|}
+\footnotesize
+\begin{tabularx}{\textwidth}{|Y|P{4.2cm}|P{2.6cm}|}
 \hline
-\textbf{Sumber} & \textbf{Nilai} & \textbf{Ketidakpastian relatif (\%)} \\
+\textbf{Sumber} & \textbf{Nilai} & \textbf{Relatif (\%)} \\
 \hline
 $\Delta L$ (pita ukur, titik anatomi) & $\pm$0,5 cm dari 60 cm & 0{,}83 \\
 \hline
@@ -27,42 +27,30 @@ Bias K3 (SD antarpercobaan) & 0{,}17 ms & 0{,}19 \\
 \end{tabularx}
 \end{table}
 
-Dari Persamaan~(\ref{eq:ketidakpastian}) dan Tabel~\ref{tab:ketidakpastian}, ketidakpastian gabungan alat sekitar 1{,}2\,\% ($\pm$0{,}08~m/s). Nilai ini lebih kecil dari CV pengukuran berulang saat istirahat (2{,}3\,\%), sehingga variasi antarrekaman lebih banyak disebabkan oleh variasi fisiologis (HR, tekanan darah, napas) daripada oleh keterbatasan alat. Resolusi waktu 2~ms juga tidak menjadi batasan karena kaki gelombang diinterpolasi sub-sampel (Subbab~\ref{sec:k4}), dan bias antarkanal sebesar 0{,}86~ms sudah dikoreksi.
-
-Saat data dicek ulang, PWV yang tercatat selalu sekitar 0,3\,\% lebih besar dibanding $10\,\Delta L/\Delta t$ median yang tercatat, atau setara dengan $\Delta L$ efektif 60{,}2~cm. Kemungkinan ini terjadi karena $\Delta t$ dan PWV dicatat dari baris Serial Monitor yang berbeda, atau karena pembulatan $\Delta L$. Selisihnya jauh di bawah ketidakpastian $\Delta L$ sehingga tidak mengubah kesimpulan, tetapi ke depannya semua nilai sebaiknya dicatat dari baris yang sama.
-
-Catu tanpa baterai terbukti dapat menjalankan TL082 dari port USB. Kekurangannya, ayunan keluaran op-amp dibatasi oleh catu sekitar 7~V dan bergantung pada tegangan USB laptop. Kalau sinyal terlalu besar, keluaran tahap 1 bisa jenuh di dekat rel +5~V.
+Hasilnya (Tabel~\ref{tab:ketidakpastian}) sekitar 1{,}2\,\% ($\pm$0{,}08~m/s), lebih kecil dari CV pengukuran berulang (2{,}3\,\%). Jadi variasi antarrekaman lebih banyak berasal dari faktor fisiologis (HR, tekanan darah, napas) daripada dari alat. PWV yang tercatat konsisten sekitar 0,3\,\% di atas $10\,\Delta L/\Delta t$ median ($\Delta L$ efektif 60{,}2~cm), kemungkinan karena dicatat dari baris Serial Monitor yang berbeda; selisih ini jauh di bawah ketidakpastian $\Delta L$.
 
 \section{Limitasi Sistem}\label{sec:limitasi}
 
 \begin{enumerate}[nosep]
-\item Pengukuran hanya pada satu subjek, sehingga hasil menunjukkan \textit{repeatability} dan respons fisiologis, bukan nilai yang dapat digeneralisasi ke populasi.
-\item Tidak ada alat pembanding PWV atau tekanan darah, sehingga akurasi absolut PWV belum tervalidasi dan pengaruh tekanan darah tidak dapat dipisahkan dari pengaruh HR.
-\item PWV jari tangan--kaki mencakup arteri perifer muskular dan arteriol, sehingga nilainya tidak setara dengan PWV karotis--femoralis acuan klinis \cite{laurent2006,vanbortel2012}.
-\item $\Delta L$ diukur pada permukaan tubuh sebagai pendekatan panjang lintasan arteri sebenarnya, keterbatasan yang sama dengan metode brakial--pergelangan kaki \cite{yamashina2002}.
-\item Uji K1, K2, dan K7 tidak dilakukan; K4 hanya diverifikasi dengan simulasi.
-\item Catu TL082 sekitar 7~V berada di bawah kondisi uji \textit{datasheet} dan bergantung pada tegangan port USB.
-\item Amplitudo PPG di jari kaki kecil dan sangat dipengaruhi suhu serta vasokonstriksi perifer; sensor juga peka terhadap cahaya luar dan pergeseran posisi.
-\item Waktu perekaman setelah \textit{squat} tidak distandarkan secara ketat sehingga setiap rekaman mewakili tahap pemulihan yang berbeda.
+\item Hanya satu subjek dan tanpa alat pembanding PWV maupun tensimeter, sehingga akurasi absolut belum tervalidasi.
+\item PWV jari tangan--kaki tidak setara dengan PWV karotis--femoralis \cite{laurent2006}, dan $\Delta L$ permukaan tubuh hanya pendekatan panjang arteri \cite{yamashina2002}.
+\item K1, K2, dan K7 tidak dilakukan, K4 hanya simulasi, dan catu TL082 sekitar 7~V (dari USB) berada di bawah kondisi uji \textit{datasheet}.
+\item Sinyal PPG jari kaki lemah dan peka terhadap suhu, cahaya luar, serta pergeseran sensor.
 \end{enumerate}
 
 \section{Saran Pengembangan}\label{sec:saran}
 
 \begin{enumerate}[nosep]
-\item Mengukur lebih banyak subjek dengan variasi usia untuk melihat hubungan PWV dengan usia.
-\item Menambahkan pengukuran tekanan darah dan membandingkan dengan alat PWV komersial untuk validasi akurasi.
-\item Melakukan uji ketahanan K7 secara kuantitatif: variasi cahaya ruangan, napas dalam, dan gerakan kecil.
-\item Memakai op-amp \textit{rail-to-rail} bercatu tunggal 5~V atau konverter DC-DC isolasi agar catu tidak lagi eksperimental.
-\item Memakai kapasitor film toleransi 1--5\,\% dan komponen berpasangan agar tunda kedua kanal identik.
-\item Menambahkan EKG sebagai acuan waktu jantung untuk mengukur \textit{pulse transit time} masing-masing lintasan.
+\item Menambah subjek serta memakai tensimeter dan alat PWV komersial sebagai pembanding.
+\item Melakukan uji K7 secara kuantitatif dan menambahkan EKG sebagai acuan waktu jantung.
+\item Memakai op-amp \textit{rail-to-rail} 5~V dan komponen bertoleransi ketat agar tunda kedua kanal identik.
 \end{enumerate}
 
 \section{Kesimpulan}\label{sec:kesimpulan}
 
 \begin{enumerate}[nosep]
-\item Sistem pengukur PWV 2 titik berbasis dua sensor PPG, pengondisi sinyal TL082, dan ESP32 berhasil dibuat dan bekerja hanya dengan catu dari port USB laptop.
-\item Kalibrasi K3 menghasilkan bias antarkanal 0{,}86 $\pm$ 0{,}17~ms, kurang dari 1\,\% dari $\Delta t$ pengukuran, dan dikoreksi otomatis oleh firmware.
-\item Pada kondisi istirahat, PWV jari tangan--ibu jari kaki subjek sebesar 6,64 $\pm$ 0,15~m/s dengan CV 2,3\,\%, menunjukkan \textit{repeatability} yang baik.
-\item Setelah \textit{squat}, PWV naik 12,9\,\% menjadi 7,50 $\pm$ 0,29~m/s ($p < 0{,}001$) bersamaan dengan kenaikan HR, dan PWV berkorelasi kuat dengan HR ($r = 0{,}981$). Karena itu PWV sebaiknya diukur saat istirahat dan dilaporkan bersama nilai HR.
-\item Ketidakpastian instrumen gabungan sekitar 1{,}2\,\%, lebih kecil dari variasi fisiologis antarrekaman. Akurasi absolut belum tervalidasi karena tidak ada alat pembanding.
+\item Sistem PWV 2 titik berbasis dua sensor PPG, TL082, dan ESP32 berhasil dibuat dan bekerja dengan catu USB laptop.
+\item Bias antarkanal K3 sebesar 0{,}86 $\pm$ 0{,}17~ms ($<$1\,\% dari $\Delta t$) dan dikoreksi otomatis.
+\item PWV istirahat subjek 6{,}64 $\pm$ 0{,}15~m/s dengan CV 2{,}3\,\%, dan naik 12{,}9\,\% menjadi 7{,}50~m/s setelah \textit{squat} ($p$ $<$ 0{,}001) seiring kenaikan HR ($r$ = 0{,}981).
+\item Ketidakpastian alat sekitar 1{,}2\,\%, lebih kecil dari variasi fisiologis antarrekaman.
 \end{enumerate}

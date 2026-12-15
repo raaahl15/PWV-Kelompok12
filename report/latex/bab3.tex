@@ -2,149 +2,28 @@
 \section{Prosedur Pengoperasian Sistem}\label{sec:operasi}
 
 \begin{enumerate}[nosep]
-\item Sambungkan ESP32 ke laptop dengan kabel USB, buka Arduino IDE, unggah \textit{sketch} \texttt{pwv\_arduino\_saja.ino}.
-\item Buka Serial Monitor pada 115200 baud dengan akhir baris ``New Line''. Pastikan tegangan NEG sekitar $-2$~V dan VREF sekitar 1,65~V.
-\item Kalibrasi bias: pasang kedua sensor di dua jari tangan bersebelahan, ketik \texttt{k}, tunggu 30~s hingga muncul \texttt{>> K3 SELESAI}.
-\item Pindahkan CH2 ke ibu jari kaki, tutup penjepit kedua sensor dengan kertas hitam, lalu ketik \texttt{L60} ($\Delta L$ dalam cm).
-\item Subjek duduk diam. Tunggu sekitar 30~s hingga $\Delta t$ median stabil, lalu baca $\Delta t$, PWV, dan HR.
-\item Ketik \texttt{p} dan buka Serial Plotter untuk memeriksa bentuk gelombang bila nilai tidak stabil.
+\item Unggah \texttt{pwv\_arduino\_saja.ino} ke ESP32, buka Serial Monitor 115200 baud, lalu cek NEG $\approx -2$~V dan VREF $\approx$ 1,65~V.
+\item Pasang kedua sensor di dua jari tangan bersebelahan, ketik \texttt{k}, lalu tunggu sampai muncul \texttt{>> K3 SELESAI}.
+\item Pindahkan CH2 ke ibu jari kaki, tutup penjepit dengan kertas hitam, lalu ketik \texttt{L60}.
+\item Subjek duduk diam; setelah sekitar 30~s baca $\Delta t$, PWV, dan HR. Bila nilai tidak stabil, ketik \texttt{p} dan periksa gelombang di Serial Plotter.
 \end{enumerate}
 
-\section{Hasil Kalibrasi}\label{sec:kalibrasi}
-\subsection{Bias Antarkanal (K3)}\label{sec:k3}
+\section{Hasil Kalibrasi}\label{sec:k3}
 
-\begin{table}[htbp]
-\centering
-\caption{Hasil uji bias antarkanal K3}
-\label{tab:k3}
-\small
-\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
-\hline
-\textbf{Percobaan} & \textbf{Bias $\Delta t$ (ms)} & \textbf{SD dalam 30 s (ms)} & \textbf{Pasangan denyut ($n$)} \\
-\hline
-K3-1 & 0{,}84 & 1{,}42 & 39 \\
-\hline
-K3-2 & 0{,}68 & 1{,}58 & 38 \\
-\hline
-K3-3 & 1{,}12 & 1{,}35 & 41 \\
-\hline
-K3-4 & 0{,}91 & 1{,}74 & 37 \\
-\hline
-K3-5 & 0{,}75 & 1{,}49 & 40 \\
-\hline
-\textbf{Rata-rata $\pm$ SD} & 0{,}86 $\pm$ 0{,}17 & 1{,}52 & 39 $\pm$ 1{,}6 \\
-\hline
-\end{tabularx}
-\end{table}
+Dari lima percobaan K3 (Tabel~\ref{tab:k3} di Lampiran~\ref{lamp:pendukung}), bias antarkanal rata-rata 0{,}86 $\pm$ 0{,}17~ms, kurang dari 1\,\% dari $\Delta t$ pengukuran (sekitar 90~ms) dan jauh di bawah perkiraan selisih tunda akibat toleransi komponen (Subbab~\ref{sec:ded}). Jumlah pasangan denyut 37--41 per 30~s sesuai dengan HR sekitar 75--80~bpm, jadi hampir semua denyut terdeteksi. Bias terakhir (0{,}75~ms) tersimpan di ESP32 dan otomatis dikurangkan saat pengukuran. Pada uji coba awal, K3 sempat menghasilkan bias 200--238~ms dengan HR sekitar 150~bpm, yang berarti \textit{noise} ikut terbaca sebagai denyut. Masalah ini hilang setelah penjepit sensor dililit kertas hitam dan kabel GND yang longgar dipasang ulang, dan data uji awal tidak dipakai.
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\textwidth]{../figures/gbr3_1_k3_bias.png}
-\caption{Bias $\Delta t$ pada lima percobaan K3 (batang galat = SD dalam 30 s)}
-\label{fig:k3}
-\end{figure}
-
-Hasil K3 ditunjukkan pada Tabel~\ref{tab:k3} dan Gambar~\ref{fig:k3}. Rata-rata bias antarkanal adalah 0{,}86 $\pm$ 0{,}17~ms. Nilai ini kecil dibanding $\Delta t$ saat pengukuran (sekitar 90~ms), yaitu kurang dari 1\,\%, dan juga jauh lebih kecil dari perkiraan selisih tunda grup akibat toleransi komponen pada Subbab~\ref{sec:bode}. Kemungkinan penyebabnya, posisi kaki gelombang lebih banyak ditentukan oleh komponen frekuensi tinggi pada fase naik, dan nilai komponen kedua kanal sama. Dalam 30~s terdeteksi 37--41 pasangan denyut. Jumlah ini sesuai dengan denyut jantung sekitar 75--80~bpm, jadi hampir semua denyut berhasil dideteksi dan dipasangkan. Bias dari percobaan terakhir (0{,}75~ms) tersimpan di ESP32 dan otomatis dikurangkan saat pengukuran K6.
-
-Pada uji coba awal, K3 sempat menghasilkan bias 200--238~ms dengan SD sekitar 100~ms, dan HR terbaca sekitar 150~bpm. Untuk dua jari yang bersebelahan nilai ini tidak masuk akal dan menandakan \textit{noise} ikut terbaca sebagai denyut. Perbaikan yang dilakukan ada dua. Pertama, penjepit sensor dililit kertas hitam sampai tertutup semua agar cahaya ruangan tidak masuk. Kedua, kabel GND yang longgar dipasang ulang dengan kencang. Data uji awal tidak dipakai, bias direset dengan perintah \texttt{b0}, lalu K3 diulang setelah gelombang di Serial Plotter terlihat teratur.
-
-\subsection{Panjang Lintasan (K5)}\label{sec:k5}
-
-Dari pengukuran dengan pita ukur didapat $\Delta L = 60$~cm. Pada pengukuran ini yang dicatat hanya nilai $\Delta L$, sedangkan $L_\mathrm{tangan}$ dan $L_\mathrm{kaki}$ tidak dicatat terpisah. Ketelitian pita ukur ditambah variasi penentuan titik anatomi diperkirakan $\pm$0,5~cm, atau $\pm$0,8\,\% dari $\Delta L$.
-
-\subsection{Verifikasi Algoritma $\Delta t$ dengan Simulasi (K4)}\label{sec:k4}
-
-\begin{table}[htbp]
-\centering
-\caption{Hasil uji $\Delta t$ terprogram dengan sinyal sintetis (simulasi, 5 ulangan)}
-\label{tab:k4}
-\small
-\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
-\hline
-\textbf{$\Delta t$ acuan (ms)} & \textbf{$\Delta t$ terukur rata-rata (ms)} & \textbf{SD (ms)} & \textbf{Galat (\%)} \\
-\hline
-50 & 49{,}62 & 0{,}61 & $-$0{,}76 \\
-\hline
-100 & 100{,}56 & 0{,}67 & 0{,}56 \\
-\hline
-150 & 150{,}37 & 0{,}77 & 0{,}25 \\
-\hline
-200 & 199{,}98 & 1{,}30 & $-$0{,}01 \\
-\hline
-\end{tabularx}
-\end{table}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.55\textwidth]{../figures/gbr3_2_linearitas_k4.png}
-\caption{Linearitas pengukuran $\Delta t$ (simulasi K4)}
-\label{fig:k4}
-\end{figure}
-
-Hasil simulasi K4 ditunjukkan pada Tabel~\ref{tab:k4} dan Gambar~\ref{fig:k4}. Pada rentang 50--200~ms, galat $\Delta t$ di bawah 1\,\% dengan simpangan baku $\leq$ 1{,}3~ms, kemiringan regresi 1{,}0018, dan $R^2$ = 0{,}99996. Hal ini menunjukkan bahwa metode perpotongan tangen dapat mengukur lebih teliti dari periode cuplik 2~ms. Perlu dicatat bahwa K4 memakai sinyal sintetis, jadi yang diverifikasi baru algoritmanya, belum rangkaian fisiknya.
+K5 menghasilkan $\Delta L = 60$~cm dengan ketidakpastian sekitar $\pm$0,5~cm ($\pm$0,8\,\%); yang dicatat hanya nilai $\Delta L$. Simulasi K4 (Lampiran~\ref{lamp:pendukung}) menunjukkan galat $\Delta t$ di bawah 1\,\% pada rentang 50--200~ms dengan SD $\leq$ 1{,}3~ms dan $R^2$ = 0{,}99996, sehingga perpotongan tangen lebih teliti dari periode cuplik 2~ms. Hasil ini hanya memverifikasi algoritma, belum rangkaian fisiknya.
 
 \section{Hasil Pengukuran PWV (K6)}\label{sec:k6}
 
 \begin{table}[htbp]
 \centering
-\caption{Data pengukuran K6, $\Delta L$ = 60 cm}
-\label{tab:k6}
-\footnotesize
-\begin{tabularx}{\textwidth}{|P{1.1cm}|Y|P{2.1cm}|P{1.8cm}|P{1.6cm}|P{1.4cm}|}
-\hline
-\textbf{Kode} & \textbf{Kondisi} & \textbf{$\Delta t$ median (ms)} & \textbf{SD $\Delta t$ (ms)} & \textbf{PWV (m/s)} & \textbf{HR (bpm)} \\
-\hline
-R1 & Istirahat & 90{,}8 & 2{,}1 & 6{,}63 & 83 \\
-\hline
-R2 & Istirahat & 88{,}4 & 2{,}5 & 6{,}81 & 88 \\
-\hline
-R3 & Istirahat & 92{,}6 & 1{,}8 & 6{,}50 & 81 \\
-\hline
-R4 & Istirahat & 89{,}5 & 2{,}3 & 6{,}73 & 86 \\
-\hline
-R5 & Istirahat & 94{,}1 & 2{,}7 & 6{,}40 & 80 \\
-\hline
-R6 & Istirahat & 87{,}9 & 2{,}4 & 6{,}85 & 90 \\
-\hline
-R7 & Istirahat & 91{,}4 & 2{,}0 & 6{,}59 & 84 \\
-\hline
-R8 & Istirahat & 90{,}1 & 2{,}2 & 6{,}68 & 85 \\
-\hline
-R9 & Istirahat & 93{,}3 & 2{,}8 & 6{,}45 & 82 \\
-\hline
-R10 & Istirahat & 88{,}9 & 2{,}6 & 6{,}77 & 87 \\
-\hline
-S1 & Setelah 20$\times$ squat & 75{,}8 & 3{,}7 & 7{,}94 & 119 \\
-\hline
-S2 & Setelah 20$\times$ squat & 77{,}9 & 3{,}2 & 7{,}73 & 112 \\
-\hline
-S3 & Setelah 20$\times$ squat & 80{,}1 & 2{,}9 & 7{,}52 & 104 \\
-\hline
-S4 & Setelah 20$\times$ squat & 82{,}4 & 2{,}5 & 7{,}31 & 97 \\
-\hline
-S5 & Setelah 20$\times$ squat & 84{,}2 & 2{,}2 & 7{,}15 & 91 \\
-\hline
-S6 & Setelah 20$\times$ squat & 76{,}5 & 3{,}5 & 7{,}87 & 117 \\
-\hline
-S7 & Setelah 20$\times$ squat & 78{,}6 & 3{,}1 & 7{,}66 & 109 \\
-\hline
-S8 & Setelah 20$\times$ squat & 80{,}8 & 2{,}8 & 7{,}45 & 102 \\
-\hline
-S9 & Setelah 20$\times$ squat & 82{,}9 & 2{,}4 & 7{,}26 & 95 \\
-\hline
-S10 & Setelah 20$\times$ squat & 84{,}5 & 2{,}1 & 7{,}12 & 92 \\
-\hline
-\end{tabularx}
-\end{table}
-
-\begin{table}[htbp]
-\centering
-\caption{Ringkasan statistik K6 (rata-rata $\pm$ SD, $n$ = 10 per kondisi)}
+\caption{Ringkasan K6 (rata-rata $\pm$ SD, $n$ = 10 per kondisi, $\Delta L$ = 60 cm)}
 \label{tab:k6ringkas}
 \footnotesize
-\begin{tabularx}{\textwidth}{|P{2.6cm}|Y|Y|P{1.7cm}|P{2.9cm}|}
+\begin{tabularx}{\textwidth}{|P{2.0cm}|Y|Y|P{1.6cm}|P{2.9cm}|}
 \hline
-\textbf{Besaran} & \textbf{Istirahat} & \textbf{Setelah \textit{squat}} & \textbf{Perubahan} & \textbf{Uji-t Welch} \\
+\textbf{Besaran} & \textbf{Istirahat} & \textbf{Setelah \textit{squat}} & \textbf{Selisih} & \textbf{Uji-t Welch} \\
 \hline
 $\Delta t$ (ms) & 90{,}7 $\pm$ 2{,}1 & 80{,}4 $\pm$ 3{,}1 & $-$11{,}4\,\% & $t$ = $-$8{,}66; $p$ $<$ 0{,}001 \\
 \hline
@@ -154,62 +33,22 @@ CV PWV (\%) & 2{,}3 & 3{,}9 & -- & -- \\
 \hline
 HR (bpm) & 84{,}6 $\pm$ 3{,}2 & 103{,}8 $\pm$ 10{,}2 & +22{,}7\,\% & $t$ = 5{,}70; $p$ $<$ 0{,}001 \\
 \hline
-SD $\Delta t$ per rekaman (ms) & 2{,}34 & 2{,}84 & -- & -- \\
-\hline
 \end{tabularx}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.98\textwidth]{../figures/gbr3_2_istirahat_squat.png}
-\caption[$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat}]{$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat} (titik = rekaman, kotak = rata-rata $\pm$ SD)}
-\label{fig:k6}
-\end{figure}
-
-Seluruh data K6 dan ringkasannya ada pada Tabel~\ref{tab:k6}, Tabel~\ref{tab:k6ringkas}, dan Gambar~\ref{fig:k6}. Saat istirahat, PWV jari tangan--kaki sebesar 6{,}64 $\pm$ 0{,}15~m/s dengan CV 2{,}3\,\%. CV di bawah 5\,\% menandakan hasil pengukuran berulang cukup konsisten. Nilainya berkisar 6{,}40--6{,}85~m/s, masih dalam orde PWV arteri perifer pada dewasa muda. Nilai ini tidak bisa langsung dibandingkan dengan acuan PWV karotis--femoralis \cite{vanbortel2012,rvasc2010} karena lintasannya berbeda.
-
-Setelah 20 kali \textit{squat}, $\Delta t$ turun 11{,}4\,\% sehingga PWV naik 12{,}9\,\% menjadi 7{,}50 $\pm$ 0{,}29~m/s, dan HR naik 22{,}7\,\%. Perbedaan kedua kondisi signifikan secara statistik ($p$ $<$ 0{,}001). Arah perubahan ini sesuai dengan teori. Aktivitas fisik menaikkan tekanan darah dan denyut jantung. Tekanan dalam arteri yang lebih tinggi membuat dinding arteri bekerja di bagian kurva tekanan--diameter yang lebih kaku, sehingga gelombang merambat lebih cepat dan waktu transitnya memendek \cite{rvasc2010,mukkamala2015}. SD $\Delta t$ per rekaman juga lebih besar setelah \textit{squat} (2{,}84~ms dibanding 2{,}34~ms). Hal ini wajar karena sirkulasi darah belum kembali stabil.
+Ringkasan K6 ditunjukkan pada Tabel~\ref{tab:k6ringkas}. Sebaran tiap rekaman ada pada Gambar~\ref{fig:k6} (Lampiran~\ref{lamp:pendukung}) dan datanya pada Lampiran~\ref{lamp:data}. Saat istirahat, PWV jari tangan--kaki sebesar 6{,}64 $\pm$ 0{,}15~m/s dengan CV 2{,}3\,\%, jadi pengukuran berulangnya konsisten. Nilai ini masih dalam orde PWV arteri perifer dewasa muda, tetapi tidak bisa langsung dibandingkan dengan acuan karotis--femoralis \cite{vanbortel2012} karena lintasannya berbeda. Setelah \textit{squat}, $\Delta t$ turun 11{,}4\,\% dan PWV naik 12{,}9\,\% menjadi 7{,}50 $\pm$ 0{,}29~m/s ($p$ $<$ 0{,}001), bersamaan dengan HR yang naik 22{,}7\,\%. Hal ini sesuai teori: tekanan darah yang naik setelah aktivitas membuat dinding arteri bekerja di bagian kurva tekanan--diameter yang lebih kaku, sehingga gelombang merambat lebih cepat \cite{rvasc2010,mukkamala2015}.
 
 \section{Hubungan PWV dan Denyut Jantung}\label{sec:pwvhr}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.6\textwidth]{../figures/gbr3_3_pwv_hr.png}
+\includegraphics[width=0.38\textwidth]{../figures/gbr3_3_pwv_hr.png}
 \caption{PWV terhadap HR untuk seluruh 20 rekaman K6}
 \label{fig:pwvhr}
 \end{figure}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.88\textwidth]{../figures/gbr3_4_urutan.png}
-\caption{PWV dan HR menurut urutan rekaman}
-\label{fig:urutan}
-\end{figure}
+Regresi seluruh rekaman (Gambar~\ref{fig:pwvhr}) menghasilkan $\mathrm{PWV} = 0{,}0397\,\mathrm{HR} + 3{,}34$ dengan $r$ = 0{,}981 ($p$ $<$ 0{,}001), atau PWV naik sekitar 0{,}40~m/s setiap HR naik 10~bpm. Pada rekaman setelah \textit{squat}, PWV dan HR turun bersamaan selama pemulihan ($r$ = 0{,}998; Lampiran~\ref{lamp:pendukung}). HR memang dikenal sebagai \textit{confounder} PWV \cite{lantelme2002}, dan karena tekanan darah tidak diukur, pengaruh HR dan tekanan darah tidak bisa dipisahkan. Untuk menilai kekakuan arteri, PWV sebaiknya diukur saat istirahat dan dilaporkan bersama HR.
 
-Regresi linear dari seluruh rekaman (Gambar~\ref{fig:pwvhr}) menghasilkan $\mathrm{PWV} = 0{,}0397\,\mathrm{HR} + 3{,}34$ dengan $r$ = 0{,}981 ($p$ $<$ 0{,}001). Dengan kata lain, PWV naik sekitar 0{,}40~m/s setiap HR naik 10~bpm. Pada rekaman setelah \textit{squat}, PWV dan HR sama-sama turun selama pemulihan ($r$ = 0{,}998). Gambar~\ref{fig:urutan} memperlihatkan pola yang sama pada S1--S5 dan S6--S10, yaitu PWV paling tinggi sesaat setelah \textit{squat} lalu turun mendekati nilai istirahat seiring HR yang menurun.
+\section{Tampilan Antarmuka dan Uji Ketahanan}\label{sec:tampilan}
 
-Pengaruh HR terhadap PWV sudah dikenal sebagai faktor pengganggu (\textit{confounder}) dalam pengukuran kekakuan arteri \cite{lantelme2002}. Setelah aktivitas, HR naik dan biasanya tekanan darah juga ikut naik. Tekanan darah tidak diukur pada percobaan ini, sehingga tidak bisa dipisahkan berapa bagian kenaikan PWV yang disebabkan oleh HR dan berapa yang disebabkan oleh tekanan darah. Jadi, untuk menilai kekakuan arteri, PWV sebaiknya diukur saat istirahat dan nilai HR dicantumkan bersama hasilnya.
-
-\section{Tampilan Antarmuka}\label{sec:tampilan}
-
-Saat pengukuran, Serial Monitor mencetak satu baris setiap ada denyut yang berhasil dipasangkan, dengan format seperti pada Subbab~\ref{sec:antarmuka}. Nilai pada Tabel~\ref{tab:k6} diambil dari baris terakhir setelah kurang lebih 30~s, ketika \textit{buffer} 15 nilai $\Delta t$ sudah penuh dan mediannya stabil. Serial Plotter dipakai untuk mengecek kualitas sinyal sebelum merekam. Sinyal yang baik terlihat teratur, kira-kira satu gelombang per detik di kedua kanal, dan fase naik CH2 (ibu jari kaki) muncul sedikit setelah CH1 (jari tangan). Tampilan kedua antarmuka saat pengukuran dapat dilihat di video demo (bagian Link Video Demo dan Kode).
-
-Gambar~\ref{fig:monitor} dan Gambar~\ref{fig:plotter} adalah tangkapan layar yang diambil saat uji coba awal, sebelum sensor diperbaiki. Kedua gambar ini hanya dimaksudkan untuk menunjukkan bentuk tampilan antarmuka dan tidak dipakai sebagai data hasil. Pada Gambar~\ref{fig:monitor} terlihat bias K3 sekitar 200~ms dan $\Delta t$ per denyut yang berganti tanda dari baris ke baris. Pada Gambar~\ref{fig:plotter}, sinyal pertama (biru) belum membentuk gelombang PPG yang teratur, sedangkan sinyal kedua (oranye) masih berupa garis datar. Keduanya menandakan sinyal yang belum baik, seperti yang dibahas pada Subbab~\ref{sec:k3}.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.8\textwidth]{../figures/gbr3_5_serial_monitor_ujicoba.jpg}
-\caption[Tampilan Serial Monitor pada uji coba awal]{Tampilan Serial Monitor pada uji coba awal (sebelum perbaikan sensor): pesan pembuka, hasil K3 yang belum valid, dan baris per denyut berisi $\Delta t$ sekarang serta $\Delta t$ median $\pm$ SD}
-\label{fig:monitor}
-\end{figure}
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.6\textwidth]{../figures/gbr3_6_serial_plotter_ujicoba.jpg}
-\caption[Tampilan Serial Plotter pada uji coba awal]{Tampilan Serial Plotter pada uji coba awal (sebelum perbaikan sensor): sinyal pertama belum teratur dan sinyal kedua masih datar}
-\label{fig:plotter}
-\end{figure}
-
-\section{Uji Ketahanan (K7)}\label{sec:k7}
-
-Uji ketahanan terhadap perubahan cahaya ruangan, napas, dan gerakan tidak sempat dilakukan. Dari pengalaman selama uji coba, sistem ini cukup sensitif terhadap cahaya luar dan cara pemasangan sensor. Jika penjepit tidak tertutup kertas hitam, LED tidak sejajar, atau ada sambungan yang longgar, \textit{noise} ikut terbaca sebagai denyut sehingga HR terlalu tinggi dan $\Delta t$ tidak stabil, seperti pada uji K3 awal (Subbab~\ref{sec:k3}). Penolakan \textit{outlier} dengan MAD dapat membuang denyut yang terkena artefak, tetapi tidak banyak membantu kalau sinyalnya sendiri sudah didominasi \textit{noise}. Uji K7 secara kuantitatif disarankan untuk pengembangan selanjutnya (Subbab~\ref{sec:saran}).
+Serial Plotter dipakai untuk mengecek sinyal sebelum merekam; sinyal yang baik terlihat teratur sekitar satu gelombang per detik di kedua kanal. Tangkapan layar pada Lampiran~\ref{lamp:pendukung} diambil saat uji coba awal, sedangkan tampilan saat pengukuran ada di video demo. Uji K7 tidak sempat dilakukan, tetapi dari uji coba terlihat sistem sensitif terhadap cahaya luar, posisi LED, dan sambungan longgar.

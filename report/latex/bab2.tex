@@ -1,72 +1,34 @@
 \chapter{METODOLOGI}\label{bab:metode}
 \section{Subjek, Setup, dan Penempatan Sensor}\label{sec:setup}
 
-Pengukuran dilakukan pada satu subjek sehat, yaitu salah satu anggota kelompok, pada 15 Desember 2026. Sensor dipasang secara transmisif: LED IR di atas kuku menghadap ke bawah dan \textit{photodiode} di bantalan jari menghadap ke atas, keduanya sejajar di ruas jari paling ujung. CH1 dipasang di jari telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Sensor dijepit tidak terlalu kencang supaya aliran darah tidak terhambat, lalu penjepitnya dililit kertas hitam sampai tertutup semua agar cahaya ruangan tidak masuk. Selama perekaman subjek duduk tenang di lantai, dan tangan serta kaki tidak digerakkan. Susunan pengukurannya dapat dilihat pada Gambar~\ref{fig:foto}.
-
-Panjang lintasan diukur memakai pita ukur di permukaan tubuh. $L_\mathrm{tangan}$ diukur dari takik suprasternal ke bahu, lalu menyusuri lengan sampai ujung jari telunjuk. $L_\mathrm{kaki}$ diukur dari takik suprasternal lewat bagian depan tubuh ke lipat paha, lalu menyusuri tungkai sampai ujung ibu jari kaki. Dari pengukuran ini didapat $\Delta L = L_\mathrm{kaki} - L_\mathrm{tangan} = 60$~cm, yang kemudian dimasukkan ke ESP32 dengan perintah \texttt{L60}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.6\textwidth]{../figures/gbr2_1_foto_setup.jpg}
-\caption[Setup pengukuran PWV pada subjek]{Setup pengukuran: sensor CH1 di jari tangan dan CH2 di ibu jari kaki (penjepitnya dililit kertas hitam), rangkaian pengondisi sinyal dan ESP32 di \textit{breadboard}, serta laptop yang menampilkan Serial Plotter}
-\label{fig:foto}
-\end{figure}
-
-\section{Akuisisi Data}\label{sec:akuisisi}
-
-ESP32 membaca GPIO34 dan GPIO35 (ADC1) dengan resolusi 12 bit dan atenuasi 11~dB \cite{espressif_esp32}. Pencuplikan dijadwalkan setiap 2000~$\mu$s (500~Hz) memakai penghitung \texttt{micros()}. Kedua kanal dibaca bergantian, jadi ada selisih waktu baca beberapa puluh mikrodetik. Selisih ini jauh lebih kecil dari periode cuplik dan ikut terkoreksi pada uji K3. Begitu program berjalan, ESP32 juga mengeluarkan PWM 20~kHz dengan \textit{duty cycle} 50\,\% di GPIO25 untuk menggerakkan \textit{charge pump}.
-
-\section{Ekstraksi Fitur dan Perhitungan TDOA}\label{sec:algoritma}
+Pengukuran dilakukan pada 15 Desember 2026 dengan satu subjek sehat (anggota kelompok). Sensor dipasang transmisif di ruas jari paling ujung, yaitu CH1 di telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Penjepit sensor dililit kertas hitam sampai tertutup agar cahaya ruangan tidak masuk, dan subjek duduk tenang di lantai selama perekaman (Gambar~\ref{fig:foto}). $\Delta L$ diukur dengan pita ukur di permukaan tubuh: $L_\mathrm{tangan}$ dari takik suprasternal lewat bahu ke ujung telunjuk, dan $L_\mathrm{kaki}$ dari takik suprasternal lewat lipat paha ke ujung ibu jari kaki. Hasilnya $\Delta L = 60$~cm, yang dimasukkan ke ESP32 dengan perintah \texttt{L60}.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{../figures/gbr2_2_algoritma_esp32.png}
-\caption{Diagram alir algoritma pengolahan sinyal di ESP32}
-\label{fig:algoritma}
+\includegraphics[width=0.34\textwidth]{../figures/gbr2_1_foto_setup.jpg}
+\caption[Setup pengukuran PWV pada subjek]{Setup pengukuran: CH1 di jari tangan, CH2 di ibu jari kaki (penjepit dililit kertas hitam), rangkaian dan ESP32 di \textit{breadboard}, serta laptop dengan Serial Plotter}
+\label{fig:foto}
 \end{figure}
 
-Alur pengolahan sinyal di ESP32 ditunjukkan pada Gambar~\ref{fig:algoritma}. Setiap sampel langsung difilter dengan \textit{biquad} lolos-tinggi 0,5~Hz dan lolos-rendah 10~Hz. Filter ini kausal sehingga menambah tunda fasa, tetapi karena koefisien kedua kanal sama, tundanya ikut hilang pada $\Delta t$. Kaki gelombang dicari secara \textit{streaming}. Turunan sinyal dibandingkan dengan ambang 0,5 kali turunan maksimum terakhir, dengan masa refrakter 0,33~s. Selain itu, amplitudo denyut harus minimal 0,5 kali amplitudo rata-rata supaya \textit{noise} tidak ikut terdeteksi. Pada setiap fase naik dicari titik dengan kemiringan terbesar dalam jendela 250~ms dan titik lembah sebelumnya dalam jendela 300~ms. Waktu kaki kemudian dihitung dengan metode perpotongan tangen \cite{chiu1991}:
+\section{Akuisisi Data dan Ekstraksi Fitur}\label{sec:algoritma}
+
+ESP32 membaca GPIO34 dan GPIO35 (ADC1, 12 bit, atenuasi 11~dB) setiap 2000~$\mu$s berbasis \texttt{micros()}. Selisih waktu baca antarkanal hanya puluhan mikrodetik dan ikut terkoreksi oleh K3. Alur pengolahan ditunjukkan pada Gambar~\ref{fig:algoritma}. Setiap sampel difilter \textit{biquad} lolos-tinggi 0,5~Hz dan lolos-rendah 10~Hz; tunda fasa filter sama di kedua kanal sehingga hilang pada $\Delta t$. Fase naik dideteksi saat turunan sinyal melewati 0,5 kali turunan maksimum terakhir, dengan masa refrakter 0,33~s dan syarat amplitudo minimal 0,5 kali amplitudo rata-rata. Waktu kaki dihitung dengan metode perpotongan tangen \cite{chiu1991}:
 \begin{equation}
 t_\mathrm{foot} = t_\mathrm{maks} - \frac{y_\mathrm{maks} - y_\mathrm{lembah}}{\mathrm{kemiringan}_\mathrm{maks}}
 \label{eq:tangen}
 \end{equation}
+Setiap kaki CH2 dipasangkan dengan kaki CH1 terdekat dalam jendela $-50$ sampai 400~ms. Dari 15 nilai $\Delta t$ terakhir, nilai yang menyimpang lebih dari $3 \times 1{,}4826 \times \mathrm{MAD}$ dari median dibuang \cite{leys2013}. Median sisanya dikurangi bias K3, lalu $\mathrm{PWV} = 10\,\Delta L/\Delta t$ dengan $\Delta L$ dalam cm dan $\Delta t$ dalam ms. HR dihitung dari median delapan interval antarkaki CH1 terakhir.
 
-Dengan metode ini waktu kaki bisa diperkirakan lebih halus dari satu periode cuplik (sub-sampel). Setiap kaki CH2 dipasangkan dengan kaki CH1 terdekat yang belum dipakai, dalam jendela $-50$ sampai 400~ms. ESP32 menyimpan 15 nilai $\Delta t$ terakhir. Nilai yang berjarak lebih dari $3 \times 1{,}4826 \times \mathrm{MAD}$ dari median dibuang \cite{leys2013}, kemudian median dari nilai yang tersisa dikurangi bias K3. PWV dihitung dengan Persamaan~(\ref{eq:pwv}); jika $\Delta L$ dalam cm dan $\Delta t$ dalam ms, rumusnya menjadi $\mathrm{PWV} = 10\,\Delta L/\Delta t$ (m/s). HR dihitung dari median delapan interval antarkaki CH1 terakhir yang berada di rentang 0,33--2~s, yaitu $\mathrm{HR} = 60/\mathrm{RR}$.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.56\textwidth]{../figures/gbr2_2_algoritma_esp32.png}
+\caption{Diagram alir algoritma pengolahan sinyal di ESP32}
+\label{fig:algoritma}
+\end{figure}
 
 \section{Desain Antarmuka}\label{sec:antarmuka}
 
-Untuk antarmuka dipakai Serial Monitor dan Serial Plotter bawaan Arduino IDE pada 115200 baud, jadi tidak perlu menginstal program lain di laptop. Pada mode monitor, setiap denyut yang berhasil dipasangkan dicetak dalam satu baris berisi nomor denyut, $\Delta t$ denyut itu, $\Delta t$ median $\pm$ simpangan baku dengan jumlah nilai yang lolos saringan, PWV, dan HR. Pada mode plotter, sinyal kedua kanal yang sudah difilter dikirim pada 100~Hz untuk melihat kualitas gelombang. Nilai $\Delta L$ dan bias K3 disimpan di memori \textit{flash} (NVS) ESP32 sehingga tidak hilang ketika alat dimatikan. Daftar perintah yang bisa diketik ada pada Tabel~\ref{tab:perintah}.
-
-\begin{table}[htbp]
-\centering
-\caption{Perintah papan ketik pada Serial Monitor}
-\label{tab:perintah}
-\small
-\begin{tabularx}{\textwidth}{|P{2.2cm}|Y|}
-\hline
-\textbf{Perintah} & \textbf{Fungsi} \\
-\hline
-\texttt{L60} & Mengisi $\Delta L$ = 60 cm (angka bebas, dalam cm) \\
-\hline
-\texttt{k} & Menjalankan kalibrasi K3 selama 30 s dan menyimpan bias \\
-\hline
-\texttt{b0} & Mengembalikan bias K3 ke 0 \\
-\hline
-\texttt{p} & Mode plotter (gelombang CH1 dan CH2) \\
-\hline
-\texttt{m} & Mode monitor ($\Delta t$, PWV, HR per denyut) \\
-\hline
-\end{tabularx}
-\end{table}
-
-Contoh format satu baris keluaran mode monitor:
-
-\begin{flushleft}\footnotesize\ttfamily
-\hspace*{1em}Denyut 25 | dt sekarang 90.4 ms | dt median 90.8 +- 2.1 ms (14/15)\\
-\hspace*{3em}| PWV 6.63 m/s | HR 83 bpm
-\end{flushleft}
-
-Di repositori proyek juga ada program GUI berbasis Python sebagai alternatif tampilan, tetapi semua pengukuran di laporan ini dibaca dari Serial Monitor.
+Antarmuka memakai Serial Monitor dan Serial Plotter Arduino IDE (115200 baud) dengan perintah papan ketik \texttt{L60} (isi $\Delta L$ dalam cm), \texttt{k} (kalibrasi K3 30~s), \texttt{b0} (reset bias), \texttt{p} (mode plotter), dan \texttt{m} (mode monitor). Pada mode monitor, setiap denyut yang terpasang dicetak satu baris berisi $\Delta t$ denyut itu, $\Delta t$ median $\pm$ SD, PWV, dan HR. Pada mode plotter, sinyal terfilter kedua kanal dikirim pada 100~Hz. $\Delta L$ dan bias disimpan di memori \textit{flash} (NVS) sehingga tidak hilang saat alat dimatikan.
 
 \section{Prosedur Kalibrasi dan Pengujian}\label{sec:prosedur}
 
@@ -74,30 +36,24 @@ Di repositori proyek juga ada program GUI berbasis Python sebagai alternatif tam
 \centering
 \caption{Daftar uji kalibrasi dan pengujian}
 \label{tab:uji}
-\small
-\begin{tabularx}{\textwidth}{|P{0.9cm}|P{2.6cm}|Y|P{3.2cm}|}
+\footnotesize
+\begin{tabularx}{\textwidth}{|P{0.8cm}|P{2.4cm}|Y|P{2.6cm}|}
 \hline
 \textbf{Kode} & \textbf{Uji} & \textbf{Metode} & \textbf{Status} \\
 \hline
-K1 & ADC $\rightarrow$ tegangan & Tegangan DC acuan diukur multimeter & Tidak dilakukan \\
+K1, K2 & ADC dan laju cuplik & Multimeter; hitung sampel per 60 s & Tidak dilakukan \\
 \hline
-K2 & Laju cuplik & Hitung sampel per 60 s & Tidak dilakukan; laju dijaga timer \texttt{micros()} \\
+K3 & Bias antarkanal & Dua sensor di dua jari bersebelahan, 30 s & Dilakukan, 5 kali \\
 \hline
-K3 & Bias antarkanal & Kedua sensor di dua jari tangan bersebelahan ($\Delta t \approx 0$), 30 s & Dilakukan, 5 kali \\
+K4 & $\Delta t$ terprogram & Sinyal sintetis $\Delta t$ 50--200 ms & Simulasi \\
 \hline
-K4 & $\Delta t$ terprogram & Sinyal sintetis dengan $\Delta t$ 50--200 ms & Simulasi algoritma \\
+K5 & Jarak $\Delta L$ & Pita ukur di permukaan tubuh & Dilakukan \\
 \hline
-K5 & Jarak $\Delta L$ & Pita ukur pada permukaan tubuh & Dilakukan \\
-\hline
-K6 & \textit{Repeatability} dan respons fisiologis & 10 rekaman istirahat dan 10 rekaman setelah 20 kali \textit{squat} & Dilakukan \\
+K6 & \textit{Repeatability} dan respons fisiologis & 10 rekaman istirahat, 10 rekaman setelah 20 kali \textit{squat} & Dilakukan \\
 \hline
 K7 & Ketahanan & Variasi cahaya, napas, gerak & Tidak dilakukan \\
 \hline
 \end{tabularx}
 \end{table}
 
-\textbf{K3.} Kedua sensor dipasang di jari telunjuk dan jari tengah pada tangan yang sama, sehingga gelombang pulsa sampai hampir bersamaan. Setelah perintah \texttt{k} diketik, ESP32 mengumpulkan $\Delta t$ selama 30~s dan menyimpan mediannya sebagai bias. Uji ini diulang lima kali, dan bias dari percobaan terakhir yang disimpan untuk pengukuran berikutnya.
-
-\textbf{K6.} Setelah K3 selesai, CH2 dipindah ke ibu jari kaki dan $\Delta L$ diisi 60~cm. Untuk kondisi istirahat, subjek duduk tenang kurang lebih 5 menit, lalu diambil 10 rekaman. Tiap rekaman diawali dengan menekan tombol EN untuk mengosongkan \textit{buffer} $\Delta t$, ditunggu sekitar 30~s, lalu baris terakhir Serial Monitor ($\Delta t$ median, SD, PWV, HR) dicatat. Untuk kondisi setelah aktivitas, subjek melakukan 20 kali \textit{squat}, lalu duduk dan direkam dengan cara yang sama selama masa pemulihan (S1--S10). Jeda antarrekaman sekitar 3 menit.
-
-Data diolah dengan Python (NumPy/SciPy \cite{virtanen2020}), meliputi rata-rata, simpangan baku (SD), koefisien variasi (CV = SD/rata-rata), uji-t Welch untuk membandingkan kondisi istirahat dan setelah \textit{squat}, serta regresi linear PWV terhadap HR. Uji K4 dilakukan lewat simulasi karena tidak tersedia pembangkit dua pulsa. Sinyal PPG sintetis \cite{millasseau2006} dengan $\Delta t$ yang sudah diketahui dimasukkan ke model rangkaian dan algoritma.
+Pada K3, kedua sensor dipasang di telunjuk dan jari tengah tangan yang sama ($\Delta t \approx 0$), lalu ESP32 menyimpan median $\Delta t$ selama 30~s sebagai bias. Uji diulang lima kali dan bias percobaan terakhir yang dipakai. Pada K6, setelah CH2 dipindah ke ibu jari kaki, subjek duduk tenang sekitar 5 menit lalu diambil 10 rekaman istirahat. Setiap rekaman diawali tombol EN untuk mengosongkan \textit{buffer}, ditunggu 30~s, lalu baris terakhir Serial Monitor dicatat. Setelah 20 kali \textit{squat} diambil 10 rekaman lagi (S1--S10) dengan jeda sekitar 3 menit. Data dianalisis dengan Python \cite{virtanen2020}: rata-rata, SD, CV, uji-t Welch, dan regresi linear PWV terhadap HR. K4 diuji dengan simulasi memakai sinyal PPG sintetis \cite{millasseau2006} karena tidak ada pembangkit dua pulsa.

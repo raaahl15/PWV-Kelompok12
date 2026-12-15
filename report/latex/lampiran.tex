@@ -67,6 +67,104 @@ K6 & S10 & Setelah 20$\times$ squat & 84.5 & 2.1 & 7.12 & 92 & -- \\
 \end{table}
 
 
+\chapter{Gambar dan Tabel Pendukung}\label{lamp:pendukung}
+
+Lampiran ini berisi rangkaian catu (Gambar~\ref{fig:catu}), respons frekuensi (Gambar~\ref{fig:bode}), hasil K3 per percobaan (Tabel~\ref{tab:k3}), sebaran data K6 (Gambar~\ref{fig:k6}), hasil simulasi K4 (Tabel~\ref{tab:k4} dan Gambar~\ref{fig:k4}), urutan rekaman K6 (Gambar~\ref{fig:urutan}), serta tangkapan layar Serial Monitor dan Serial Plotter (Gambar~\ref{fig:monitor} dan Gambar~\ref{fig:plotter}). Kedua tangkapan layar diambil saat uji coba awal, sebelum penjepit sensor dililit kertas hitam dan kabel GND diperbaiki, jadi hanya menunjukkan bentuk tampilan dan bukan data hasil: bias K3 yang tampil masih sekitar 200~ms, sinyal pertama di plotter belum teratur, dan sinyal kedua masih datar.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{../../hardware/schematic/catu_v2c.png}
+\caption[Rangkaian catu negatif dan tegangan acuan VREF]{Rangkaian catu negatif (\textit{charge pump}) dan tegangan acuan VREF, dipakai bersama kedua kanal}
+\label{fig:catu}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.55\textwidth]{../figures/gbr1_3_bode.png}
+\caption[Respons frekuensi hasil simulasi fungsi alih]{Respons frekuensi hasil simulasi fungsi alih, nominal dan 60 variasi toleransi komponen}
+\label{fig:bode}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil uji bias antarkanal K3}
+\label{tab:k3}
+\footnotesize
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
+\hline
+\textbf{Percobaan} & \textbf{Bias $\Delta t$ (ms)} & \textbf{SD dalam 30 s (ms)} & \textbf{Pasangan denyut ($n$)} \\
+\hline
+K3-1 & 0{,}84 & 1{,}42 & 39 \\
+\hline
+K3-2 & 0{,}68 & 1{,}58 & 38 \\
+\hline
+K3-3 & 1{,}12 & 1{,}35 & 41 \\
+\hline
+K3-4 & 0{,}91 & 1{,}74 & 37 \\
+\hline
+K3-5 & 0{,}75 & 1{,}49 & 40 \\
+\hline
+\textbf{Rata-rata $\pm$ SD} & 0{,}86 $\pm$ 0{,}17 & 1{,}52 & 39 $\pm$ 1{,}6 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/gbr3_2_istirahat_squat.png}
+\caption[$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat}]{$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat} (titik = rekaman, kotak = rata-rata $\pm$ SD)}
+\label{fig:k6}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Hasil uji $\Delta t$ terprogram dengan sinyal sintetis (simulasi K4, 5 ulangan)}
+\label{tab:k4}
+\footnotesize
+\begin{tabularx}{\textwidth}{|Y|Y|Y|Y|}
+\hline
+\textbf{$\Delta t$ acuan (ms)} & \textbf{$\Delta t$ terukur rata-rata (ms)} & \textbf{SD (ms)} & \textbf{Galat (\%)} \\
+\hline
+50 & 49{,}62 & 0{,}61 & $-$0{,}76 \\
+\hline
+100 & 100{,}56 & 0{,}67 & 0{,}56 \\
+\hline
+150 & 150{,}37 & 0{,}77 & 0{,}25 \\
+\hline
+200 & 199{,}98 & 1{,}30 & $-$0{,}01 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{../figures/gbr3_2_linearitas_k4.png}
+\caption{Linearitas pengukuran $\Delta t$ (simulasi K4)}
+\label{fig:k4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/gbr3_4_urutan.png}
+\caption{PWV dan HR menurut urutan rekaman K6}
+\label{fig:urutan}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/gbr3_5_serial_monitor_ujicoba.jpg}
+\caption{Tampilan Serial Monitor pada uji coba awal (sebelum perbaikan sensor)}
+\label{fig:monitor}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.65\textwidth]{../figures/gbr3_6_serial_plotter_ujicoba.jpg}
+\caption{Tampilan Serial Plotter pada uji coba awal (sebelum perbaikan sensor)}
+\label{fig:plotter}
+\end{figure}
+
+
 \chapter{Berkas Kode dan Dokumentasi}\label{lamp:kode}
 
 \begin{enumerate}[nosep]
