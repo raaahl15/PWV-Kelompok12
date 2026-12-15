@@ -5,10 +5,10 @@ Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 
 
 Panjang lintasan diukur dengan pita ukur pada permukaan tubuh. $L_\mathrm{tangan}$ diukur dari takik suprasternal ke bahu, lalu sepanjang lengan hingga ujung jari telunjuk. $L_\mathrm{kaki}$ diukur dari takik suprasternal melalui bagian depan tubuh ke lipat paha, lalu sepanjang tungkai hingga ujung ibu jari kaki. Masing-masing diukur tiga kali dan dirata-rata, dan diperoleh $\Delta L = L_\mathrm{kaki} - L_\mathrm{tangan} = 60$~cm. Nilai ini dimasukkan ke ESP32 dengan perintah \texttt{L60}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.85\textwidth]{../figures/gbr2_1_foto_setup.jpg}
-\caption{Setup pengukuran: sensor CH1 di jari tangan, sensor CH2 di ibu jari kaki (keduanya dibalut isolasi hitam), rangkaian pengondisi sinyal dan ESP32 di \textit{breadboard}, serta laptop yang menampilkan sinyal di Serial Plotter}
+\includegraphics[width=0.6\textwidth]{../figures/gbr2_1_foto_setup.jpg}
+\caption[Setup pengukuran PWV pada subjek]{Setup pengukuran: sensor CH1 di jari tangan, sensor CH2 di ibu jari kaki (keduanya dibalut isolasi hitam), rangkaian pengondisi sinyal dan ESP32 di \textit{breadboard}, serta laptop yang menampilkan sinyal di Serial Plotter}
 \label{fig:foto}
 \end{figure}
 
@@ -20,7 +20,7 @@ ESP32 membaca GPIO34 dan GPIO35 (ADC1) dengan resolusi 12 bit dan atenuasi 11~dB
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.98\textwidth]{../figures/gbr2_2_algoritma_esp32.png}
+\includegraphics[width=0.85\textwidth]{../figures/gbr2_2_algoritma_esp32.png}
 \caption{Diagram alir algoritma pengolahan sinyal di ESP32}
 \label{fig:algoritma}
 \end{figure}
@@ -61,10 +61,10 @@ Antarmuka memakai Serial Monitor dan Serial Plotter bawaan Arduino IDE pada 1152
 
 Contoh format satu baris keluaran mode monitor:
 
-\begin{center}
-\footnotesize\texttt{Denyut 25 | dt sekarang 90.4 ms | dt median 90.8 +- 2.1 ms (14/15) |}\\
-\footnotesize\texttt{PWV 6.63 m/s | HR 83 bpm}
-\end{center}
+\begin{flushleft}\footnotesize\ttfamily
+\hspace*{1em}Denyut 25 | dt sekarang 90.4 ms | dt median 90.8 +- 2.1 ms (14/15)\\
+\hspace*{3em}| PWV 6.63 m/s | HR 83 bpm
+\end{flushleft}
 
 Program GUI berbasis Python juga dibuat di repositori proyek sebagai alternatif tampilan, tetapi pengukuran pada laporan ini memakai Serial Monitor.
 

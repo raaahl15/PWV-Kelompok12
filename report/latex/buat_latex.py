@@ -31,9 +31,10 @@ u_rel_dt = 100 * u_dt / RS['dt_ms']['mean']; u_rel_L = 100 * 0.5 / DL; u_rel_b =
 u_rel = (u_rel_dt ** 2 + u_rel_L ** 2 + u_rel_b ** 2) ** 0.5; u_pwv = RS['pwv_m_s']['mean'] * u_rel / 100
 
 
-def fig(path, w, cap, lab):
-    return (f"\\begin{{figure}}[htbp]\n\\centering\n\\includegraphics[width={w}\\textwidth]{{{path}}}\n"
-            f"\\caption{{{cap}}}\n\\label{{{lab}}}\n\\end{{figure}}\n\n")
+def fig(path, w, cap, lab, short=None, pos='htbp'):
+    sc = f'[{short}]' if short else ''
+    return (f"\\begin{{figure}}[{pos}]\n\\centering\n\\includegraphics[width={w}\\textwidth]{{{path}}}\n"
+            f"\\caption{sc}{{{cap}}}\n\\label{{{lab}}}\n\\end{{figure}}\n\n")
 
 
 def table(cap, lab, spec, rows, size='\\small', pos='htbp'):
@@ -92,7 +93,6 @@ Tahap 1 adalah TIA dengan \textit{photodiode} tanpa bias (katoda ke masukan \tex
 
 Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar $-2$~V dari pompa muatan (\textit{charge pump}) yang digerakkan sinyal PWM 20~kHz dari GPIO25 ESP32. Rentang masukan bersama op-amp JFET tidak mencapai rel negatifnya \cite{ti_tl082}, sehingga semua titik acuan masukan (anoda \textit{photodiode}, pin \textit{non-inverting} tahap 1, $R_\mathrm{b}$, dan $R_\mathrm{g}$) dipindahkan dari \textit{ground} ke tegangan acuan VREF 1,65~V hasil pembagi 1~k$\Omega$/1~k$\Omega$ dari 3,3~V. Dengan cara ini sinyal berayun di sekitar 1,65~V, jauh dari kedua rel catu. Catu total sekitar 7~V berada di bawah kondisi uji \textit{datasheet} TL082, sehingga konfigurasi ini bersifat eksperimental; tegangan rel diperiksa dengan multimeter sebelum pengukuran.
 
-\Needspace{11cm}
 \subsection{Perhitungan Nilai Komponen}\label{sec:komponen}
 
 Nilai komponen tiap tahap dan frekuensi potong yang dihasilkannya dihitung seperti pada Tabel~\ref{tab:komponen}.
@@ -106,12 +106,12 @@ Nilai komponen tiap tahap dan frekuensi potong yang dihasilkannya dihitung seper
     ['3. Kopling', '$C_\\mathrm{c}$ = 10 $\\mu$F, 100 k$\\Omega \\parallel$ 100 k$\\Omega$', '$f_c = 1/(2\\pi C_\\mathrm{c} \\cdot 50\\ \\mathrm{k}\\Omega)$', '0,32 Hz'],
     ['LED', '$R_\\mathrm{LED}$ = 220 $\\Omega$', '$I = (5 - V_F)/R$', '$\\approx$ 17 mA'],
     ['VREF', '1 k$\\Omega$ / 1 k$\\Omega$ dari 3,3 V, 10 $\\mu$F $\\parallel$ 100 nF', '$V = 3{,}3 \\times 1/(1+1)$', '1,65 V'],
-    ['\\textit{Charge pump}', '$C_1 = C_2$ = 10 $\\mu$F, 2$\\times$ 1N4148, PWM 20 kHz', '$V_\\mathrm{NEG} \\approx -(3{,}3 - 2V_D)$', '$\\approx -2{,}1$ V (tanpa beban)']], pos='H') + r"""
+    ['\\textit{Charge pump}', '$C_1 = C_2$ = 10 $\\mu$F, 2$\\times$ 1N4148, PWM 20 kHz', '$V_\\mathrm{NEG} \\approx -(3{,}3 - 2V_D)$', '$\\approx -2{,}1$ V (tanpa beban)']]) + r"""
 \subsection{Skematik dan Respons Frekuensi}\label{sec:bode}
 
 """ + fig('../../hardware/schematic/PPG_1kanal_v2c.png', 0.98, 'Skematik satu kanal (CH2 identik, keluaran ke GPIO35)', 'fig:skematik') \
-    + fig('../../hardware/schematic/catu_v2c.png', 0.85, 'Rangkaian catu negatif (\\textit{charge pump}) dan tegangan acuan VREF, dipakai bersama kedua kanal', 'fig:catu') \
-    + fig('../figures/gbr1_3_bode.png', 0.78, 'Respons frekuensi hasil simulasi fungsi alih, nominal dan 60 variasi toleransi komponen', 'fig:bode') + \
+    + fig('../../hardware/schematic/catu_v2c.png', 0.85, 'Rangkaian catu negatif (\\textit{charge pump}) dan tegangan acuan VREF, dipakai bersama kedua kanal', 'fig:catu', 'Rangkaian catu negatif dan tegangan acuan VREF') \
+    + fig('../figures/gbr1_3_bode.png', 0.78, 'Respons frekuensi hasil simulasi fungsi alih, nominal dan 60 variasi toleransi komponen', 'fig:bode', 'Respons frekuensi hasil simulasi fungsi alih') + \
     f"""Skematik satu kanal dan rangkaian catu ditunjukkan pada Gambar~\\ref{{fig:skematik}} dan Gambar~\\ref{{fig:catu}}. Simulasi fungsi alih (Gambar~\\ref{{fig:bode}}) menghasilkan penguatan pita tengah {n(B['gain_mid_db'])}~dB ($\\times${n(B['gain_mid'])}) dengan pita $-3$~dB {n(B['f_low'],2)}--{n(B['f_high'])}~Hz, mencakup frekuensi denyut jantung 0,8--3~Hz dan harmonik utamanya. Pemindahan acuan dari \\textit{{ground}} ke VREF tidak mengubah fungsi alih karena VREF adalah titik \\textit{{AC ground}}. Pada 1,2~Hz, tunda grup rangkaian sebesar {n(B['gd_1p2_ms'])}~ms. Tunda ini identik di kedua kanal bila komponennya sama, tetapi dengan toleransi resistor $\\pm$5\\,\\%, kapasitor keramik $\\pm$10\\,\\%, dan elektrolit $\\pm$20\\,\\%, selisih tunda antarkanal pada 1,2~Hz memiliki simpangan baku {n(B['mismatch_sd_ms'])}~ms (95\\,\\% kasus $\\leq$ {n(B['mismatch_p95_ms'])}~ms). Karena itu bias antarkanal wajib diukur (uji K3) dan dikoreksi.
 """
 
@@ -123,13 +123,13 @@ Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 
 
 Panjang lintasan diukur dengan pita ukur pada permukaan tubuh. $L_\mathrm{tangan}$ diukur dari takik suprasternal ke bahu, lalu sepanjang lengan hingga ujung jari telunjuk. $L_\mathrm{kaki}$ diukur dari takik suprasternal melalui bagian depan tubuh ke lipat paha, lalu sepanjang tungkai hingga ujung ibu jari kaki. Masing-masing diukur tiga kali dan dirata-rata, dan diperoleh $\Delta L = L_\mathrm{kaki} - L_\mathrm{tangan} = 60$~cm. Nilai ini dimasukkan ke ESP32 dengan perintah \texttt{L60}.
 
-""" + fig('../figures/gbr2_1_foto_setup.jpg', 0.85, 'Setup pengukuran: sensor CH1 di jari tangan, sensor CH2 di ibu jari kaki (keduanya dibalut isolasi hitam), rangkaian pengondisi sinyal dan ESP32 di \\textit{breadboard}, serta laptop yang menampilkan sinyal di Serial Plotter', 'fig:foto') + r"""\section{Akuisisi Data}\label{sec:akuisisi}
+""" + fig('../figures/gbr2_1_foto_setup.jpg', 0.6, 'Setup pengukuran: sensor CH1 di jari tangan, sensor CH2 di ibu jari kaki (keduanya dibalut isolasi hitam), rangkaian pengondisi sinyal dan ESP32 di \\textit{breadboard}, serta laptop yang menampilkan sinyal di Serial Plotter', 'fig:foto', 'Setup pengukuran PWV pada subjek', pos='H') + r"""\section{Akuisisi Data}\label{sec:akuisisi}
 
 ESP32 membaca GPIO34 dan GPIO35 (ADC1) dengan resolusi 12 bit dan atenuasi 11~dB \cite{espressif_esp32}. Pencuplikan dijadwalkan setiap 2000~$\mu$s (500~Hz) berbasis penghitung \texttt{micros()}. Kedua kanal dibaca berurutan sehingga ada selisih waktu baca puluhan mikrodetik; nilai ini jauh di bawah periode cuplik dan ikut terkoreksi oleh uji K3. Saat program dimulai, ESP32 juga membangkitkan PWM 20~kHz dengan \textit{duty cycle} 50\,\% di GPIO25 untuk menggerakkan \textit{charge pump} catu negatif.
 
 \section{Ekstraksi Fitur dan Perhitungan TDOA}\label{sec:algoritma}
 
-""" + fig('../figures/gbr2_2_algoritma_esp32.png', 0.98, 'Diagram alir algoritma pengolahan sinyal di ESP32', 'fig:algoritma') + r"""Alur pengolahan ditunjukkan pada Gambar~\ref{fig:algoritma}. Setiap sampel difilter secara waktu-nyata dengan \textit{biquad} lolos-tinggi 0,5~Hz dan lolos-rendah 10~Hz. Filter ini kausal sehingga menambah tunda fasa, tetapi koefisiennya sama persis di kedua kanal sehingga tunda tersebut saling meniadakan pada $\Delta t$. Kaki gelombang dicari secara \textit{streaming}: turunan sinyal dibandingkan dengan ambang 0,5 kali turunan maksimum terbaru, dengan masa refrakter 0,33~s dan pemeriksaan amplitudo minimal 0,5 kali amplitudo rata-rata untuk menolak \textit{noise}. Pada setiap fase naik, titik kemiringan maksimum dicari dalam jendela 250~ms dan lembah sebelumnya dalam jendela 300~ms. Waktu kaki ditentukan dengan metode perpotongan tangen \cite{chiu1991}:
+""" + fig('../figures/gbr2_2_algoritma_esp32.png', 0.85, 'Diagram alir algoritma pengolahan sinyal di ESP32', 'fig:algoritma') + r"""Alur pengolahan ditunjukkan pada Gambar~\ref{fig:algoritma}. Setiap sampel difilter secara waktu-nyata dengan \textit{biquad} lolos-tinggi 0,5~Hz dan lolos-rendah 10~Hz. Filter ini kausal sehingga menambah tunda fasa, tetapi koefisiennya sama persis di kedua kanal sehingga tunda tersebut saling meniadakan pada $\Delta t$. Kaki gelombang dicari secara \textit{streaming}: turunan sinyal dibandingkan dengan ambang 0,5 kali turunan maksimum terbaru, dengan masa refrakter 0,33~s dan pemeriksaan amplitudo minimal 0,5 kali amplitudo rata-rata untuk menolak \textit{noise}. Pada setiap fase naik, titik kemiringan maksimum dicari dalam jendela 250~ms dan lembah sebelumnya dalam jendela 300~ms. Waktu kaki ditentukan dengan metode perpotongan tangen \cite{chiu1991}:
 \begin{equation}
 t_\mathrm{foot} = t_\mathrm{maks} - \frac{y_\mathrm{maks} - y_\mathrm{lembah}}{\mathrm{kemiringan}_\mathrm{maks}}
 \label{eq:tangen}
@@ -149,10 +149,10 @@ Antarmuka memakai Serial Monitor dan Serial Plotter bawaan Arduino IDE pada 1152
     ['\\texttt{p}', 'Mode plotter (gelombang CH1 dan CH2)'],
     ['\\texttt{m}', 'Mode monitor ($\\Delta t$, PWV, HR per denyut)']]) + r"""Contoh format satu baris keluaran mode monitor:
 
-\begin{center}
-\footnotesize\texttt{Denyut 25 | dt sekarang 90.4 ms | dt median 90.8 +- 2.1 ms (14/15) |}\\
-\footnotesize\texttt{PWV 6.63 m/s | HR 83 bpm}
-\end{center}
+\begin{flushleft}\footnotesize\ttfamily
+\hspace*{1em}Denyut 25 | dt sekarang 90.4 ms | dt median 90.8 +- 2.1 ms (14/15)\\
+\hspace*{3em}| PWV 6.63 m/s | HR 83 bpm
+\end{flushleft}
 
 Program GUI berbasis Python juga dibuat di repositori proyek sebagai alternatif tampilan, tetapi pengukuran pada laporan ini memakai Serial Monitor.
 
@@ -206,7 +206,7 @@ b3 = r"""\chapter{HASIL DAN PEMBAHASAN}\label{bab:hasil}
 
 """ + table('Hasil uji bias antarkanal K3', 'tab:k3', '|X|X|X|X|', k3rows) \
     + fig('../figures/gbr3_1_k3_bias.png', 0.6, 'Bias $\\Delta t$ pada lima percobaan K3 (batang galat = SD dalam 30 s)', 'fig:k3') + \
-    f"""Tabel~\\ref{{tab:k3}} dan Gambar~\\ref{{fig:k3}} menunjukkan bias antarkanal rata-rata {n(K3['bias']['mean'],2)} $\\pm$ {n(K3['bias']['sd'],2)}~ms. Nilainya kecil dibanding $\\Delta t$ pengukuran (sekitar 90~ms), yaitu kurang dari 1\\,\\%, dan jauh di bawah perkiraan selisih tunda grup akibat toleransi komponen pada Subbab~\\ref{{sec:bode}} Hal ini terjadi karena posisi kaki gelombang lebih ditentukan oleh komponen frekuensi tinggi fase naik, dan kedua kanal memakai nilai komponen yang sama. Jumlah pasangan denyut {n(K3['n']['min'],0)}--{n(K3['n']['max'],0)} dalam 30~s sesuai dengan denyut jantung sekitar 75--80~bpm, sehingga hampir setiap denyut berhasil dideteksi dan dipasangkan. Bias percobaan terakhir ({n(K3['terakhir'],2)}~ms) tersimpan di ESP32 dan otomatis dikurangkan pada pengukuran K6.
+    f"""Tabel~\\ref{{tab:k3}} dan Gambar~\\ref{{fig:k3}} menunjukkan bias antarkanal rata-rata {n(K3['bias']['mean'],2)} $\\pm$ {n(K3['bias']['sd'],2)}~ms. Nilainya kecil dibanding $\\Delta t$ pengukuran (sekitar 90~ms), yaitu kurang dari 1\\,\\%, dan jauh di bawah perkiraan selisih tunda grup akibat toleransi komponen pada Subbab~\\ref{{sec:bode}}. Hal ini terjadi karena posisi kaki gelombang lebih ditentukan oleh komponen frekuensi tinggi fase naik, dan kedua kanal memakai nilai komponen yang sama. Jumlah pasangan denyut {n(K3['n']['min'],0)}--{n(K3['n']['max'],0)} dalam 30~s sesuai dengan denyut jantung sekitar 75--80~bpm, sehingga hampir setiap denyut berhasil dideteksi dan dipasangkan. Bias percobaan terakhir ({n(K3['terakhir'],2)}~ms) tersimpan di ESP32 dan otomatis dikurangkan pada pengukuran K6.
 
 Pada uji awal sebelum pemasangan sensor diperbaiki, K3 menghasilkan bias 200--238~ms dengan SD sekitar 100~ms dan HR terbaca sekitar 150~bpm. Nilai tersebut tidak valid secara fisik untuk dua jari bersebelahan dan menunjukkan \\textit{{noise}} ikut terdeteksi sebagai denyut. Data tersebut tidak dipakai, bias direset dengan perintah \\texttt{{b0}}, dan K3 diulang setelah sinyal di Serial Plotter tampak teratur.
 
@@ -224,7 +224,7 @@ Panjang lintasan $\Delta L = 60$~cm diperoleh dari rata-rata tiga kali pengukura
 
 """ + table('Data pengukuran K6, $\\Delta L$ = 60 cm', 'tab:k6', '|p{1.1cm}|X|p{2.1cm}|p{1.8cm}|p{1.6cm}|p{1.4cm}|', k6rows, size='\\footnotesize') \
     + table('Ringkasan statistik K6 (rata-rata $\\pm$ SD, $n$ = 10 per kondisi)', 'tab:k6ringkas', '|p{2.6cm}|X|X|p{1.7cm}|p{2.9cm}|', sumrows, size='\\footnotesize') \
-    + fig('../figures/gbr3_2_istirahat_squat.png', 0.98, '$\\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \\textit{squat} (titik = rekaman, kotak = rata-rata $\\pm$ SD)', 'fig:k6') + \
+    + fig('../figures/gbr3_2_istirahat_squat.png', 0.98, '$\\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \\textit{squat} (titik = rekaman, kotak = rata-rata $\\pm$ SD)', 'fig:k6', '$\\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \\textit{squat}') + \
     f"""Data lengkap K6 dan ringkasannya ditunjukkan pada Tabel~\\ref{{tab:k6}}, Tabel~\\ref{{tab:k6ringkas}}, dan Gambar~\\ref{{fig:k6}}. Pada kondisi istirahat, PWV jari tangan--kaki sebesar {n(RS['pwv_m_s']['mean'],2)} $\\pm$ {n(RS['pwv_m_s']['sd'],2)}~m/s dengan CV {n(RS['pwv_m_s']['cv'])}\\,\\%. CV di bawah 5\\,\\% menunjukkan pengukuran berulang yang konsisten. Rentang nilai {n(RS['pwv_m_s']['min'],2)}--{n(RS['pwv_m_s']['max'],2)}~m/s berada dalam orde PWV arteri perifer orang dewasa muda, meskipun tidak dapat dibandingkan langsung dengan nilai acuan PWV karotis--femoralis \\cite{{vanbortel2012,rvasc2010}} karena lintasannya berbeda.
 
 Setelah 20 kali \\textit{{squat}}, $\\Delta t$ turun {n(abs(DDT['persen']))}\\,\\% sehingga PWV naik {n(DPWV['persen'])}\\,\\% menjadi {n(SQ['pwv_m_s']['mean'],2)} $\\pm$ {n(SQ['pwv_m_s']['sd'],2)}~m/s, sementara HR naik {n(DHR['persen'])}\\,\\%. Perbedaan kedua kondisi bermakna secara statistik ($p$ {pv(DPWV['p'])}). Arah perubahan ini sesuai dengan fisiologi: aktivitas fisik menaikkan tekanan darah dan denyut jantung, tekanan transmural yang lebih tinggi membuat dinding arteri bekerja di daerah yang lebih kaku pada kurva tekanan--diameter, sehingga gelombang merambat lebih cepat dan waktu transit pulsa memendek \\cite{{rvasc2010,mukkamala2015}}. SD $\\Delta t$ per rekaman juga lebih besar setelah \\textit{{squat}} ({n(SQ['sd_ms']['mean'],2)}~ms dibanding {n(RS['sd_ms']['mean'],2)}~ms), konsisten dengan kondisi hemodinamik yang belum stabil.
@@ -239,7 +239,7 @@ Ketergantungan PWV pada HR merupakan pengganggu (\\textit{{confounder}}) yang di
 
 \\section{{Tampilan Antarmuka}}\\label{{sec:tampilan}}
 
-Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yang berhasil dipasangkan dengan format seperti pada Subbab~\\ref{{sec:antarmuka}} Nilai yang dicatat pada Tabel~\\ref{{tab:k6}} adalah baris terakhir setelah sekitar 30~s, saat \\textit{{buffer}} 15 nilai $\\Delta t$ sudah penuh dan median stabil. Serial Plotter dipakai untuk memeriksa kualitas sinyal sebelum perekaman: gelombang yang baik tampak teratur sekitar satu kali per detik pada kedua kanal, dengan fase naik CH2 (ibu jari kaki) tertinggal dari CH1 (jari tangan). Tampilan kedua antarmuka direkam pada video demo (lihat bagian Link Video Demo dan Kode).
+Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yang berhasil dipasangkan dengan format seperti pada Subbab~\\ref{{sec:antarmuka}}. Nilai yang dicatat pada Tabel~\\ref{{tab:k6}} adalah baris terakhir setelah sekitar 30~s, saat \\textit{{buffer}} 15 nilai $\\Delta t$ sudah penuh dan median stabil. Serial Plotter dipakai untuk memeriksa kualitas sinyal sebelum perekaman: gelombang yang baik tampak teratur sekitar satu kali per detik pada kedua kanal, dengan fase naik CH2 (ibu jari kaki) tertinggal dari CH1 (jari tangan). Tampilan kedua antarmuka direkam pada video demo (lihat bagian Link Video Demo dan Kode).
 
 """ + catatan('Sisipkan tangkapan layar Serial Monitor dan Serial Plotter dari video di folder Drive.') + r"""\section{Uji Ketahanan (K7)}\label{sec:k7}
 
@@ -311,17 +311,19 @@ for r in raw:
     lamp.append([r['uji'], r['kode'], r['kondisi'].replace('20x', '20$\\times$'), r['dt_ms'], r['sd_ms'], r['pwv_m_s'] or '--', r['hr_bpm'] or '--', r['n_k3'] or '--'])
 app = r"""\chapter{Data Mentah Pengukuran}\label{lamp:data}
 
-Data berikut disalin apa adanya dari berkas \path{data/processed/pengukuran_1subjek_2026-12-15.csv} di repositori proyek (titik sebagai pemisah desimal, sesuai keluaran Serial Monitor).
+Data pada Tabel~\ref{tab:mentah} disalin apa adanya dari berkas di repositori proyek:
+\begin{center}\path{data/processed/pengukuran_1subjek_2026-12-15.csv}\end{center}
+Data ditulis dengan titik sebagai pemisah desimal, sesuai keluaran Serial Monitor.
 
 """ + table('Data mentah uji K3 dan K6', 'tab:mentah', '|p{0.8cm}|p{1.1cm}|X|p{1.3cm}|p{1.1cm}|p{1.3cm}|p{1.2cm}|p{0.9cm}|', lamp, size='\\footnotesize') + r"""
 \chapter{Berkas Kode dan Dokumentasi}\label{lamp:kode}
 
 \begin{enumerate}[nosep]
-\item Firmware ESP32: \path{firmware/pwv_arduino_saja/pwv_arduino_saja.ino}.
-\item Skrip analisis statistik dan gambar Bab~III: \path{software/processing/analisis_pengukuran.py}.
-\item Simulasi rangkaian dan algoritma (Bode, K4): \path{software/simulasi/}.
-\item Langkah perakitan rangkaian: \path{hardware/LANGKAH_PERAKITAN_v2c_USB_TL082_pump.md}.
-\item Sumber \LaTeX{} laporan ini: \path{report/latex/} (dibangun dengan \path{buat_latex.py}).
+\item Firmware ESP32:\\ \path{firmware/pwv_arduino_saja/pwv_arduino_saja.ino}.
+\item Skrip analisis statistik dan gambar Bab~III:\\ \path{software/processing/analisis_pengukuran.py}.
+\item Simulasi rangkaian dan algoritma (Bode, K4):\\ \path{software/simulasi/}.
+\item Langkah perakitan rangkaian:\\ \path{hardware/LANGKAH_PERAKITAN_v2c_USB_TL082_pump.md}.
+\item Sumber LaTeX laporan ini (dibangun dengan \path{buat_latex.py}):\\ \path{report/latex/}.
 \end{enumerate}
 
 Seluruh berkas tersedia di \url{""" + LINK_KODE + "}.\n"

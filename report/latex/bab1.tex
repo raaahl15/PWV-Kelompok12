@@ -66,12 +66,11 @@ Tahap 1 adalah TIA dengan \textit{photodiode} tanpa bias (katoda ke masukan \tex
 
 Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar $-2$~V dari pompa muatan (\textit{charge pump}) yang digerakkan sinyal PWM 20~kHz dari GPIO25 ESP32. Rentang masukan bersama op-amp JFET tidak mencapai rel negatifnya \cite{ti_tl082}, sehingga semua titik acuan masukan (anoda \textit{photodiode}, pin \textit{non-inverting} tahap 1, $R_\mathrm{b}$, dan $R_\mathrm{g}$) dipindahkan dari \textit{ground} ke tegangan acuan VREF 1,65~V hasil pembagi 1~k$\Omega$/1~k$\Omega$ dari 3,3~V. Dengan cara ini sinyal berayun di sekitar 1,65~V, jauh dari kedua rel catu. Catu total sekitar 7~V berada di bawah kondisi uji \textit{datasheet} TL082, sehingga konfigurasi ini bersifat eksperimental; tegangan rel diperiksa dengan multimeter sebelum pengukuran.
 
-\Needspace{11cm}
 \subsection{Perhitungan Nilai Komponen}\label{sec:komponen}
 
 Nilai komponen tiap tahap dan frekuensi potong yang dihasilkannya dihitung seperti pada Tabel~\ref{tab:komponen}.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \caption{Perhitungan komponen pengondisi sinyal (per kanal) dan catu}
 \label{tab:komponen}
@@ -112,14 +111,14 @@ VREF & 1 k$\Omega$ / 1 k$\Omega$ dari 3,3 V, 10 $\mu$F $\parallel$ 100 nF & $V =
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{../../hardware/schematic/catu_v2c.png}
-\caption{Rangkaian catu negatif (\textit{charge pump}) dan tegangan acuan VREF, dipakai bersama kedua kanal}
+\caption[Rangkaian catu negatif dan tegangan acuan VREF]{Rangkaian catu negatif (\textit{charge pump}) dan tegangan acuan VREF, dipakai bersama kedua kanal}
 \label{fig:catu}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.78\textwidth]{../figures/gbr1_3_bode.png}
-\caption{Respons frekuensi hasil simulasi fungsi alih, nominal dan 60 variasi toleransi komponen}
+\caption[Respons frekuensi hasil simulasi fungsi alih]{Respons frekuensi hasil simulasi fungsi alih, nominal dan 60 variasi toleransi komponen}
 \label{fig:bode}
 \end{figure}
 

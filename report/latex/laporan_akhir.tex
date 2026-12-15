@@ -18,7 +18,7 @@
 \renewcommand{\arraystretch}{1.25}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
-\AtBeginEnvironment{tabularx}{\singlespacing}
+\AtBeginEnvironment{tabularx}{\setstretch{1}}
 \setlength{\emergencystretch}{2em}
 \setlist{nosep}
 \renewcommand{\topfraction}{0.9}
@@ -32,6 +32,15 @@
 \newif\iftampilkancatatan
 \tampilkancatatanfalse
 \newcommand{\catatan}[1]{\iftampilkancatatan\par\noindent\colorbox{yellow!30}{\parbox{\dimexpr\textwidth-2\fboxsep}{\footnotesize\itshape [#1]}}\par\fi}
+
+% Rujukan subbab tanpa titik ganda: nomor disimpan tanpa titik akhir, titik ditambahkan di judul & daftar isi
+\makeatletter
+\renewcommand\thesection{\thechapter.\@arabic\c@section}
+\renewcommand\thesubsection{\thesection.\@arabic\c@subsection}
+\renewcommand\@seccntformat[1]{\csname the#1\endcsname.\quad}
+\makeatother
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
 
 \judul{Pengukur Kecepatan Gelombang Pulsa (PWV) 2-Titik untuk Kekakuan Pembuluh Darah}
 \thselesai{2026}
@@ -99,6 +108,7 @@ YOGYAKARTA\\
 \input{bab4.tex}
 \input{link.tex}
 
+\clearpage
 \begin{singlespace}
 \bibliographystyle{skripsi}
 \addcontentsline{toc}{chapter}{DAFTAR PUSTAKA}

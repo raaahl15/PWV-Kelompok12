@@ -44,7 +44,7 @@ K3-5 & 0{,}75 & 1{,}49 & 40 \\
 \label{fig:k3}
 \end{figure}
 
-Tabel~\ref{tab:k3} dan Gambar~\ref{fig:k3} menunjukkan bias antarkanal rata-rata 0{,}86 $\pm$ 0{,}17~ms. Nilainya kecil dibanding $\Delta t$ pengukuran (sekitar 90~ms), yaitu kurang dari 1\,\%, dan jauh di bawah perkiraan selisih tunda grup akibat toleransi komponen pada Subbab~\ref{sec:bode} Hal ini terjadi karena posisi kaki gelombang lebih ditentukan oleh komponen frekuensi tinggi fase naik, dan kedua kanal memakai nilai komponen yang sama. Jumlah pasangan denyut 37--41 dalam 30~s sesuai dengan denyut jantung sekitar 75--80~bpm, sehingga hampir setiap denyut berhasil dideteksi dan dipasangkan. Bias percobaan terakhir (0{,}75~ms) tersimpan di ESP32 dan otomatis dikurangkan pada pengukuran K6.
+Tabel~\ref{tab:k3} dan Gambar~\ref{fig:k3} menunjukkan bias antarkanal rata-rata 0{,}86 $\pm$ 0{,}17~ms. Nilainya kecil dibanding $\Delta t$ pengukuran (sekitar 90~ms), yaitu kurang dari 1\,\%, dan jauh di bawah perkiraan selisih tunda grup akibat toleransi komponen pada Subbab~\ref{sec:bode}. Hal ini terjadi karena posisi kaki gelombang lebih ditentukan oleh komponen frekuensi tinggi fase naik, dan kedua kanal memakai nilai komponen yang sama. Jumlah pasangan denyut 37--41 dalam 30~s sesuai dengan denyut jantung sekitar 75--80~bpm, sehingga hampir setiap denyut berhasil dideteksi dan dipasangkan. Bias percobaan terakhir (0{,}75~ms) tersimpan di ESP32 dan otomatis dikurangkan pada pengukuran K6.
 
 Pada uji awal sebelum pemasangan sensor diperbaiki, K3 menghasilkan bias 200--238~ms dengan SD sekitar 100~ms dan HR terbaca sekitar 150~bpm. Nilai tersebut tidak valid secara fisik untuk dua jari bersebelahan dan menunjukkan \textit{noise} ikut terdeteksi sebagai denyut. Data tersebut tidak dipakai, bias direset dengan perintah \texttt{b0}, dan K3 diulang setelah sinyal di Serial Plotter tampak teratur.
 
@@ -166,7 +166,7 @@ SD $\Delta t$ per rekaman (ms) & 2{,}34 & 2{,}84 & -- & -- \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.98\textwidth]{../figures/gbr3_2_istirahat_squat.png}
-\caption{$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat} (titik = rekaman, kotak = rata-rata $\pm$ SD)}
+\caption[$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat}]{$\Delta t$, PWV, dan HR pada kondisi istirahat dan setelah \textit{squat} (titik = rekaman, kotak = rata-rata $\pm$ SD)}
 \label{fig:k6}
 \end{figure}
 
@@ -196,7 +196,7 @@ Ketergantungan PWV pada HR merupakan pengganggu (\textit{confounder}) yang diken
 
 \section{Tampilan Antarmuka}\label{sec:tampilan}
 
-Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yang berhasil dipasangkan dengan format seperti pada Subbab~\ref{sec:antarmuka} Nilai yang dicatat pada Tabel~\ref{tab:k6} adalah baris terakhir setelah sekitar 30~s, saat \textit{buffer} 15 nilai $\Delta t$ sudah penuh dan median stabil. Serial Plotter dipakai untuk memeriksa kualitas sinyal sebelum perekaman: gelombang yang baik tampak teratur sekitar satu kali per detik pada kedua kanal, dengan fase naik CH2 (ibu jari kaki) tertinggal dari CH1 (jari tangan). Tampilan kedua antarmuka direkam pada video demo (lihat bagian Link Video Demo dan Kode).
+Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yang berhasil dipasangkan dengan format seperti pada Subbab~\ref{sec:antarmuka}. Nilai yang dicatat pada Tabel~\ref{tab:k6} adalah baris terakhir setelah sekitar 30~s, saat \textit{buffer} 15 nilai $\Delta t$ sudah penuh dan median stabil. Serial Plotter dipakai untuk memeriksa kualitas sinyal sebelum perekaman: gelombang yang baik tampak teratur sekitar satu kali per detik pada kedua kanal, dengan fase naik CH2 (ibu jari kaki) tertinggal dari CH1 (jari tangan). Tampilan kedua antarmuka direkam pada video demo (lihat bagian Link Video Demo dan Kode).
 
 \catatan{Sisipkan tangkapan layar Serial Monitor dan Serial Plotter dari video di folder Drive.}
 
