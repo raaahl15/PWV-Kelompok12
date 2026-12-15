@@ -66,7 +66,7 @@ for t in ['FAKULTAS TEKNIK', 'UNIVERSITAS GADJAH MADA', 'YOGYAKARTA', '2026']: o
 o += H(1, 'DAFTAR ANGGOTA DAN PEMBAGIAN TUGAS')
 o += TABLE([["No", "Nama", "NIM", "Peran", "Tugas dan kontribusi"],
             ["1", "Amanda Syahla Audreya", "23/513483/TK/56423", "Perangkat keras dan optik", "Rangkaian PPG 2 kanal, catu charge pump dan VREF, penempatan sensor dan pelindung cahaya; Bab 1.3–1.4, 2.1"],
-            ["2", "Rahul Ghulam Hidayatulloh (Ketua)", "23/519760/TK/57266", "Firmware, algoritma, integrasi", "Firmware ESP32 (akuisisi, filter, deteksi kaki gelombang, Δt, PWV, HR), pengambilan data, koordinasi; Bab 2.2–2.4, Bab 4"],
+            ["2", "Rahul Ghulam Hidayatulloh", "23/519760/TK/57266", "Firmware, algoritma, integrasi", "Firmware ESP32 (akuisisi, filter, deteksi kaki gelombang, Δt, PWV, HR), pengambilan data, koordinasi; Bab 2.2–2.4, Bab 4"],
             ["3", "Hanna Priscylla Adoe", "23/520117/TK/57319", "Kalibrasi, analisis, dokumentasi", "Prosedur kalibrasi K3/K5, analisis statistik, video demo, penyuntingan laporan; Bab 2.5, Bab 3"]])
 o += NOTE('Sesuaikan kolom tugas dengan kontribusi akhir.')
 o += H(1, 'DAFTAR ISI')

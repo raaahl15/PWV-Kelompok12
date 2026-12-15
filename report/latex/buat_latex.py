@@ -36,8 +36,8 @@ def fig(path, w, cap, lab):
             f"\\caption{{{cap}}}\n\\label{{{lab}}}\n\\end{{figure}}\n\n")
 
 
-def table(cap, lab, spec, rows, size='\\small'):
-    o = f"\\begin{{table}}[htbp]\n\\centering\n\\caption{{{cap}}}\n\\label{{{lab}}}\n{size}\n"
+def table(cap, lab, spec, rows, size='\\small', pos='htbp'):
+    o = f"\\begin{{table}}[{pos}]\n\\centering\n\\caption{{{cap}}}\n\\label{{{lab}}}\n{size}\n"
     spec = spec.replace('p{', 'P{').replace('X', 'Y')
     o += f"\\begin{{tabularx}}{{\\textwidth}}{{{spec}}}\n\\hline\n"
     o += ' & '.join(f"\\textbf{{{c}}}" for c in rows[0]) + ' \\\\\n\\hline\n'
@@ -68,7 +68,10 @@ dengan $L_\mathrm{kaki}$ dan $L_\mathrm{tangan}$ jarak permukaan tubuh dari taki
 
 """ + fig('../figures/gbr1_1_blok_diagram_v2c.png', 0.98, 'Blok diagram sistem pengukur PWV 2 titik', 'fig:blok') + r"""Gambar~\ref{fig:blok} memperlihatkan bahwa setiap kanal terdiri dari LED inframerah dan \textit{photodiode}, penguat transimpedansi (TIA), filter \textit{band-pass} aktif, dan penggeser level ke rentang ADC. Kedua kanal dibuat identik agar tunda rangkaian sama dan saling meniadakan pada $\Delta t$. Seluruh pengolahan sinyal dilakukan di ESP32: pencuplikan 500~Hz per kanal, filter digital, deteksi kaki gelombang, perhitungan $\Delta t$, PWV, dan HR. Hasilnya dikirim lewat USB ke laptop dan dibaca di Serial Monitor Arduino IDE, sedangkan bentuk gelombang dapat dilihat di Serial Plotter. Panjang lintasan $\Delta L$ dan perintah kalibrasi dimasukkan lewat papan ketik. Sistem tidak memakai baterai: semua catu berasal dari port USB laptop.
 
+\Needspace{13cm}
 \section{Spesifikasi Sensor dan Sistem}\label{sec:spek}
+
+Spesifikasi sensor optik, penguat, catu, dan sistem akuisisi yang dipakai pada kedua kanal dirangkum pada Tabel~\ref{tab:spek}.
 
 """ + table('Spesifikasi sensor dan sistem akuisisi', 'tab:spek', '|p{2.6cm}|X|X|', [
     ['Parameter', 'Nilai', 'Keterangan'],
@@ -80,7 +83,7 @@ dengan $L_\mathrm{kaki}$ dan $L_\mathrm{tangan}$ jarak permukaan tubuh dari taki
     ['Catu analog', '+5 V (VIN USB) dan $\\approx -2$ V (\\textit{charge pump})', 'Masukan op-amp diacu ke VREF 1,65 V'],
     ['ADC', 'ESP32 ADC1, 12 bit, atenuasi 11 dB', 'GPIO34 (CH1), GPIO35 (CH2) \\cite{espressif_esp32}'],
     ['Laju cuplik', '500 Hz per kanal (timer \\texttt{micros()})', 'Resolusi waktu 2 ms; kaki gelombang diinterpolasi sub-sampel'],
-    ['Antarmuka', 'Serial USB 115200 baud', 'Serial Monitor (angka) dan Serial Plotter (gelombang)']]) \
+    ['Antarmuka', 'Serial USB 115200 baud', 'Serial Monitor (angka) dan Serial Plotter (gelombang)']], pos='H') \
  + catatan('Cek nomor komponen LED/photodiode yang dibeli dan lengkapi dari datasheet-nya.') + r"""
 \section{\textit{Detailed Engineering Design} (DED) Rangkaian}\label{sec:ded}
 \subsection{Tahapan Pengondisi Sinyal}\label{sec:tahap}
@@ -89,7 +92,10 @@ Tahap 1 adalah TIA dengan \textit{photodiode} tanpa bias (katoda ke masukan \tex
 
 Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar $-2$~V dari pompa muatan (\textit{charge pump}) yang digerakkan sinyal PWM 20~kHz dari GPIO25 ESP32. Rentang masukan bersama op-amp JFET tidak mencapai rel negatifnya \cite{ti_tl082}, sehingga semua titik acuan masukan (anoda \textit{photodiode}, pin \textit{non-inverting} tahap 1, $R_\mathrm{b}$, dan $R_\mathrm{g}$) dipindahkan dari \textit{ground} ke tegangan acuan VREF 1,65~V hasil pembagi 1~k$\Omega$/1~k$\Omega$ dari 3,3~V. Dengan cara ini sinyal berayun di sekitar 1,65~V, jauh dari kedua rel catu. Catu total sekitar 7~V berada di bawah kondisi uji \textit{datasheet} TL082, sehingga konfigurasi ini bersifat eksperimental; tegangan rel diperiksa dengan multimeter sebelum pengukuran.
 
+\Needspace{11cm}
 \subsection{Perhitungan Nilai Komponen}\label{sec:komponen}
+
+Nilai komponen tiap tahap dan frekuensi potong yang dihasilkannya dihitung seperti pada Tabel~\ref{tab:komponen}.
 
 """ + table('Perhitungan komponen pengondisi sinyal (per kanal) dan catu', 'tab:komponen', '|p{2.2cm}|X|X|p{2.3cm}|', [
     ['Tahap', 'Komponen', 'Perhitungan', 'Hasil'],
@@ -100,7 +106,7 @@ Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar 
     ['3. Kopling', '$C_\\mathrm{c}$ = 10 $\\mu$F, 100 k$\\Omega \\parallel$ 100 k$\\Omega$', '$f_c = 1/(2\\pi C_\\mathrm{c} \\cdot 50\\ \\mathrm{k}\\Omega)$', '0,32 Hz'],
     ['LED', '$R_\\mathrm{LED}$ = 220 $\\Omega$', '$I = (5 - V_F)/R$', '$\\approx$ 17 mA'],
     ['VREF', '1 k$\\Omega$ / 1 k$\\Omega$ dari 3,3 V, 10 $\\mu$F $\\parallel$ 100 nF', '$V = 3{,}3 \\times 1/(1+1)$', '1,65 V'],
-    ['\\textit{Charge pump}', '$C_1 = C_2$ = 10 $\\mu$F, 2$\\times$ 1N4148, PWM 20 kHz', '$V_\\mathrm{NEG} \\approx -(3{,}3 - 2V_D)$', '$\\approx -2{,}1$ V (tanpa beban)']]) + r"""
+    ['\\textit{Charge pump}', '$C_1 = C_2$ = 10 $\\mu$F, 2$\\times$ 1N4148, PWM 20 kHz', '$V_\\mathrm{NEG} \\approx -(3{,}3 - 2V_D)$', '$\\approx -2{,}1$ V (tanpa beban)']], pos='H') + r"""
 \subsection{Skematik dan Respons Frekuensi}\label{sec:bode}
 
 """ + fig('../../hardware/schematic/PPG_1kanal_v2c.png', 0.98, 'Skematik satu kanal (CH2 identik, keluaran ke GPIO35)', 'fig:skematik') \
@@ -113,11 +119,11 @@ Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar 
 b2 = r"""\chapter{METODOLOGI}\label{bab:metode}
 \section{Subjek, Setup, dan Penempatan Sensor}\label{sec:setup}
 
-Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 2026. Sensor dipasang dalam mode transmisif: LED IR di atas kuku menghadap ke bawah dan \textit{photodiode} di bantalan jari menghadap ke atas, sejajar pada ruas jari terluar. CH1 dipasang di jari telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Kedua sensor dijepit ringan agar aliran darah tidak terhambat dan ditutup kain hitam untuk menghalangi cahaya ruangan. Subjek duduk tenang dengan tangan dan kaki diam selama perekaman.
+Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 2026. Sensor dipasang dalam mode transmisif: LED IR di atas kuku menghadap ke bawah dan \textit{photodiode} di bantalan jari menghadap ke atas, sejajar pada ruas jari terluar. CH1 dipasang di jari telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Kedua sensor dijepit ringan agar aliran darah tidak terhambat dan dibalut isolasi hitam untuk menghalangi cahaya ruangan. Subjek duduk tenang di lantai dengan tangan dan kaki diam selama perekaman. Susunan pengukuran ditunjukkan pada Gambar~\ref{fig:foto}.
 
 Panjang lintasan diukur dengan pita ukur pada permukaan tubuh. $L_\mathrm{tangan}$ diukur dari takik suprasternal ke bahu, lalu sepanjang lengan hingga ujung jari telunjuk. $L_\mathrm{kaki}$ diukur dari takik suprasternal melalui bagian depan tubuh ke lipat paha, lalu sepanjang tungkai hingga ujung ibu jari kaki. Masing-masing diukur tiga kali dan dirata-rata, dan diperoleh $\Delta L = L_\mathrm{kaki} - L_\mathrm{tangan} = 60$~cm. Nilai ini dimasukkan ke ESP32 dengan perintah \texttt{L60}.
 
-""" + catatan('Sisipkan foto setup asli: posisi subjek, kedua sensor, breadboard, dan laptop.') + r"""\section{Akuisisi Data}\label{sec:akuisisi}
+""" + fig('../figures/gbr2_1_foto_setup.jpg', 0.85, 'Setup pengukuran: sensor CH1 di jari tangan, sensor CH2 di ibu jari kaki (keduanya dibalut isolasi hitam), rangkaian pengondisi sinyal dan ESP32 di \\textit{breadboard}, serta laptop yang menampilkan sinyal di Serial Plotter', 'fig:foto') + r"""\section{Akuisisi Data}\label{sec:akuisisi}
 
 ESP32 membaca GPIO34 dan GPIO35 (ADC1) dengan resolusi 12 bit dan atenuasi 11~dB \cite{espressif_esp32}. Pencuplikan dijadwalkan setiap 2000~$\mu$s (500~Hz) berbasis penghitung \texttt{micros()}. Kedua kanal dibaca berurutan sehingga ada selisih waktu baca puluhan mikrodetik; nilai ini jauh di bawah periode cuplik dan ikut terkoreksi oleh uji K3. Saat program dimulai, ESP32 juga membangkitkan PWM 20~kHz dengan \textit{duty cycle} 50\,\% di GPIO25 untuk menggerakkan \textit{charge pump} catu negatif.
 
@@ -190,7 +196,7 @@ b3 = r"""\chapter{HASIL DAN PEMBAHASAN}\label{bab:hasil}
 \item Sambungkan ESP32 ke laptop dengan kabel USB, buka Arduino IDE, unggah \textit{sketch} \texttt{pwv\_arduino\_saja.ino}.
 \item Buka Serial Monitor pada 115200 baud dengan akhir baris ``New Line''. Pastikan tegangan NEG sekitar $-2$~V dan VREF sekitar 1,65~V.
 \item Kalibrasi bias: pasang kedua sensor di dua jari tangan bersebelahan, ketik \texttt{k}, tunggu 30~s hingga muncul \texttt{>> K3 SELESAI}.
-\item Pindahkan CH2 ke ibu jari kaki, tutup kedua sensor dengan kain hitam, lalu ketik \texttt{L60} ($\Delta L$ dalam cm).
+\item Pindahkan CH2 ke ibu jari kaki, balut kedua sensor dengan isolasi hitam, lalu ketik \texttt{L60} ($\Delta L$ dalam cm).
 \item Subjek duduk diam. Tunggu sekitar 30~s hingga $\Delta t$ median stabil, lalu baca $\Delta t$, PWV, dan HR.
 \item Ketik \texttt{p} dan buka Serial Plotter untuk memeriksa bentuk gelombang bila nilai tidak stabil.
 \end{enumerate}
@@ -237,7 +243,7 @@ Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yan
 
 """ + catatan('Sisipkan tangkapan layar Serial Monitor dan Serial Plotter dari video di folder Drive.') + r"""\section{Uji Ketahanan (K7)}\label{sec:k7}
 
-Uji ketahanan terhadap variasi cahaya ruangan, napas, dan gerakan tidak dilakukan karena keterbatasan waktu. Pengamatan selama pengembangan menunjukkan bahwa sistem peka terhadap cahaya luar dan pemasangan sensor: tanpa penutup kain hitam atau dengan LED yang tidak sejajar, \textit{noise} ikut terdeteksi sebagai denyut sehingga HR terbaca terlalu tinggi dan $\Delta t$ tidak stabil, seperti pada uji K3 awal (Subbab~\ref{sec:k3}). Penolakan \textit{outlier} berbasis MAD membantu membuang denyut yang terkena artefak, tetapi tidak dapat memperbaiki sinyal yang didominasi \textit{noise}. Uji K7 secara kuantitatif disarankan untuk pengembangan berikutnya (Subbab~\ref{sec:saran}).
+Uji ketahanan terhadap variasi cahaya ruangan, napas, dan gerakan tidak dilakukan karena keterbatasan waktu. Pengamatan selama pengembangan menunjukkan bahwa sistem peka terhadap cahaya luar dan pemasangan sensor: tanpa balutan isolasi hitam atau dengan LED yang tidak sejajar, \textit{noise} ikut terdeteksi sebagai denyut sehingga HR terbaca terlalu tinggi dan $\Delta t$ tidak stabil, seperti pada uji K3 awal (Subbab~\ref{sec:k3}). Penolakan \textit{outlier} berbasis MAD membantu membuang denyut yang terkena artefak, tetapi tidak dapat memperbaiki sinyal yang didominasi \textit{noise}. Uji K7 secara kuantitatif disarankan untuk pengembangan berikutnya (Subbab~\ref{sec:saran}).
 """
 
 # ======================================================= BAB IV

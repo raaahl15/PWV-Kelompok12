@@ -21,9 +21,12 @@ dengan $L_\mathrm{kaki}$ dan $L_\mathrm{tangan}$ jarak permukaan tubuh dari taki
 
 Gambar~\ref{fig:blok} memperlihatkan bahwa setiap kanal terdiri dari LED inframerah dan \textit{photodiode}, penguat transimpedansi (TIA), filter \textit{band-pass} aktif, dan penggeser level ke rentang ADC. Kedua kanal dibuat identik agar tunda rangkaian sama dan saling meniadakan pada $\Delta t$. Seluruh pengolahan sinyal dilakukan di ESP32: pencuplikan 500~Hz per kanal, filter digital, deteksi kaki gelombang, perhitungan $\Delta t$, PWV, dan HR. Hasilnya dikirim lewat USB ke laptop dan dibaca di Serial Monitor Arduino IDE, sedangkan bentuk gelombang dapat dilihat di Serial Plotter. Panjang lintasan $\Delta L$ dan perintah kalibrasi dimasukkan lewat papan ketik. Sistem tidak memakai baterai: semua catu berasal dari port USB laptop.
 
+\Needspace{13cm}
 \section{Spesifikasi Sensor dan Sistem}\label{sec:spek}
 
-\begin{table}[htbp]
+Spesifikasi sensor optik, penguat, catu, dan sistem akuisisi yang dipakai pada kedua kanal dirangkum pada Tabel~\ref{tab:spek}.
+
+\begin{table}[H]
 \centering
 \caption{Spesifikasi sensor dan sistem akuisisi}
 \label{tab:spek}
@@ -63,9 +66,12 @@ Tahap 1 adalah TIA dengan \textit{photodiode} tanpa bias (katoda ke masukan \tex
 
 Karena sistem hanya dicatu USB, TL082 diberi catu +5~V dari pin VIN dan sekitar $-2$~V dari pompa muatan (\textit{charge pump}) yang digerakkan sinyal PWM 20~kHz dari GPIO25 ESP32. Rentang masukan bersama op-amp JFET tidak mencapai rel negatifnya \cite{ti_tl082}, sehingga semua titik acuan masukan (anoda \textit{photodiode}, pin \textit{non-inverting} tahap 1, $R_\mathrm{b}$, dan $R_\mathrm{g}$) dipindahkan dari \textit{ground} ke tegangan acuan VREF 1,65~V hasil pembagi 1~k$\Omega$/1~k$\Omega$ dari 3,3~V. Dengan cara ini sinyal berayun di sekitar 1,65~V, jauh dari kedua rel catu. Catu total sekitar 7~V berada di bawah kondisi uji \textit{datasheet} TL082, sehingga konfigurasi ini bersifat eksperimental; tegangan rel diperiksa dengan multimeter sebelum pengukuran.
 
+\Needspace{11cm}
 \subsection{Perhitungan Nilai Komponen}\label{sec:komponen}
 
-\begin{table}[htbp]
+Nilai komponen tiap tahap dan frekuensi potong yang dihasilkannya dihitung seperti pada Tabel~\ref{tab:komponen}.
+
+\begin{table}[H]
 \centering
 \caption{Perhitungan komponen pengondisi sinyal (per kanal) dan catu}
 \label{tab:komponen}

@@ -5,7 +5,7 @@
 \item Sambungkan ESP32 ke laptop dengan kabel USB, buka Arduino IDE, unggah \textit{sketch} \texttt{pwv\_arduino\_saja.ino}.
 \item Buka Serial Monitor pada 115200 baud dengan akhir baris ``New Line''. Pastikan tegangan NEG sekitar $-2$~V dan VREF sekitar 1,65~V.
 \item Kalibrasi bias: pasang kedua sensor di dua jari tangan bersebelahan, ketik \texttt{k}, tunggu 30~s hingga muncul \texttt{>> K3 SELESAI}.
-\item Pindahkan CH2 ke ibu jari kaki, tutup kedua sensor dengan kain hitam, lalu ketik \texttt{L60} ($\Delta L$ dalam cm).
+\item Pindahkan CH2 ke ibu jari kaki, balut kedua sensor dengan isolasi hitam, lalu ketik \texttt{L60} ($\Delta L$ dalam cm).
 \item Subjek duduk diam. Tunggu sekitar 30~s hingga $\Delta t$ median stabil, lalu baca $\Delta t$, PWV, dan HR.
 \item Ketik \texttt{p} dan buka Serial Plotter untuk memeriksa bentuk gelombang bila nilai tidak stabil.
 \end{enumerate}
@@ -202,4 +202,4 @@ Selama pengukuran, Serial Monitor menampilkan satu baris untuk setiap denyut yan
 
 \section{Uji Ketahanan (K7)}\label{sec:k7}
 
-Uji ketahanan terhadap variasi cahaya ruangan, napas, dan gerakan tidak dilakukan karena keterbatasan waktu. Pengamatan selama pengembangan menunjukkan bahwa sistem peka terhadap cahaya luar dan pemasangan sensor: tanpa penutup kain hitam atau dengan LED yang tidak sejajar, \textit{noise} ikut terdeteksi sebagai denyut sehingga HR terbaca terlalu tinggi dan $\Delta t$ tidak stabil, seperti pada uji K3 awal (Subbab~\ref{sec:k3}). Penolakan \textit{outlier} berbasis MAD membantu membuang denyut yang terkena artefak, tetapi tidak dapat memperbaiki sinyal yang didominasi \textit{noise}. Uji K7 secara kuantitatif disarankan untuk pengembangan berikutnya (Subbab~\ref{sec:saran}).
+Uji ketahanan terhadap variasi cahaya ruangan, napas, dan gerakan tidak dilakukan karena keterbatasan waktu. Pengamatan selama pengembangan menunjukkan bahwa sistem peka terhadap cahaya luar dan pemasangan sensor: tanpa balutan isolasi hitam atau dengan LED yang tidak sejajar, \textit{noise} ikut terdeteksi sebagai denyut sehingga HR terbaca terlalu tinggi dan $\Delta t$ tidak stabil, seperti pada uji K3 awal (Subbab~\ref{sec:k3}). Penolakan \textit{outlier} berbasis MAD membantu membuang denyut yang terkena artefak, tetapi tidak dapat memperbaiki sinyal yang didominasi \textit{noise}. Uji K7 secara kuantitatif disarankan untuk pengembangan berikutnya (Subbab~\ref{sec:saran}).

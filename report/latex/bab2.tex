@@ -1,11 +1,16 @@
 \chapter{METODOLOGI}\label{bab:metode}
 \section{Subjek, Setup, dan Penempatan Sensor}\label{sec:setup}
 
-Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 2026. Sensor dipasang dalam mode transmisif: LED IR di atas kuku menghadap ke bawah dan \textit{photodiode} di bantalan jari menghadap ke atas, sejajar pada ruas jari terluar. CH1 dipasang di jari telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Kedua sensor dijepit ringan agar aliran darah tidak terhambat dan ditutup kain hitam untuk menghalangi cahaya ruangan. Subjek duduk tenang dengan tangan dan kaki diam selama perekaman.
+Pengukuran dilakukan pada satu subjek sehat (anggota kelompok) pada 15 Desember 2026. Sensor dipasang dalam mode transmisif: LED IR di atas kuku menghadap ke bawah dan \textit{photodiode} di bantalan jari menghadap ke atas, sejajar pada ruas jari terluar. CH1 dipasang di jari telunjuk tangan kanan dan CH2 di ibu jari kaki kanan. Kedua sensor dijepit ringan agar aliran darah tidak terhambat dan dibalut isolasi hitam untuk menghalangi cahaya ruangan. Subjek duduk tenang di lantai dengan tangan dan kaki diam selama perekaman. Susunan pengukuran ditunjukkan pada Gambar~\ref{fig:foto}.
 
 Panjang lintasan diukur dengan pita ukur pada permukaan tubuh. $L_\mathrm{tangan}$ diukur dari takik suprasternal ke bahu, lalu sepanjang lengan hingga ujung jari telunjuk. $L_\mathrm{kaki}$ diukur dari takik suprasternal melalui bagian depan tubuh ke lipat paha, lalu sepanjang tungkai hingga ujung ibu jari kaki. Masing-masing diukur tiga kali dan dirata-rata, dan diperoleh $\Delta L = L_\mathrm{kaki} - L_\mathrm{tangan} = 60$~cm. Nilai ini dimasukkan ke ESP32 dengan perintah \texttt{L60}.
 
-\catatan{Sisipkan foto setup asli: posisi subjek, kedua sensor, breadboard, dan laptop.}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/gbr2_1_foto_setup.jpg}
+\caption{Setup pengukuran: sensor CH1 di jari tangan, sensor CH2 di ibu jari kaki (keduanya dibalut isolasi hitam), rangkaian pengondisi sinyal dan ESP32 di \textit{breadboard}, serta laptop yang menampilkan sinyal di Serial Plotter}
+\label{fig:foto}
+\end{figure}
 
 \section{Akuisisi Data}\label{sec:akuisisi}
 
