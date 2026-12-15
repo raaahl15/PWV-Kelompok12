@@ -23,7 +23,21 @@ void infoPerangkat() {
   Serial.println("# PWV-2TITIK v1.0 | fs=500 | kolom=n,ch1,ch2 | ADC 12bit 11dB");
 }
 
+// ---- Charge pump: PWM 20 kHz di GPIO25 -> 2 dioda + 2 elektrolit -> sekitar -2 V untuk pin 4 TL082
+const int PIN_PUMP = 25;
+void mulaiChargePump() {
+#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3
+  ledcAttach(PIN_PUMP, 20000, 8);
+  ledcWrite(PIN_PUMP, 128);
+#else
+  ledcSetup(0, 20000, 8);
+  ledcAttachPin(PIN_PUMP, 0);
+  ledcWrite(0, 128);
+#endif
+}
+
 void setup() {
+  mulaiChargePump();          // nyalakan -2 V untuk TL082 (versi daya USB)
   Serial.begin(BAUD);
   pinMode(PIN_LED, OUTPUT);
   analogReadResolution(12);
