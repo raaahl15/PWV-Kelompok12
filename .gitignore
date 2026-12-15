@@ -27,3 +27,4 @@ data/raw/*_big*.csv
 .env
 *credentials*.json
 report/Laporan_draf_simulasi.html
+report/Laporan_Akhir.html

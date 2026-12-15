@@ -1,0 +1,33 @@
+"""Blok diagram dan diagram alir untuk sistem akhir (v2c, pengolahan di ESP32). Jalankan dari root repo."""
+import matplotlib; matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+plt.rcParams.update({'font.family': 'DejaVu Serif'})
+O = 'report/figures'; C1, C2 = '#d46a00', '#6a3d9a'
+fig, ax = plt.subplots(figsize=(7.2, 3.0), dpi=200); ax.axis('off'); ax.set_xlim(-1, 100); ax.set_ylim(-6, 36)
+def box(x, y, w, h, t, fc='#f3f3f3'):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle='round,pad=0.4', fc=fc, ec='#333', lw=0.8))
+    ax.text(x + w / 2, y + h / 2, t, ha='center', va='center', fontsize=6.0)
+def arr(p, q): ax.add_patch(FancyArrowPatch(p, q, arrowstyle='-|>', mutation_scale=8, lw=0.8, color='#333'))
+for i, (y, nm, site, col) in enumerate([(24, 'CH1', 'jari telunjuk', C1), (6, 'CH2', 'ibu jari kaki', C2)]):
+    box(0, y, 11, 8, f'LED IR +\nphotodiode\n({site})', fc='#fff')
+    box(15, y, 12, 8, 'TIA\n100 kΩ ∥ 100 nF\nacuan VREF')
+    box(31, y, 15, 8, 'Band-pass aktif\n0,37–10,5 Hz, ×98')
+    box(50, y, 12, 8, 'Level shift\n1,65 V +\nproteksi')
+    for a, c in [(11, 15), (27, 31), (46, 50)]: arr((a + 0.5, y + 4), (c - 0.5, y + 4))
+    arr((62.5, y + 4), (65.5, 18 if i == 0 else 14))
+    ax.text(0, y + 9.4, nm, color=col, fontsize=8, fontweight='bold')
+box(66, 10, 14, 12, 'ESP32\nADC 12 bit\n500 Hz/kanal\nfilter → foot\n→ Δt, PWV, HR')
+box(84, 10, 15, 12, 'Laptop\nSerial Monitor:\nangka Δt, PWV, HR\nSerial Plotter:\ngelombang')
+arr((80.5, 16), (83.5, 16)); ax.text(82, 23.2, 'USB\n(data + daya 5 V)', ha='center', fontsize=5.5)
+box(84, 27, 15, 5, 'Perintah L60, k, b0,\np, m (keyboard)', fc='#fff'); arr((91.5, 26.5), (91.5, 22.5))
+box(4, -5, 66, 4.2, 'Catu dari USB: +5 V (VIN), −2 V (charge pump PWM GPIO25), VREF 1,65 V', fc='#fff')
+fig.savefig(f'{O}/gbr1_1_blok_diagram_v2c.png', bbox_inches='tight'); plt.close(fig)
+
+steps = ['ADC CH1, CH2\n500 Hz\n(timer micros)', 'Biquad HPF\n0,5 Hz + LPF\n10 Hz (sama\ndi 2 kanal)', 'Turunan,\nambang\n0,5·maks,\nrefrakter 0,33 s', 'Foot:\nperpotongan\ntangen', 'Pasangkan\nfoot CH1→CH2\n−50…400 ms', 'Median 15 Δt,\nbuang >3·MAD,\n− bias K3', 'PWV = ΔL/Δt\nHR = 60/\nmedian RR']
+fig, ax = plt.subplots(figsize=(7.2, 1.5), dpi=200); ax.axis('off'); ax.set_xlim(0, 7 * 14.3); ax.set_ylim(0, 10)
+for i, s in enumerate(steps):
+    x = i * 14.3; ax.add_patch(FancyBboxPatch((x + 0.4, 1), 12, 8, boxstyle='round,pad=0.3', fc='#f3f3f3' if i not in (3, 6) else '#fde9d4', ec='#333', lw=0.7))
+    ax.text(x + 6.4, 5, s, ha='center', va='center', fontsize=5.4)
+    if i < 6: ax.add_patch(FancyArrowPatch((x + 12.6, 5), (x + 14.5, 5), arrowstyle='-|>', mutation_scale=7, lw=0.7))
+fig.savefig(f'{O}/gbr2_2_algoritma_esp32.png', bbox_inches='tight'); plt.close(fig)

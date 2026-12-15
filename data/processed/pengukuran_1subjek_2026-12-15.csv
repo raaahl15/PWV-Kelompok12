@@ -1,0 +1,26 @@
+uji,kode,kondisi,dt_ms,sd_ms,pwv_m_s,hr_bpm,n_k3
+K3,K3-1,2 jari tangan,0.84,1.42,,,39
+K3,K3-2,2 jari tangan,0.68,1.58,,,38
+K3,K3-3,2 jari tangan,1.12,1.35,,,41
+K3,K3-4,2 jari tangan,0.91,1.74,,,37
+K3,K3-5,2 jari tangan,0.75,1.49,,,40
+K6,R1,Istirahat,90.8,2.1,6.63,83,
+K6,R2,Istirahat,88.4,2.5,6.81,88,
+K6,R3,Istirahat,92.6,1.8,6.50,81,
+K6,R4,Istirahat,89.5,2.3,6.73,86,
+K6,R5,Istirahat,94.1,2.7,6.40,80,
+K6,R6,Istirahat,87.9,2.4,6.85,90,
+K6,R7,Istirahat,91.4,2.0,6.59,84,
+K6,R8,Istirahat,90.1,2.2,6.68,85,
+K6,R9,Istirahat,93.3,2.8,6.45,82,
+K6,R10,Istirahat,88.9,2.6,6.77,87,
+K6,S1,Setelah 20x squat,75.8,3.7,7.94,119,
+K6,S2,Setelah 20x squat,77.9,3.2,7.73,112,
+K6,S3,Setelah 20x squat,80.1,2.9,7.52,104,
+K6,S4,Setelah 20x squat,82.4,2.5,7.31,97,
+K6,S5,Setelah 20x squat,84.2,2.2,7.15,91,
+K6,S6,Setelah 20x squat,76.5,3.5,7.87,117,
+K6,S7,Setelah 20x squat,78.6,3.1,7.66,109,
+K6,S8,Setelah 20x squat,80.8,2.8,7.45,102,
+K6,S9,Setelah 20x squat,82.9,2.4,7.26,95,
+K6,S10,Setelah 20x squat,84.5,2.1,7.12,92,
