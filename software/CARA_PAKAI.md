@@ -43,3 +43,19 @@ Kolom `fs(Hz)` = laju cuplik aktual (**K2**), `hilang` = sampel yang hilang.
 - **"Port busy / Access denied"** → tutup Arduino Serial Monitor/Plotter.
 - **Sampel hilang banyak** → pakai kabel USB data yang pendek, tutup aplikasi lain.
 - **PWV aneh (<3 atau >20 m/s)** → cek ΔL (cm, bukan m), cek CH1/CH2 tidak tertukar, ulang K3.
+
+---
+## ALTERNATIF: Arduino saja (tanpa Python)
+Upload `firmware/pwv_arduino_saja/pwv_arduino_saja.ino`. Semua hitungan dilakukan di ESP32.
+Buka **Serial Monitor, 115200 baud, "Newline"**, lalu ketik:
+
+| Perintah | Fungsi |
+|---|---|
+| `L60` | set ΔL = 60 cm (tersimpan di flash) |
+| `k` | kalibrasi K3 30 s (CH1 & CH2 di jari yang sama) → bias tersimpan |
+| `b0` | reset bias |
+| `p` | mode plotter → tutup Monitor, buka **Tools → Serial Plotter** |
+| `m` | mode monitor → tampil per denyut: `dt`, `dt median ± SD`, `PWV`, `HR` |
+
+Kekurangan dibanding GUI Python: tidak menyimpan data mentah CSV. Untuk laporan, salin/screenshot output Serial Monitor
+(atau pakai versi Python bila sempat).
